@@ -70,7 +70,7 @@ const PARALLEL_UPLOADS = 3;
 
 const PROMPT_EXAMPLE: Record<HairstyleGender, string> = {
   female: "e.g. Give her a shoulder-length layered shag with curtain bangs.",
-  male: "e.g. Give him a textured crop with a mid skin fade.",
+  male: "e.g. Give him a classic side part with a mid skin fade.",
 };
 
 /** "wolf_cut-2.png" → "Wolf Cut 2" */
