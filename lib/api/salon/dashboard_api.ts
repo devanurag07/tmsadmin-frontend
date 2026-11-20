@@ -119,6 +119,26 @@ export interface StylistConsultations {
   consultations: number;
 }
 
+export interface PeakHourPoint {
+  /** Hour of day, 0-23, in the salon's local time. */
+  hour: number;
+  vto?: number;
+  skin?: number;
+  hair?: number;
+  total: number;
+}
+
+export interface PeakHours {
+  /** Services included (only the filtered one when a service filter is set). */
+  services: ("vto" | "skin" | "hair")[];
+  /** IANA timezone(s) the sessions were bucketed in. */
+  timezones: string[];
+  /** 24 points, one per hour. */
+  overall: PeakHourPoint[];
+  /** Salon id -> 24 points. */
+  by_salon: Record<string, PeakHourPoint[]>;
+}
+
 export interface SalonDashboard {
   salon: SalonInfo;
   summary: SalonSummary;
@@ -129,6 +149,8 @@ export interface SalonDashboard {
   monthly_trend?: { label: string; vto: number; skin: number; hair: number; total: number }[];
   /** Kiosk consultations per stylist; empty when the salon has no stylists. */
   stylist_consultations?: StylistConsultations[];
+  /** Sessions by hour of day for the selected filters. */
+  peak_hours?: PeakHours;
 }
 
 export const fetchSalonDashboard = async (

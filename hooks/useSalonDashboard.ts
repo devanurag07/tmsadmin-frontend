@@ -5,7 +5,7 @@ import {
   SalonDashboard,
   fetchSalonDashboard,
 } from "@/lib/api/salon/dashboard_api";
-import { SalonDashboardFilters } from "@/lib/salon/filters";
+import { SalonDashboardFilters, salonFiltersToQuery } from "@/lib/salon/filters";
 
 interface State {
   data: SalonDashboard | null;
@@ -14,8 +14,25 @@ interface State {
   reload: () => void;
 }
 
+// Last dashboard per login + filters, so revisiting a page repaints instantly
+// while a fresh copy loads in the background. Keyed by the access token so a
+// different salon logging in on the same tab never sees another salon's data.
+const dashboardCache = new Map<string, SalonDashboard>();
+
+function cacheKey(filters: SalonDashboardFilters): string {
+  let token = "";
+  try {
+    token = localStorage.getItem("access-tmsadmin") ?? "";
+  } catch {
+    // Storage unavailable (server render, privacy mode): key on filters only.
+  }
+  return `${token.slice(-24)}|${salonFiltersToQuery(filters)}`;
+}
+
 export function useSalonDashboard(filters: SalonDashboardFilters): State {
-  const [data, setData] = useState<SalonDashboard | null>(null);
+  const [data, setData] = useState<SalonDashboard | null>(
+    () => dashboardCache.get(cacheKey(filters)) ?? null
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [nonce, setNonce] = useState(0);
@@ -24,16 +41,21 @@ export function useSalonDashboard(filters: SalonDashboardFilters): State {
 
   useEffect(() => {
     let cancelled = false;
+    const key = cacheKey(filters);
+    const cached = dashboardCache.get(key);
+    if (cached) setData(cached);
     setLoading(true);
     fetchSalonDashboard(filters)
       .then((d) => {
         if (cancelled) return;
+        dashboardCache.set(key, d);
         setData(d);
         setError(null);
       })
       .catch((e) => {
         if (cancelled) return;
-        setData(null);
+        // Keep showing cached numbers if we have them; otherwise surface the error.
+        if (!cached) setData(null);
         setError(e?.message ?? "Failed to load dashboard");
       })
       .finally(() => {

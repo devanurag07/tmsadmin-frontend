@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { ServiceTabsList, ServiceTabsTrigger } from "@/components/ui/service-tabs";
 import { Badge } from "@/components/ui/badge";
@@ -18,29 +19,19 @@ import {
   SalonDashboardFilters,
   dateRangeDescription,
 } from "@/lib/salon/filters";
-import { fetchSalonDashboard, SalonDashboard, VtoAnalytics } from "@/lib/api/salon/dashboard_api";
 import { Activity, MapPin, Scissors, Sparkles, Users, Waves, Zap } from "lucide-react";
+
+// Recharts loads after the KPIs render.
+const PeakHoursChart = dynamic(
+  () => import("@/components/charts/PeakHoursChart").then((m) => m.PeakHoursChart),
+  { ssr: false, loading: () => <div className="rounded-xl border bg-card h-[420px] animate-pulse" /> }
+);
 
 export default function UsagePage() {
   const [filters, setFilters] = useState<SalonDashboardFilters>(DEFAULT_SALON_FILTERS);
+  // One request: the backend already returns VTO monthly trends over the salon's
+  // whole lifetime, independent of the date filter.
   const { data, loading, error, reload } = useSalonDashboard(filters);
-  const [lifetimeVto, setLifetimeVto] = useState<VtoAnalytics | null>(null);
-
-  // Fetch the VTO trend across the salon's full lifetime (overall), independent
-  // of the active date filter, so the trend chart always shows full history.
-  useEffect(() => {
-    let cancelled = false;
-    fetchSalonDashboard({ ...DEFAULT_SALON_FILTERS, dateRange: "overall" })
-      .then((d: SalonDashboard) => {
-        if (!cancelled) setLifetimeVto(d.virtual_tryon);
-      })
-      .catch(() => {
-        if (!cancelled) setLifetimeVto(null);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   if (loading && !data) return <LoadingState message="Loading salon dashboard..." />;
   if (error && !data) return <ErrorState message={error} onRetry={reload} />;
@@ -82,10 +73,14 @@ export default function UsagePage() {
       ) : null}
 
       <ServiceTrendsSection
-        vto={lifetimeVto ?? virtual_tryon}
+        vto={virtual_tryon}
         createdAt={salon.created_at}
         salonTrend={data.monthly_trend}
       />
+
+      {data.peak_hours && (
+        <PeakHoursChart peakHours={data.peak_hours} periodLabel={dateRangeDescription(filters)} />
+      )}
 
       <Tabs defaultValue="vto" className="space-y-6">
         <ServiceTabsList>
@@ -104,7 +99,7 @@ export default function UsagePage() {
         </ServiceTabsList>
 
         <TabsContent value="vto" className="space-y-6">
-          <VtoSection vto={virtual_tryon} createdAt={salon.created_at} lifetimeVto={lifetimeVto} />
+          <VtoSection vto={virtual_tryon} createdAt={salon.created_at} />
         </TabsContent>
 
         <TabsContent value="skin" className="space-y-6">
