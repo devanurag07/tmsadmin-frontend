@@ -9,11 +9,11 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { deleteService, getServices, SalonService } from "@/lib/api/services/services_api";
-import { useTranslation } from "@/lib/i18n/language-provider";
+import { useTranslations } from "next-intl";
 import { ServiceFormDialog } from "./service-form-dialog";
 
 export default function ServicesPage() {
-  const { t } = useTranslation();
+  const t = useTranslations();
   const [services, setServices] = useState<SalonService[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +27,7 @@ export default function ServicesPage() {
       setError(null);
       setServices(await getServices());
     } catch {
-      setError("Failed to load services");
+      setError(t("toasts.failedToLoadServices"));
     } finally {
       setLoading(false);
     }
@@ -63,9 +63,9 @@ export default function ServicesPage() {
     try {
       await deleteService(service.id);
       setServices((prev) => prev.filter((s) => s.id !== service.id));
-      toast.success("Service deleted");
+      toast.success(t("toasts.serviceDeleted"));
     } catch {
-      toast.error("Failed to delete service");
+      toast.error(t("toasts.failedToDeleteService"));
     }
   };
 

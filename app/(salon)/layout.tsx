@@ -5,8 +5,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { X, Activity, Camera, FileImage, Users, User, Scissors, ShoppingCart, Menu, Sparkles, Wand2 } from "lucide-react";
 import logoWhite from "@/assets/logo/logo_white.webp";
 import Image from "next/image";
-import { useTranslation } from "@/lib/i18n/language-provider";
-import type { TranslationKey } from "@/lib/i18n/translations";
+import { useTranslations } from "next-intl";
+import type { Messages } from "next-intl";
+
+type TranslationKey = `nav.${keyof Messages["nav"]}`;
 
 const navigation: { key: TranslationKey; href: string; icon: typeof Activity }[] = [
   { key: "nav.dashboard", href: "/usage", icon: Activity },
@@ -29,7 +31,7 @@ export default function SalonLayout({
   const [authChecked, setAuthChecked] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
-  const { t } = useTranslation();
+  const t = useTranslations();
 
   // Without a token the panel can only show an empty shell, so send the
   // user straight to the login screen.
@@ -68,7 +70,7 @@ export default function SalonLayout({
           {/* Brand Header */}
           <div className="flex items-center justify-between p-6 border-b border-sidebar-border gap-4">
             <div className="flex items-center space-x-3">
-              <Image src={logoWhite} alt="TryMyStyle Logo" />
+              <Image src={logoWhite} alt={t("salon.trymystyleLogo")} />
             </div>
             <div className="flex items-center space-x-2">
               <button
@@ -117,7 +119,7 @@ export default function SalonLayout({
               {t("shell.logout")}
             </button>
             <div className="text-xs text-sidebar-foreground/80 text-center">
-              © 2024 TryMyStyle
+              {t("salon.n2024Trymystyle")}
             </div>
           </div>
         </div>

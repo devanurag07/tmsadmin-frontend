@@ -1,5 +1,4 @@
 {
-
   "name": "tmsadmin-frontend",
   "version": "0.1.0",
   "private": true,
@@ -7,7 +6,10 @@
     "dev": "next dev --turbopack ",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "i18n:check": "node scripts/i18n-sync.mjs --check",
+    "i18n:sync": "node scripts/i18n-sync.mjs",
+    "i18n:lint": "node scripts/i18n-lint.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
@@ -48,6 +50,7 @@
     "input-otp": "^1.4.2",
     "lucide-react": "^0.522.0",
     "next": "^16.1.0",
+    "next-intl": "^4.16.4",
     "next-themes": "^0.4.6",
     "react": "^19.2.3",
     "react-day-picker": "^9.13.0",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -32,6 +33,7 @@ export function ScreensaverVideoSection({
   onChange,
   disabled,
 }: ScreensaverVideoSectionProps) {
+  const t = useTranslations();
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [progress, setProgress] = useState<UploadProgressInfo>({
@@ -65,7 +67,7 @@ export function ScreensaverVideoSection({
       onChange(url);
       return true;
     } catch {
-      setError("Failed to save screensaver video");
+      setError(t("toasts.failedToSaveScreensaverVideo"));
       return false;
     } finally {
       setSaving(false);
@@ -113,11 +115,10 @@ export function ScreensaverVideoSection({
         <div>
           <p className="flex items-center gap-2 text-sm font-medium">
             <Video className="h-4 w-4" />
-            Screensaver video
+            {t("screensaverVideoSection.screensaverVideo")}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            Optional looping video for the mirror kiosk. Idle timeout is set on
-            each device under Camera Settings.
+            {t("screensaverVideoSection.optionalLoopingVideoForTheMirror")}
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row">
@@ -136,13 +137,13 @@ export function ScreensaverVideoSection({
             )}
             {uploading
               ? progress.phase === "processing"
-                ? "Processing..."
-                : "Uploading..."
+                ? t("screensaverVideoSection.processing")
+                : t("screensaverVideoSection.uploading")
               : saving
-                ? "Saving..."
+                ? t("screensaverVideoSection.saving")
                 : value
-                  ? "Replace video"
-                  : "Upload video"}
+                  ? t("screensaverVideoSection.replaceVideo")
+                  : t("screensaverVideoSection.uploadVideo")}
           </Button>
           {previewUrl && (
             <Button
@@ -154,7 +155,7 @@ export function ScreensaverVideoSection({
               onClick={() => void handleRemoveVideo()}
             >
               <Trash2 className="h-4 w-4" />
-              Remove video
+              {t("screensaverVideoSection.removeVideo")}
             </Button>
           )}
         </div>
@@ -183,7 +184,7 @@ export function ScreensaverVideoSection({
           />
         ) : (
           <span className="px-2 text-center text-xs text-muted-foreground">
-            No screensaver video set
+            {t("screensaverVideoSection.noScreensaverVideoSet")}
           </span>
         )}
       </div>
@@ -192,7 +193,7 @@ export function ScreensaverVideoSection({
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-3 text-xs tabular-nums text-muted-foreground">
             <span>
-              {formatMb(progress.loaded)} MB / {formatMb(progress.total)} MB
+              {t("screensaverVideoSection.progressMb", { loaded: formatMb(progress.loaded), total: formatMb(progress.total) })}
             </span>
             <span className="font-medium text-foreground">
               {progress.percent}%
@@ -204,8 +205,8 @@ export function ScreensaverVideoSection({
           />
           <p className="text-xs text-muted-foreground">
             {progress.phase === "processing"
-              ? "Upload received — finishing on the server (large videos can take a few minutes)."
-              : "Sending video to the server…"}
+              ? t("screensaverVideoSection.uploadReceivedFinishingOnTheServer")
+              : t("screensaverVideoSection.sendingVideoToTheServer")}
           </p>
         </div>
       )}

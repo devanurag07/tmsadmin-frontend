@@ -44,19 +44,19 @@ import {
   updateService,
 } from "@/lib/api/services/services_api";
 import { upload_product_image } from "@/lib/api/products/upload_image";
-import { useTranslation } from "@/lib/i18n/language-provider";
+import { useTranslations } from "next-intl";
 
 const CREATE = "__create__";
 
 const serviceFormSchema = z.object({
-  name: z.string().min(1, "Service name is required"),
-  description: z.string().min(1, "Description is required"),
+  name: z.string().min(1, "serviceNameIsRequired"),
+  description: z.string().min(1, "descriptionIsRequired"),
   gender: z.enum(["male", "female", "unisex"]),
   service_type: z.enum(["hair", "skin"]),
-  duration: z.string().min(1, "Duration is required"),
-  price: z.coerce.number().min(0, "Price is required"),
+  duration: z.string().min(1, "durationIsRequired"),
+  price: z.coerce.number().min(0, "priceIsRequired"),
   currency: z.enum(["INR", "USD", "EUR", "KWD"]),
-  category: z.string().min(1, "Category is required"),
+  category: z.string().min(1, "categoryIsRequired"),
   sub_category: z.string().optional(),
   image: z.string().optional(),
   is_active: z.boolean(),
@@ -93,7 +93,7 @@ export function ServiceFormDialog({
   onOpenChange,
   onSaved,
 }: ServiceFormDialogProps) {
-  const { t } = useTranslation();
+  const t = useTranslations();
   const isEdit = Boolean(service);
   const [saving, setSaving] = useState(false);
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
@@ -115,7 +115,7 @@ export function ServiceFormDialog({
     form.reset(defaultValues(service));
     getServiceCategories()
       .then(setCategories)
-      .catch(() => toast.error("Failed to load categories"));
+      .catch(() => toast.error(t("toasts.failedToLoadCategories")));
   }, [open, service, form]);
 
   const onImageChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -146,7 +146,7 @@ export function ServiceFormDialog({
       form.setValue("category", String(created.id));
       form.setValue("sub_category", "");
     } catch {
-      toast.error("Failed to create category");
+      toast.error(t("toasts.failedToCreateCategory"));
     }
   };
 
@@ -164,7 +164,7 @@ export function ServiceFormDialog({
       );
       form.setValue("sub_category", String(created.id));
     } catch {
-      toast.error("Failed to create sub-category");
+      toast.error(t("toasts.failedToCreateSubCategory"));
     }
   };
 
@@ -187,15 +187,15 @@ export function ServiceFormDialog({
     try {
       if (service) {
         await updateService(service.id, payload);
-        toast.success("Service updated");
+        toast.success(t("toasts.serviceUpdated"));
       } else {
         await createService(payload);
-        toast.success("Service created");
+        toast.success(t("toasts.serviceCreated"));
       }
       onOpenChange(false);
       onSaved();
     } catch {
-      toast.error("Failed to save service. Please try again.");
+      toast.error(t("toasts.failedToSaveServicePleaseTry"));
     } finally {
       setSaving(false);
     }
@@ -217,7 +217,7 @@ export function ServiceFormDialog({
                 <FormItem>
                   <FormLabel>{t("services.name")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="e.g. Keratin Treatment" {...field} />
+                    <Input placeholder={t("serviceFormDialog.eGKeratinTreatment")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -369,7 +369,7 @@ export function ServiceFormDialog({
                   <FormItem>
                     <FormLabel>{t("services.duration")}</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g. 45 mins" {...field} />
+                      <Input placeholder={t("serviceFormDialog.eG45Mins")} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

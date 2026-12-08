@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Area,
   AreaChart,
@@ -50,6 +51,7 @@ function TrendTooltip({
   }[];
   label?: string;
 }) {
+  const t = useTranslations();
   if (!active || !payload?.length) return null;
 
   const point = payload[0]?.payload;
@@ -60,7 +62,7 @@ function TrendTooltip({
       <p className="font-medium mb-1.5">
         {label}
         {isProjected && (
-          <span className="text-muted-foreground font-normal"> (30-day projected)</span>
+          <span className="text-muted-foreground font-normal"> {t("trendChart.n30DayProjected")}</span>
         )}
       </p>
       {payload.map((entry) => {
@@ -76,7 +78,7 @@ function TrendTooltip({
             <span className="font-medium tabular-nums">{entry.value?.toLocaleString()}</span>
             {isProjected && actualVal != null && (
               <span className="text-muted-foreground tabular-nums">
-                (actual: {actualVal.toLocaleString()})
+                {t("trendChart.actualValue", { value: actualVal.toLocaleString() })}
               </span>
             )}
           </p>

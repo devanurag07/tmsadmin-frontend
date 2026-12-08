@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FileDown, Loader2 } from "lucide-react";
@@ -34,6 +35,7 @@ export function DownloadReportButton({
   className,
   label = "Download Report",
 }: DownloadReportButtonProps) {
+  const t = useTranslations();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -61,7 +63,7 @@ export function DownloadReportButton({
       setTimeout(() => setLoading(false), 35000);
     } catch (e) {
       console.error("Failed to download report:", e);
-      setError("Failed to download report");
+      setError(t("toasts.failedToDownloadReport"));
       setLoading(false);
     }
   };
@@ -81,7 +83,7 @@ export function DownloadReportButton({
         ) : (
           <FileDown className="mr-2 h-4 w-4" />
         )}
-        {loading ? "Generating…" : label}
+        {loading ? t("downloadReportButton.generating") : label}
       </Button>
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>

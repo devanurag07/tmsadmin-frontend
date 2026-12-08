@@ -1,4 +1,5 @@
 "use client"
+import { useTranslations } from "next-intl";
 import api from '@/lib/api/axios_api'
 import React, { useEffect, useMemo, useState } from 'react'
 import { DataTable } from '@/components/ui/data-table'
@@ -14,6 +15,7 @@ import { Search } from 'lucide-react'
 import Image from 'next/image'
 
 const Page = () => {
+  const t = useTranslations();
     const [products, setProducts] = useState<Product[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
@@ -32,7 +34,7 @@ const Page = () => {
             setUsingDemoData(false)
         } catch (err) {
             console.error('Error fetching products:', err)
-            setError('Failed to fetch products from API. Using demo data instead.')
+            setError(t("toasts.failedToFetchProductsFromApi"))
             setProducts(demoProducts)
             setUsingDemoData(true)
         } finally {
@@ -49,19 +51,19 @@ const Page = () => {
         getProducts()
     }
 
-    const columns = getProductColumns({ onProductDeleted: handleProductAdded, setOpenEdit: setOpenEdit, setEditProduct: setEditProduct });
+    const columns = getProductColumns({ t, onProductDeleted: handleProductAdded, setOpenEdit: setOpenEdit, setEditProduct: setEditProduct });
 
     const [mobileSearch, setMobileSearch] = useState("")
 
     const mobileFiltered = useMemo(() => {
         const list = Array.isArray(products) ? products : []
-        const t = mobileSearch.trim().toLowerCase()
-        if (!t) return list
+        const q = mobileSearch.trim().toLowerCase()
+        if (!q) return list
         return list.filter(
             (p) =>
-                p.name.toLowerCase().includes(t) ||
-                p.brand.toLowerCase().includes(t) ||
-                String(p.price).includes(t)
+                p.name.toLowerCase().includes(q) ||
+                p.brand.toLowerCase().includes(q) ||
+                String(p.price).includes(q)
         )
     }, [products, mobileSearch])
 
@@ -92,13 +94,13 @@ const Page = () => {
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div className="min-w-0 max-w-full">
                             <CardTitle className="text-xl font-bold text-foreground break-words sm:text-2xl">
-                                Product Catalog
+                                {t("products.productCatalog")}
                             </CardTitle>
                             <CardDescription className="mt-2 max-w-full text-pretty break-words leading-relaxed text-muted-foreground">
-                                Manage your TryMyStyle salon products with sorting, filters, and inventory control.
+                                {t("products.manageYourTrymystyleSalonProductsWith")}
                                 {usingDemoData && (
                                     <span className="mt-2 block font-medium text-warning-600">
-                                        ⚠️ Using demo data - API connection failed
+                                        {t("products.usingDemoDataApiConnectionFailed")}
                                     </span>
                                 )}
                             </CardDescription>
@@ -116,7 +118,7 @@ const Page = () => {
                                 onClick={getProducts}
                                 className="mt-3 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all duration-200 hover:bg-primary/90"
                             >
-                                Retry Connection
+                                {t("products.retryConnection")}
                             </button>
                         </div>
                     )}
@@ -125,7 +127,7 @@ const Page = () => {
                         <div className="relative mb-4">
                             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                             <Input
-                                placeholder="Search by name, brand, or price…"
+                                placeholder={t("products.searchByNameBrandOrPrice")}
                                 value={mobileSearch}
                                 onChange={(e) => setMobileSearch(e.target.value)}
                                 className="h-11 min-w-0 pl-9 touch-manipulation"
@@ -134,8 +136,8 @@ const Page = () => {
                         {mobileFiltered.length === 0 ? (
                             <p className="py-10 text-center text-sm text-muted-foreground">
                                 {products.length === 0
-                                    ? "No products yet. Add one to get started."
-                                    : "No products match your search."}
+                                    ? t("products.noProductsYetAddOneTo")
+                                    : t("products.noProductsMatchYourSearch")}
                             </p>
                         ) : (
                             <ul className="flex flex-col gap-3">
@@ -154,7 +156,7 @@ const Page = () => {
                                                         />
                                                     ) : (
                                                         <div className="flex h-full w-full items-center justify-center text-[0.65rem] text-muted-foreground">
-                                                            No image
+                                                            {t("products.noImage")}
                                                         </div>
                                                     )}
                                                 </div>
@@ -167,7 +169,7 @@ const Page = () => {
                                                     </p>
                                                     <div className="flex flex-wrap items-center gap-2 pt-1">
                                                         <Badge variant={p.is_active ? "default" : "secondary"}>
-                                                            {p.is_active ? "Active" : "Inactive"}
+                                                            {p.is_active ? t("products.active") : t("products.inactive")}
                                                         </Badge>
                                                         <span className="text-sm font-semibold tabular-nums">
                                                             {new Intl.NumberFormat(undefined, {

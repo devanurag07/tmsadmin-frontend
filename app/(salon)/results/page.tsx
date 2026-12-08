@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -48,6 +49,7 @@ function presetFromDate(preset: (typeof TIME_PRESETS)[number]): string {
 }
 
 export default function ResultsPage() {
+  const t = useTranslations();
   const [mirrorResults, setMirrorResults] = useState<MirrorApiResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMirror, setLoadingMirror] = useState(false);
@@ -82,7 +84,7 @@ export default function ResultsPage() {
       }
     } catch (err) {
       console.error("Error fetching mirror results:", err);
-      setError("Failed to fetch mirror results");
+      setError(t("toasts.failedToFetchMirrorResults"));
     } finally {
       setLoadingMirror(false);
       setLoading(false);
@@ -100,10 +102,10 @@ export default function ResultsPage() {
     const toMs = toDate ? new Date(`${toDate}T23:59:59.999`).getTime() : null;
 
     return mirrorResults.filter((r) => {
-      const t = new Date(r.created_at).getTime();
-      if (Number.isNaN(t)) return true;
-      if (fromMs !== null && t < fromMs) return false;
-      if (toMs !== null && t > toMs) return false;
+      const ts = new Date(r.created_at).getTime();
+      if (Number.isNaN(ts)) return true;
+      if (fromMs !== null && ts < fromMs) return false;
+      if (toMs !== null && ts > toMs) return false;
       return true;
     });
   }, [mirrorResults, fromDate, toDate]);
@@ -147,7 +149,7 @@ export default function ResultsPage() {
       <div className="flex items-center justify-center min-h-[400px]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading results...</p>
+          <p className="text-muted-foreground">{t("results.loadingResults")}</p>
         </div>
       </div>
     );
@@ -163,7 +165,7 @@ export default function ResultsPage() {
             disabled={loadingMirror}
             variant="outline"
           >
-            Retry
+            {t("results.retry")}
           </Button>
         </div>
       </div>
@@ -174,9 +176,9 @@ export default function ResultsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Results</h1>
+          <h1 className="text-3xl font-bold tracking-tight">{t("results.results")}</h1>
           <p className="text-muted-foreground">
-            Latest virtual try-on generated outputs
+            {t("results.latestVirtualTryOnGeneratedOutputs")}
           </p>
         </div>
 
@@ -207,15 +209,15 @@ export default function ResultsPage() {
               value={fromDate}
               onChange={(e) => setFromDate(e.target.value)}
               className="w-[150px]"
-              aria-label="From date"
+              aria-label={t("results.fromDate")}
             />
-            <span className="text-sm text-muted-foreground">to</span>
+            <span className="text-sm text-muted-foreground">{t("results.to")}</span>
             <Input
               type="date"
               value={toDate}
               onChange={(e) => setToDate(e.target.value)}
               className="w-[150px]"
-              aria-label="To date"
+              aria-label={t("results.toDate")}
             />
             {(fromDate || toDate) && (
               <Button
@@ -227,7 +229,7 @@ export default function ResultsPage() {
                   setToDate("");
                 }}
               >
-                Clear
+                {t("results.clear")}
               </Button>
             )}
           </div>
@@ -240,10 +242,10 @@ export default function ResultsPage() {
             }}
           >
             <SelectTrigger className="w-[160px]">
-              <SelectValue placeholder="Service" />
+              <SelectValue placeholder={t("results.service")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL}>All services</SelectItem>
+              <SelectItem value={ALL}>{t("results.allServices")}</SelectItem>
               {serviceOptions.map((s) => (
                 <SelectItem key={s} value={s}>
                   {VTO_RESULT_SERVICE_LABELS[s]}
@@ -258,11 +260,11 @@ export default function ResultsPage() {
             disabled={service === ALL}
           >
             <SelectTrigger className="w-[200px]">
-              <SelectValue placeholder="Value" />
+              <SelectValue placeholder={t("results.value")} />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={ALL}>
-                {service === ALL ? "Pick a service first" : "All values"}
+                {service === ALL ? t("results.pickAServiceFirst") : t("results.allValues")}
               </SelectItem>
               {valueOptions.map(([v, count]) => (
                 <SelectItem key={v} value={v}>
@@ -277,11 +279,11 @@ export default function ResultsPage() {
             onValueChange={(v) => setSortOrder(v as SortOrder)}
           >
             <SelectTrigger className="w-[200px]">
-              <SelectValue placeholder="Sort by date" />
+              <SelectValue placeholder={t("results.sortByDate")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="newest">Newest first</SelectItem>
-              <SelectItem value="oldest">Oldest first</SelectItem>
+              <SelectItem value="newest">{t("results.newestFirst")}</SelectItem>
+              <SelectItem value="oldest">{t("results.oldestFirst")}</SelectItem>
             </SelectContent>
           </Select>
 
@@ -292,14 +294,14 @@ export default function ResultsPage() {
             size="sm"
           >
             <Activity className="h-4 w-4 mr-2" />
-            {loadingMirror ? "Refreshing..." : "Refresh"}
+            {loadingMirror ? t("results.refreshing") : t("results.refresh")}
           </Button>
         </div>
       </div>
 
       {filteredAndSortedResults.length === 0 ? (
         <div className="flex items-center justify-center min-h-[240px]">
-          <p className="text-muted-foreground">No results found.</p>
+          <p className="text-muted-foreground">{t("results.noResultsFound")}</p>
         </div>
       ) : (
         <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
@@ -333,9 +335,9 @@ export default function ResultsPage() {
                     className="text-[10px] px-1.5 py-0 h-5 gap-1"
                   >
                     {result.is_ready ? (
-                      <><CheckCircle className="h-2.5 w-2.5" />Ready</>
+                      <><CheckCircle className="h-2.5 w-2.5" />{t("results.ready")}</>
                     ) : (
-                      <><Clock className="h-2.5 w-2.5" />Pending</>
+                      <><Clock className="h-2.5 w-2.5" />{t("results.pending")}</>
                     )}
                   </Badge>
                   <p className="text-[11px] text-muted-foreground">

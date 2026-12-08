@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Loader2, Tag } from "lucide-react";
 import { Label } from "@/components/ui/label";
@@ -20,6 +21,7 @@ export function PricingToggleSection({
   onChange,
   disabled,
 }: PricingToggleSectionProps) {
+  const t = useTranslations();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -34,7 +36,7 @@ export function PricingToggleSection({
       }
       onChange(enabled);
     } catch {
-      setError("Failed to save pricing setting");
+      setError(t("toasts.failedToSavePricingSetting"));
     } finally {
       setSaving(false);
     }
@@ -48,11 +50,10 @@ export function PricingToggleSection({
         <div>
           <p className="flex items-center gap-2 text-sm font-medium">
             <Tag className="h-4 w-4" />
-            Product pricing
+            {t("pricingToggleSection.productPricing")}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            When off, the mirror kiosk hides product prices in the catalog,
-            recommendations, cart, and reports.
+            {t("pricingToggleSection.whenOffTheMirrorKioskHides")}
           </p>
         </div>
         <div className="flex items-center gap-2 pt-0.5">
@@ -64,7 +65,7 @@ export function PricingToggleSection({
             onCheckedChange={(enabled) => void handleToggle(enabled)}
           />
           <Label htmlFor="show-pricing" className="text-sm">
-            {value ? "On" : "Off"}
+            {value ? t("pricingToggleSection.on") : t("pricingToggleSection.off")}
           </Label>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import {
   CartesianGrid,
@@ -79,6 +80,7 @@ function PeakTooltip({
     payload?: PeakChartPoint;
   }[];
 }) {
+  const t = useTranslations();
   if (!active || !payload?.length) return null;
   const point = payload[0]?.payload;
   return (
@@ -104,11 +106,9 @@ function PeakTooltip({
             {formatPct(entry.value ?? 0)}
           </span>
           <span className="text-muted-foreground tabular-nums">
-            (
-            {(
-              point?.[(entry.dataKey ?? "").replace(PCT_PREFIX, "")] ?? 0
-            ).toLocaleString()}{" "}
-            sessions)
+            {t("peakHoursChart.sessionsInParens", {
+              count: (point?.[(entry.dataKey ?? "").replace(PCT_PREFIX, "")] ?? 0).toLocaleString(),
+            })}
           </span>
         </p>
       ))}
@@ -128,6 +128,7 @@ export function PeakHoursChart({
   salons = [],
   periodLabel,
 }: PeakHoursChartProps) {
+  const t = useTranslations();
   const [scope, setScope] = useState("all");
 
   const pickable = useMemo(
@@ -163,20 +164,19 @@ export function PeakHoursChart({
     <div className="rounded-xl border bg-card p-6">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <h3 className="text-sm font-semibold">Peak Hours</h3>
+          <h3 className="text-sm font-semibold">{t("peakHoursChart.peakHours")}</h3>
           <p className="text-xs text-muted-foreground mt-0.5">
-            {periodLabel} · share of each day&apos;s sessions by hour (VTO +
-            Skin + Hair) · {timezoneNote} · hover for counts
+            {t("peakHoursChart.description", { period: periodLabel, timezone: timezoneNote })}
           </p>
         </div>
         {pickable.length > 1 && (
           <Select value={selected ? scope : "all"} onValueChange={setScope}>
             <SelectTrigger size="sm" className="w-full sm:w-[240px] text-xs">
-              <SelectValue placeholder="All salons" />
+              <SelectValue placeholder={t("peakHoursChart.allSalons")} />
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all" className="text-xs">
-                All salons (overall)
+                {t("peakHoursChart.allSalonsOverall")}
               </SelectItem>
               {pickable.map((s) => (
                 <SelectItem key={s.id} value={String(s.id)} className="text-xs">
@@ -193,21 +193,19 @@ export function PeakHoursChart({
         <>
           <div className="mb-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <div className="rounded-lg bg-muted/40 px-3 py-2">
-              <p className="text-[11px] text-muted-foreground">Busiest hour</p>
+              <p className="text-[11px] text-muted-foreground">{t("peakHoursChart.busiestHour")}</p>
               <p className="text-sm font-semibold">{hourRange(peak.hour)}</p>
               <p className="text-[11px] text-muted-foreground tabular-nums">
-                {formatPct((peak.total / total) * 100)} of sessions ·{" "}
-                {peak.total.toLocaleString()}
+                {t("peakHoursChart.shareOfSessions", { pct: formatPct((peak.total / total) * 100), count: peak.total.toLocaleString() })}
               </p>
             </div>
             <div className="rounded-lg bg-muted/40 px-3 py-2">
-              <p className="text-[11px] text-muted-foreground">Quietest hour</p>
+              <p className="text-[11px] text-muted-foreground">{t("peakHoursChart.quietestHour")}</p>
               <p className="text-sm font-semibold">
                 {hourRange(quietest.hour)}
               </p>
               <p className="text-[11px] text-muted-foreground tabular-nums">
-                {formatPct((quietest.total / total) * 100)} of sessions ·{" "}
-                {quietest.total.toLocaleString()}
+                {t("peakHoursChart.shareOfSessions", { pct: formatPct((quietest.total / total) * 100), count: quietest.total.toLocaleString() })}
               </p>
             </div>
             <div className="rounded-lg bg-muted/40 px-3 py-2">
@@ -215,14 +213,14 @@ export function PeakHoursChart({
                 {selected
                   ? selected.name
                   : pickable.length > 1
-                    ? "All salons"
-                    : "Total"}
+                    ? t("peakHoursChart.allSalons")
+                    : t("peakHoursChart.total")}
               </p>
               <p className="text-sm font-semibold tabular-nums">
-                {total.toLocaleString()} sessions
+                {t("peakHoursChart.sessionsCount", { count: total.toLocaleString() })}
               </p>
               <p className="text-[11px] text-muted-foreground tabular-nums">
-                avg {(total / 24).toFixed(1)} per hour ({formatPct(100 / 24)})
+                {t("peakHoursChart.avgPerHour", { avg: (total / 24).toFixed(1), pct: formatPct(100 / 24) })}
               </p>
             </div>
           </div>
@@ -264,7 +262,7 @@ export function PeakHoursChart({
                 <Line
                   type="monotone"
                   dataKey={`${PCT_PREFIX}total`}
-                  name="Total"
+                  name={t("peakHoursChart.total")}
                   stroke={TOTAL_COLOR}
                   strokeWidth={2.5}
                   dot={false}
@@ -290,7 +288,7 @@ export function PeakHoursChart({
         </>
       ) : (
         <p className="py-16 text-center text-xs text-muted-foreground">
-          No sessions in this period
+          {t("peakHoursChart.noSessionsInThisPeriod")}
         </p>
       )}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   Select,
   SelectContent,
@@ -31,6 +32,7 @@ export function DashboardFilters({
   filters,
   onChange,
 }: DashboardFiltersProps) {
+  const t = useTranslations();
   const update = <K extends keyof SalonDashboardFilters>(
     key: K,
     value: SalonDashboardFilters[K]
@@ -41,7 +43,7 @@ export function DashboardFilters({
       <div className="flex flex-wrap items-end gap-3">
         <div className="space-y-1.5">
           <label className="text-[11px] font-medium text-muted-foreground">
-            Period
+            {t("dashboardFilters.period")}
           </label>
           <Select
             value={filters.dateRange}
@@ -64,7 +66,7 @@ export function DashboardFilters({
           <>
             <div className="space-y-1.5">
               <label className="text-[11px] font-medium text-muted-foreground">
-                From
+                {t("dashboardFilters.from")}
               </label>
               <Input
                 type="date"
@@ -75,7 +77,7 @@ export function DashboardFilters({
             </div>
             <div className="space-y-1.5">
               <label className="text-[11px] font-medium text-muted-foreground">
-                To
+                {t("dashboardFilters.to")}
               </label>
               <Input
                 type="date"

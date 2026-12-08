@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { login } from "@/lib/api/login/login_api";
-import { useTranslation } from "@/lib/i18n/language-provider";
+import { useTranslations } from "next-intl";
 
 export function LoginForm({
   className,
@@ -16,7 +16,7 @@ export function LoginForm({
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const { t } = useTranslation();
+  const t = useTranslations();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -52,7 +52,7 @@ export function LoginForm({
           <Label htmlFor="email">{t("login.id")}</Label>
           <Input
             id="email"
-            placeholder="AURE01"
+            placeholder={t("loginForm.aure01")}
             autoComplete="username"
             autoFocus
             required

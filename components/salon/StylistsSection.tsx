@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Check, Loader2, Pencil, Plus, Trash2, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,7 @@ interface StylistsSectionProps {
  * which stylist is taking the consultation before it can begin.
  */
 export function StylistsSection({ value, onChange, disabled }: StylistsSectionProps) {
+  const t = useTranslations();
   const [stylists, setStylists] = useState<Stylist[]>([]);
   const [loading, setLoading] = useState(true);
   const [savingToggle, setSavingToggle] = useState(false);
@@ -121,12 +123,10 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
         <div>
           <p className="flex items-center gap-2 text-sm font-medium">
             <UserRound className="h-4 w-4" />
-            Stylist selection
+            {t("stylistsSection.stylistSelection")}
           </p>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            When on, the mirror kiosk home screen asks which stylist is taking
-            the consultation before it can begin. Consultations per stylist
-            appear on your dashboard.
+            {t("stylistsSection.whenOnTheMirrorKioskHome")}
           </p>
         </div>
         <div className="flex items-center gap-2 pt-0.5">
@@ -138,14 +138,14 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
             onCheckedChange={(enabled) => void handleToggle(enabled)}
           />
           <Label htmlFor="show-stylists" className="text-sm">
-            {value ? "On" : "Off"}
+            {value ? t("stylistsSection.on") : t("stylistsSection.off")}
           </Label>
         </div>
       </div>
 
       {value && !loading && stylists.length === 0 ? (
         <p className="text-xs text-amber-600">
-          Add at least one stylist name for the kiosk to show the selection.
+          {t("stylistsSection.addAtLeastOneStylistName")}
         </p>
       ) : null}
 
@@ -159,7 +159,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
         <Input
           value={newName}
           onChange={(e) => setNewName(e.target.value)}
-          placeholder="Stylist name"
+          placeholder={t("stylistsSection.stylistName")}
           maxLength={100}
           disabled={disabled || busyId === "new"}
         />
@@ -172,13 +172,13 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
           ) : (
             <Plus className="h-4 w-4" />
           )}
-          Add
+          {t("stylistsSection.add")}
         </Button>
       </form>
 
       {loading ? (
         <p className="flex items-center gap-2 text-xs text-muted-foreground">
-          <Loader2 className="h-3 w-3 animate-spin" /> Loading stylists...
+          <Loader2 className="h-3 w-3 animate-spin" /> {t("stylistsSection.loadingStylists")}
         </p>
       ) : stylists.length > 0 ? (
         <ul className="divide-y rounded-lg border">
@@ -204,7 +204,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
                     size="icon"
                     variant="ghost"
                     disabled={busyId === stylist.id || !editingName.trim()}
-                    aria-label="Save name"
+                    aria-label={t("stylistsSection.saveName")}
                   >
                     {busyId === stylist.id ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -217,7 +217,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
                     size="icon"
                     variant="ghost"
                     onClick={() => setEditingId(null)}
-                    aria-label="Cancel"
+                    aria-label={t("stylistsSection.cancel")}
                   >
                     <X className="h-4 w-4" />
                   </Button>
@@ -233,7 +233,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
                       setEditingId(stylist.id);
                       setEditingName(stylist.name);
                     }}
-                    aria-label={`Rename ${stylist.name}`}
+                    aria-label={t("stylistsSection.renameN", { name: stylist.name })}
                   >
                     <Pencil className="h-4 w-4" />
                   </Button>
@@ -242,7 +242,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
                     variant="ghost"
                     disabled={disabled || busyId !== null}
                     onClick={() => void handleDelete(stylist.id)}
-                    aria-label={`Remove ${stylist.name}`}
+                    aria-label={t("stylistsSection.removeN", { name: stylist.name })}
                   >
                     {busyId === stylist.id ? (
                       <Loader2 className="h-4 w-4 animate-spin" />

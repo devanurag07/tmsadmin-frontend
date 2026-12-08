@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 export function LoadingState({ message = "Loading..." }: { message?: string }) {
   return (
     <div className="flex flex-col items-center justify-center py-20 gap-4">
@@ -17,6 +18,7 @@ export function ErrorState({
   message?: string;
   onRetry?: () => void;
 }) {
+  const t = useTranslations();
   return (
     <div className="flex flex-col items-center justify-center py-20 gap-3">
       <div className="rounded-full bg-red-100 dark:bg-red-950/30 p-4">
@@ -30,7 +32,7 @@ export function ErrorState({
           onClick={onRetry}
           className="mt-1 rounded-md border px-3 py-1.5 text-sm font-medium hover:bg-muted"
         >
-          Retry
+          {t("loadingState.retry")}
         </button>
       )}
     </div>

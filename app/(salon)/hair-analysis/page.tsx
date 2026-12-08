@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -72,6 +73,7 @@ const getParameterStatus = (value: number) => {
 };
 
 const HairAnalysisPage = () => {
+  const t = useTranslations();
   const [records, setRecords] = useState<HairResultRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -96,7 +98,7 @@ const HairAnalysisPage = () => {
         setError(res.message || "Failed to fetch hair results");
       }
     } catch (e) {
-      setError("Failed to fetch hair results");
+      setError(t("toasts.failedToFetchHairResults"));
     } finally {
       setLoading(false);
     }
@@ -112,7 +114,7 @@ const HairAnalysisPage = () => {
       setExporting(true);
       await exportHairResults();
     } catch (error) {
-      setError("Failed to export hair analysis data");
+      setError(t("toasts.failedToExportHairAnalysisData"));
     } finally {
       setExporting(false);
     }
@@ -143,10 +145,10 @@ const HairAnalysisPage = () => {
         filters.param === "all"
           ? true
           : hairAttributes.some((m) => m.attribute === filters.param);
-      const t = new Date(r.created_at).getTime();
+      const ts = new Date(r.created_at).getTime();
       const inDate =
-        (fromMs === null || Number.isNaN(t) || t >= fromMs) &&
-        (toMs === null || Number.isNaN(t) || t <= toMs);
+        (fromMs === null || Number.isNaN(ts) || ts >= fromMs) &&
+        (toMs === null || Number.isNaN(ts) || ts <= toMs);
       return inText && inParam && inDate;
     });
 
@@ -183,7 +185,7 @@ const HairAnalysisPage = () => {
       <div className="flex items-center justify-center min-h-[300px]">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading hair analysis…</p>
+          <p className="text-muted-foreground">{t("hairAnalysis.loadingHairAnalysis")}</p>
         </div>
       </div>
     );
@@ -194,10 +196,10 @@ const HairAnalysisPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">
-            Hair Analysis
+            {t("hairAnalysis.hairAnalysis")}
           </h1>
           <p className="text-muted-foreground">
-            Results and insights from AI hair analysis
+            {t("hairAnalysis.resultsAndInsightsFromAiHair")}
           </p>
         </div>
         <Button
@@ -206,7 +208,7 @@ const HairAnalysisPage = () => {
           className="w-full shrink-0 sm:w-auto"
         >
           <Download className="h-4 w-4 mr-2" />
-          {exporting ? "Exporting..." : "Export"}
+          {exporting ? t("hairAnalysis.exporting") : t("hairAnalysis.export")}
         </Button>
       </div>
 
@@ -221,25 +223,25 @@ const HairAnalysisPage = () => {
       <SalonAnalysisOverview kind="hair" />
 
       <div className="border-t pt-6 mt-2">
-        <h2 className="text-sm font-semibold mb-4">Per-result records</h2>
+        <h2 className="text-sm font-semibold mb-4">{t("hairAnalysis.perResultRecords")}</h2>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Analyses
+              {t("hairAnalysis.totalAnalyses")}
             </CardTitle>
             <Camera className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{filtered.length}</div>
-            <p className="text-xs text-muted-foreground">Records</p>
+            <p className="text-xs text-muted-foreground">{t("hairAnalysis.records")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Avg Hair Density
+              {t("hairAnalysis.avgHairDensity")}
             </CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -247,51 +249,51 @@ const HairAnalysisPage = () => {
             <div className="text-2xl font-bold">
               {metricAverage("hair_density")}
             </div>
-            <p className="text-xs text-muted-foreground">Average score</p>
+            <p className="text-xs text-muted-foreground">{t("hairAnalysis.averageScore")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg Oiliness</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("hairAnalysis.avgOiliness")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               {metricAverage("oiliness")}
             </div>
-            <p className="text-xs text-muted-foreground">Average score</p>
+            <p className="text-xs text-muted-foreground">{t("hairAnalysis.averageScore")}</p>
           </CardContent>
         </Card>
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Avg Dandruff</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("hairAnalysis.avgDandruff")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               {metricAverage("dandruff")}
             </div>
-            <p className="text-xs text-muted-foreground">Average score</p>
+            <p className="text-xs text-muted-foreground">{t("hairAnalysis.averageScore")}</p>
           </CardContent>
         </Card>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Filters</CardTitle>
-          <CardDescription>Search, filter by parameter and date, and sort</CardDescription>
+          <CardTitle>{t("hairAnalysis.filters")}</CardTitle>
+          <CardDescription>{t("hairAnalysis.searchFilterByParameterAndDate")}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="grid min-w-0 gap-4 sm:grid-cols-2 md:grid-cols-3">
             <div className="min-w-0 space-y-2">
-              <Label htmlFor="search">Search</Label>
+              <Label htmlFor="search">{t("hairAnalysis.search")}</Label>
               <div className="relative">
                 <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
                   id="search"
-                  placeholder="Search metrics, analysis, suggestions…"
+                  placeholder={t("hairAnalysis.searchMetricsAnalysisSuggestions")}
                   value={filters.searchTerm}
                   onChange={(e) =>
                     setFilters((prev) => ({
@@ -304,7 +306,7 @@ const HairAnalysisPage = () => {
               </div>
             </div>
             <div className="min-w-0 space-y-2 sm:col-span-1">
-              <Label>Parameter</Label>
+              <Label>{t("hairAnalysis.parameter")}</Label>
               <Select
                 value={filters.param}
                 onValueChange={(v: any) =>
@@ -312,25 +314,25 @@ const HairAnalysisPage = () => {
                 }
               >
                 <SelectTrigger className="h-10 w-full touch-manipulation">
-                  <SelectValue placeholder="All parameters" />
+                  <SelectValue placeholder={t("hairAnalysis.allParameters")} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All</SelectItem>
-                  <SelectItem value="hair_density">Hair Density</SelectItem>
-                  <SelectItem value="oiliness">Oiliness</SelectItem>
-                  <SelectItem value="scalp_redness">Scalp Redness</SelectItem>
-                  <SelectItem value="hair_thinning">Hair Thinning</SelectItem>
-                  <SelectItem value="hair_texture">Hair Texture</SelectItem>
+                  <SelectItem value="all">{t("hairAnalysis.all")}</SelectItem>
+                  <SelectItem value="hair_density">{t("hairAnalysis.hairDensity")}</SelectItem>
+                  <SelectItem value="oiliness">{t("hairAnalysis.oiliness")}</SelectItem>
+                  <SelectItem value="scalp_redness">{t("hairAnalysis.scalpRedness")}</SelectItem>
+                  <SelectItem value="hair_thinning">{t("hairAnalysis.hairThinning")}</SelectItem>
+                  <SelectItem value="hair_texture">{t("hairAnalysis.hairTexture")}</SelectItem>
                   <SelectItem value="shaft_thickness">
-                    Shaft Thickness
+                    {t("hairAnalysis.shaftThickness")}
                   </SelectItem>
-                  <SelectItem value="scalp_texture">Scalp Texture</SelectItem>
-                  <SelectItem value="dandruff">Dandruff</SelectItem>
+                  <SelectItem value="scalp_texture">{t("hairAnalysis.scalpTexture")}</SelectItem>
+                  <SelectItem value="dandruff">{t("hairAnalysis.dandruff")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="min-w-0 space-y-2 sm:col-span-1">
-              <Label>Sort by date</Label>
+              <Label>{t("hairAnalysis.sortByDate")}</Label>
               <Select
                 value={filters.sortOrder}
                 onValueChange={(v: any) =>
@@ -341,13 +343,13 @@ const HairAnalysisPage = () => {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="newest">Newest first</SelectItem>
-                  <SelectItem value="oldest">Oldest first</SelectItem>
+                  <SelectItem value="newest">{t("hairAnalysis.newestFirst")}</SelectItem>
+                  <SelectItem value="oldest">{t("hairAnalysis.oldestFirst")}</SelectItem>
                 </SelectContent>
               </Select>
             </div>
             <div className="min-w-0 space-y-2">
-              <Label htmlFor="from-date">From date</Label>
+              <Label htmlFor="from-date">{t("hairAnalysis.fromDate")}</Label>
               <Input
                 id="from-date"
                 type="date"
@@ -359,7 +361,7 @@ const HairAnalysisPage = () => {
               />
             </div>
             <div className="min-w-0 space-y-2">
-              <Label htmlFor="to-date">To date</Label>
+              <Label htmlFor="to-date">{t("hairAnalysis.toDate")}</Label>
               <Input
                 id="to-date"
                 type="date"
@@ -380,7 +382,7 @@ const HairAnalysisPage = () => {
                     setFilters((prev) => ({ ...prev, fromDate: "", toDate: "" }))
                   }
                 >
-                  Clear dates
+                  {t("hairAnalysis.clearDates")}
                 </Button>
               </div>
             )}
@@ -390,13 +392,13 @@ const HairAnalysisPage = () => {
 
       <Card className="min-w-0 overflow-hidden">
         <CardHeader className="p-4 sm:p-6">
-          <CardTitle>Results</CardTitle>
-          <CardDescription>Latest hair analysis results</CardDescription>
+          <CardTitle>{t("hairAnalysis.results")}</CardTitle>
+          <CardDescription>{t("hairAnalysis.latestHairAnalysisResults")}</CardDescription>
         </CardHeader>
         <CardContent className="min-w-0 p-3 sm:p-6">
           {filtered.length === 0 ? (
             <p className="py-12 text-center text-sm text-muted-foreground">
-              No results match your filters.
+              {t("hairAnalysis.noResultsMatchYourFilters")}
             </p>
           ) : (
             <>
@@ -462,7 +464,7 @@ const HairAnalysisPage = () => {
                           className="h-11 w-full touch-manipulation"
                           onClick={() => setSelected(r)}
                         >
-                          <Eye className="mr-2 h-4 w-4" /> View details
+                          <Eye className="mr-2 h-4 w-4" /> {t("hairAnalysis.viewDetails")}
                         </Button>
                         <DownloadReportButton
                           kind="hair"
@@ -479,10 +481,10 @@ const HairAnalysisPage = () => {
                 <Table className="min-w-[680px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[200px]">Image</TableHead>
-                      <TableHead>Customer Info</TableHead>
-                      <TableHead>Top Metrics</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
+                      <TableHead className="w-[200px]">{t("hairAnalysis.image")}</TableHead>
+                      <TableHead>{t("hairAnalysis.customerInfo")}</TableHead>
+                      <TableHead>{t("hairAnalysis.topMetrics")}</TableHead>
+                      <TableHead className="text-right">{t("hairAnalysis.actions")}</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -493,7 +495,7 @@ const HairAnalysisPage = () => {
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                               src={r.image}
-                              alt="Hair"
+                              alt={t("hairAnalysis.hair")}
                               className="h-full w-full object-cover"
                             />
                           </div>
@@ -551,7 +553,7 @@ const HairAnalysisPage = () => {
                               className="w-full sm:w-auto"
                               onClick={() => setSelected(r)}
                             >
-                              <Eye className="mr-2 h-4 w-4" /> View
+                              <Eye className="mr-2 h-4 w-4" /> {t("hairAnalysis.view")}
                             </Button>
                             <DownloadReportButton kind="hair" resultId={r.id} />
                           </div>
@@ -572,7 +574,7 @@ const HairAnalysisPage = () => {
           <div className="max-h-[min(90dvh,720px)] w-full max-w-5xl overflow-y-auto rounded-t-lg bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))] dark:bg-slate-900 sm:rounded-lg sm:p-6 sm:pb-6 sm:pt-6">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h2 className="text-xl font-bold sm:text-2xl">Hair Analysis Details</h2>
+                <h2 className="text-xl font-bold sm:text-2xl">{t("hairAnalysis.hairAnalysisDetails")}</h2>
                 {selected.name && (
                   <p className="mt-1 text-sm text-muted-foreground">
                     {selected.name}
@@ -583,7 +585,7 @@ const HairAnalysisPage = () => {
               <div className="flex shrink-0 gap-2">
                 <DownloadReportButton kind="hair" resultId={selected.id} />
                 <Button variant="outline" onClick={() => setSelected(null)}>
-                  Close
+                  {t("hairAnalysis.close")}
                 </Button>
               </div>
             </div>
@@ -593,16 +595,16 @@ const HairAnalysisPage = () => {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selected.image}
-                    alt="Hair"
+                    alt={t("hairAnalysis.hair")}
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="mt-3 text-xs text-muted-foreground">
-                  Captured {new Date(selected.created_at).toLocaleString()}
+                  {t("hairAnalysis.captured")} {new Date(selected.created_at).toLocaleString()}
                 </div>
                 {selected.result?.weekly_routine && (
                   <div className="mt-4">
-                    <h3 className="font-semibold mb-2">Weekly Routine</h3>
+                    <h3 className="font-semibold mb-2">{t("hairAnalysis.weeklyRoutine")}</h3>
                     <ul className="space-y-1 text-sm">
                       {selected.result.weekly_routine.map((routine, idx) => (
                         <li key={idx} className="text-muted-foreground">
@@ -636,7 +638,7 @@ const HairAnalysisPage = () => {
                         </div>
                         <div className="text-sm mb-2">{m.analysis}</div>
                         <div className="text-xs text-muted-foreground mt-1">
-                          <span className="font-medium">Recommendation: </span>
+                          <span className="font-medium">{t("hairAnalysis.recommendation")} </span>
                           {m.recommendation}
                         </div>
                       </div>

@@ -1,4 +1,5 @@
 import axios from "axios"
+import { getCurrentLocale } from "@/i18n/config"
 
 const api = axios.create({
     // baseURL: "http://localhost:8000/api"
@@ -9,6 +10,9 @@ const api = axios.create({
 
 
 api.interceptors.request.use((config) => {
+    // API messages come back in the UI language. Catalog data is NOT translated here
+    // (no X-Translate-Content): admins edit it and must see what they saved.
+    config.headers["Accept-Language"] = getCurrentLocale()
     const token = localStorage.getItem("access-tmsadmin")
     if (token) {
         config.headers.Authorization = `Bearer ${token}`

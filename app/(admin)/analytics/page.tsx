@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import React, { useState, useEffect } from "react";
 import {
   Card,
@@ -256,6 +257,7 @@ const pieChartConfig = {
 };
 
 const AnalyticsPage = () => {
+  const t = useTranslations();
   const [timeRange, setTimeRange] = useState("daily");
   const [analyticsData, setAnalyticsData] = useState(mockData);
   const [loading, setLoading] = useState(true);
@@ -285,7 +287,7 @@ const AnalyticsPage = () => {
       setAnalyticsData(data);
     } catch (err) {
       console.error("Failed to fetch analytics data:", err);
-      setError("Failed to load analytics data. Using mock data.");
+      setError(t("toasts.failedToLoadAnalyticsDataUsing"));
       // Keep using mock data on error
     } finally {
       setLoading(false);
@@ -319,7 +321,7 @@ const AnalyticsPage = () => {
       <div className="flex items-center justify-center min-h-screen">
         <div className="flex items-center space-x-2">
           <Loader2 className="h-6 w-6 animate-spin" />
-          <span>Loading analytics data...</span>
+          <span>{t("analytics.loadingAnalyticsData")}</span>
         </div>
       </div>
     );
@@ -331,21 +333,21 @@ const AnalyticsPage = () => {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-            Analytics Dashboard
+            {t("analytics.analyticsDashboard")}
           </h1>
           <p className="text-muted-foreground">
-            Monitor API request usage and performance metrics
+            {t("analytics.monitorApiRequestUsageAndPerformance")}
           </p>
         </div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-2">
           <Select value={timeRange} onValueChange={setTimeRange}>
             <SelectTrigger className="w-full sm:w-[180px]">
-              <SelectValue placeholder="Select time range" />
+              <SelectValue placeholder={t("analytics.selectTimeRange")} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="daily">Daily</SelectItem>
-              <SelectItem value="weekly">Weekly</SelectItem>
-              <SelectItem value="monthly">Monthly</SelectItem>
+              <SelectItem value="daily">{t("analytics.daily")}</SelectItem>
+              <SelectItem value="weekly">{t("analytics.weekly")}</SelectItem>
+              <SelectItem value="monthly">{t("analytics.monthly")}</SelectItem>
             </SelectContent>
           </Select>
           <Button
@@ -354,7 +356,7 @@ const AnalyticsPage = () => {
             onClick={fetchAnalyticsData}
             disabled={loading}
           >
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Refresh"}
+            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("analytics.refresh")}
           </Button>
         </div>
       </div>
@@ -387,7 +389,7 @@ const AnalyticsPage = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Total Requests
+              {t("analytics.totalRequests")}
             </CardTitle>
             <Database className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -396,13 +398,13 @@ const AnalyticsPage = () => {
               {formatNumber(totalStats.requests)}
             </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600">+12.5%</span> from last period
+              <span className="text-green-600">+12.5%</span> {t("analytics.fromLastPeriod")}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
+            <CardTitle className="text-sm font-medium">{t("analytics.successRate")}</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
@@ -410,14 +412,14 @@ const AnalyticsPage = () => {
               {((totalStats.success / totalStats.requests) * 100).toFixed(1)}%
             </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600">+2.1%</span> from last period
+              <span className="text-green-600">+2.1%</span> {t("analytics.fromLastPeriod")}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Failed Requests
+              {t("analytics.failedRequests")}
             </CardTitle>
             <TrendingDown className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
@@ -426,21 +428,21 @@ const AnalyticsPage = () => {
               {formatNumber(totalStats.failed)}
             </div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-red-600">+5.2%</span> from last period
+              <span className="text-red-600">+5.2%</span> {t("analytics.fromLastPeriod")}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">
-              Avg Response Time
+              {t("analytics.avgResponseTime")}
             </CardTitle>
             <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalStats.avgResponse}ms</div>
+            <div className="text-2xl font-bold">{totalStats.avgResponse}{t("analytics.ms")}</div>
             <p className="text-xs text-muted-foreground">
-              <span className="text-green-600">-8.3%</span> from last period
+              <span className="text-green-600">-8.3%</span> {t("analytics.fromLastPeriod")}
             </p>
           </CardContent>
         </Card>
@@ -450,8 +452,8 @@ const AnalyticsPage = () => {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
         <Card className="col-span-4">
           <CardHeader>
-            <CardTitle>Request Trends</CardTitle>
-            <CardDescription>API request volume over time</CardDescription>
+            <CardTitle>{t("analytics.requestTrends")}</CardTitle>
+            <CardDescription>{t("analytics.apiRequestVolumeOverTime")}</CardDescription>
           </CardHeader>
           <CardContent>
             <ChartContainer config={chartConfig}>
@@ -494,11 +496,11 @@ const AnalyticsPage = () => {
       <Card>
         <CardHeader>
           <CardTitle>
-            Detailed {timeRange.charAt(0).toUpperCase() + timeRange.slice(1)}{" "}
-            Data
+            {t("analytics.detailed")} {timeRange.charAt(0).toUpperCase() + timeRange.slice(1)}{" "}
+            {t("analytics.data")}
           </CardTitle>
           <CardDescription>
-            Complete breakdown of API requests by {timeRange} period
+            {t("analytics.breakdownByPeriod", { range: timeRange })}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -508,17 +510,17 @@ const AnalyticsPage = () => {
               <TableRow>
                 <TableHead>
                   {timeRange === "daily"
-                    ? "Date"
+                    ? t("analytics.date")
                     : timeRange === "weekly"
-                      ? "Week"
-                      : "Month"}
+                      ? t("analytics.week")
+                      : t("analytics.month")}
                 </TableHead>
-                <TableHead>Total Requests</TableHead>
-                <TableHead>Successful</TableHead>
-                <TableHead>Failed</TableHead>
-                <TableHead>Success Rate</TableHead>
-                <TableHead>Avg Response (ms)</TableHead>
-                <TableHead>Trend</TableHead>
+                <TableHead>{t("analytics.totalRequests")}</TableHead>
+                <TableHead>{t("analytics.successful")}</TableHead>
+                <TableHead>{t("analytics.failed")}</TableHead>
+                <TableHead>{t("analytics.successRate")}</TableHead>
+                <TableHead>{t("analytics.avgResponseMs")}</TableHead>
+                <TableHead>{t("analytics.trend")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -537,7 +539,7 @@ const AnalyticsPage = () => {
                   <TableCell>
                     {((item.success / item.requests) * 100).toFixed(1)}%
                   </TableCell>
-                  <TableCell>{item.avgResponse}ms</TableCell>
+                  <TableCell>{item.avgResponse}{t("analytics.ms")}</TableCell>
                   <TableCell>
                     <div className="flex items-center">
                       {index > 0 &&

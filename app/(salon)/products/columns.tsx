@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown, MoreHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -48,6 +49,7 @@ export function ProductActionsMenu({
     setEditProduct: React.Dispatch<React.SetStateAction<Product | null>>
     triggerClassName?: string
 }) {
+  const t = useTranslations();
     return (
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -55,37 +57,37 @@ export function ProductActionsMenu({
                     variant="ghost"
                     className={cn("h-8 w-8 p-0 touch-manipulation", triggerClassName)}
                 >
-                    <span className="sr-only">Open menu</span>
+                    <span className="sr-only">{t("productsColumns.openMenu")}</span>
                     <MoreHorizontal className="h-4 w-4" />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                <DropdownMenuLabel>{t("productsColumns.actions")}</DropdownMenuLabel>
                 <DropdownMenuItem
                     onClick={() => navigator.clipboard.writeText(product.id.toString())}
                 >
-                    Copy product ID
+                    {t("productsColumns.copyProductId")}
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>View details</DropdownMenuItem>
+                <DropdownMenuItem>{t("productsColumns.viewDetails")}</DropdownMenuItem>
                 <DropdownMenuItem
                     onClick={() => {
                         setEditProduct(product)
                         setOpenEdit(true)
                     }}
                 >
-                    Edit product
+                    {t("productsColumns.editProduct")}
                 </DropdownMenuItem>
                 <DropdownMenuItem
                     onClick={async () => {
                         const response = await delete_product(product.id)
                         if (response.success) {
-                            toast.success("Deleted Product Successfully")
+                            toast.success(t("toasts.deletedProductSuccessfully"))
                             onProductDeleted()
                         }
                     }}
                 >
-                    Delete product
+                    {t("productsColumns.deleteProduct")}
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>
@@ -96,9 +98,11 @@ export function ProductActionsMenu({
 export const getProductColumns = ({
     onProductDeleted,
     setOpenEdit,
-    setEditProduct
+    setEditProduct,
+    t,
 }:
     {
+        t: ReturnType<typeof useTranslations<never>>
         onProductDeleted: () => void
         setOpenEdit: React.Dispatch<React.SetStateAction<boolean>>,
         setEditProduct: React.Dispatch<React.SetStateAction<Product | null>>,
@@ -113,14 +117,14 @@ export const getProductColumns = ({
                         (table.getIsSomePageRowsSelected() && "indeterminate")
                     }
                     onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-                    aria-label="Select all"
+                    aria-label={t("productsColumns.selectAll")}
                 />
             ),
             cell: ({ row }) => (
                 <Checkbox
                     checked={row.getIsSelected()}
                     onCheckedChange={(value) => row.toggleSelected(!!value)}
-                    aria-label="Select row"
+                    aria-label={t("productsColumns.selectRow")}
                 />
             ),
             enableSorting: false,
@@ -134,7 +138,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        ID
+                        {t("productsColumns.id")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -153,20 +157,20 @@ export const getProductColumns = ({
                     if (image.trim().length === 0) {
                         return <div className="flex items-center justify-center">
                             <div className="h-12 w-12 rounded-full bg-gray-200 text-[.7em] text-gray-500 text-center flex items-center justify-center">
-                                No Image
+                                {t("productsColumns.noImage")}
                             </div>
                         </div>
                     }
                     return (
                         <div className="flex items-center justify-center">
-                            <Image src={image} alt="Product Image" className="h-12 w-12 rounded-full" width={400} height={400} />
+                            <Image src={image} alt={t("productsColumns.productImage")} className="h-12 w-12 rounded-full" width={400} height={400} />
                         </div>
                     )
                 }
                 else {
                     return <div className="flex items-center justify-center">
                         <div className="h-12 w-12 rounded-full bg-gray-200 text-[.7em] text-gray-500 text-center flex items-center justify-center">
-                            No Image
+                            {t("productsColumns.noImage")}
                         </div>
                     </div>
                 }
@@ -181,7 +185,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Name
+                        {t("productsColumns.name")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -197,7 +201,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Brand
+                        {t("productsColumns.brand")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -223,7 +227,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Gender
+                        {t("productsColumns.gender")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -241,7 +245,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Price
+                        {t("productsColumns.price")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -257,7 +261,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Quantity
+                        {t("productsColumns.quantity")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -273,7 +277,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Status
+                        {t("productsColumns.status")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )
@@ -282,7 +286,7 @@ export const getProductColumns = ({
                 const isActive = row.getValue("is_active") as boolean
                 return (
                     <Badge variant={isActive ? "default" : "secondary"}>
-                        {isActive ? "Active" : "Inactive"}
+                        {isActive ? t("productsColumns.active") : t("productsColumns.inactive")}
                     </Badge>
                 )
             },
@@ -296,7 +300,7 @@ export const getProductColumns = ({
                         variant="ghost"
                         onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
                     >
-                        Created At
+                        {t("productsColumns.createdAt")}
                         <ArrowUpDown className="ml-2 h-4 w-4" />
                     </Button>
                 )

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { DashboardFilters } from "@/components/salon/DashboardFilters";
 import { ServiceAnalysisSection } from "@/components/salon/ServiceAnalysisSection";
@@ -22,6 +23,7 @@ interface SalonAnalysisOverviewProps {
  * skin / hair analysis pages.
  */
 export function SalonAnalysisOverview({ kind }: SalonAnalysisOverviewProps) {
+  const t = useTranslations();
   const [filters, setFilters] = useState<SalonDashboardFilters>({
     ...DEFAULT_SALON_FILTERS,
     service: kind,
@@ -32,9 +34,9 @@ export function SalonAnalysisOverview({ kind }: SalonAnalysisOverviewProps) {
     <div className="space-y-4">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-sm font-semibold">Salon-wide aggregates</h2>
+          <h2 className="text-sm font-semibold">{t("salonAnalysisOverview.salonWideAggregates")}</h2>
           <p className="text-xs text-muted-foreground">
-            Aggregated {kind} analysis metrics across all sessions
+            {t("salonAnalysisOverview.description", { kind })}
           </p>
         </div>
         <span className="text-xs text-muted-foreground">
@@ -45,10 +47,10 @@ export function SalonAnalysisOverview({ kind }: SalonAnalysisOverviewProps) {
       <DashboardFilters filters={filters} onChange={setFilters} />
 
       {loading ? (
-        <LoadingState message={`Loading ${kind} aggregates...`} />
+        <LoadingState message={t("salonAnalysisOverview.loading", { kind })} />
       ) : error || !data ? (
         <ErrorState
-          message={error ?? "No aggregated data available"}
+          message={error ?? t("salonAnalysisOverview.noData")}
           onRetry={reload}
         />
       ) : (

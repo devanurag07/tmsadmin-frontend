@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { TrendChart } from "@/components/charts/TrendChart";
 import { SERVICE_TREND_SERIES } from "@/components/kpi/ServiceMetricRow";
@@ -24,6 +25,7 @@ interface ServiceTrendsSectionProps {
 
 /** Services by Customer / Usage trend charts across VTO, skin and hair. */
 export function ServiceTrendsSection({ vto, createdAt, salonTrend }: ServiceTrendsSectionProps) {
+  const t = useTranslations();
   const [serviceChartMonths, setServiceChartMonths] = useState<ChartMonthOption>(6);
   const created = new Date(createdAt);
   // Unprojected lifetime trends; prepareVtoMonthlyTrend slices and projects them.
@@ -48,11 +50,11 @@ export function ServiceTrendsSection({ vto, createdAt, salonTrend }: ServiceTren
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-sm font-semibold">Service Trends</h2>
+          <h2 className="text-sm font-semibold">{t("serviceTrendsSection.serviceTrends")}</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             {serviceChartMonths === 1
-              ? "Actual counts for the current month"
-              : "Multi-month view projects current month at 30-day pace (usage ÷ day × 30)"}
+              ? t("serviceTrendsSection.actualCountsForTheCurrentMonth")
+              : t("serviceTrendsSection.multiMonthViewProjectsCurrentMonth")}
           </p>
         </div>
         <ToggleGroup
@@ -76,8 +78,8 @@ export function ServiceTrendsSection({ vto, createdAt, salonTrend }: ServiceTren
           <TrendChart
             key={`service-customers-${serviceChartMonths}`}
             chartKey={serviceChartMonths}
-            title="Services by Customer"
-            description={`Unique customers per service · ${serviceRangeLabel}`}
+            title={t("serviceTrendsSection.servicesByCustomer")}
+            description={t("serviceTrendsSection.uniqueCustomers", { range: serviceRangeLabel })}
             data={prepareVtoMonthlyTrend(customerTrend, serviceChartMonths)}
             series={SERVICE_TREND_SERIES}
           />
@@ -85,8 +87,8 @@ export function ServiceTrendsSection({ vto, createdAt, salonTrend }: ServiceTren
         <TrendChart
           key={`service-usage-${serviceChartMonths}`}
           chartKey={serviceChartMonths}
-          title="Services by Usage"
-          description={`Every try-on and analysis per service · ${serviceRangeLabel}`}
+          title={t("serviceTrendsSection.servicesByUsage")}
+          description={t("serviceTrendsSection.everyTryOn", { range: serviceRangeLabel })}
           data={prepareVtoMonthlyTrend(usageTrend, serviceChartMonths)}
           series={SERVICE_TREND_SERIES}
         />

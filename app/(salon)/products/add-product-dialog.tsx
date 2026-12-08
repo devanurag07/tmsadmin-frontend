@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -40,16 +41,16 @@ import { add_product } from "@/lib/api/products/add_product"
 import { upload_product_image } from "@/lib/api/products/upload_image"
 import Image from "next/image"
 const productFormSchema = z.object({
-    name: z.string().min(1, "Product name is required"),
-    brand: z.string().min(1, "Brand is required"),
-    description: z.string().min(1, "Description is required"),
+    name: z.string().min(1, "productNameIsRequired"),
+    brand: z.string().min(1, "brandIsRequired"),
+    description: z.string().min(1, "descriptionIsRequired"),
     gender: z.enum(["male", "female", "unisex"]),
-    quantity: z.string().min(1, "Quantity is required"),
+    quantity: z.string().min(1, "quantityIsRequired"),
     is_active: z.boolean(),
-    category: z.string().min(1, "Category is required"),
+    category: z.string().min(1, "categoryIsRequired"),
     sub_category: z.string(),
     price: z.number(),
-    image: z.string().min(1, "Image is required"),
+    image: z.string().min(1, "imageIsRequired"),
     product_type: z.enum(["skin", "hair"]),
 })
 
@@ -60,6 +61,7 @@ interface AddProductDialogProps {
 }
 
 export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
+  const t = useTranslations();
     const [open, setOpen] = useState(false)
     const [loading, setLoading] = useState(false)
     const [categories, setCategories] = useState<ProductCategory[]>();
@@ -100,7 +102,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
         if (file) {
             const validTypes = ["image/jpeg", "image/png", "image/jpg"];
             if (!validTypes.includes(file.type)) {
-                toast.error("Invalid file type. Only jpg, png, and jpeg are allowed.");
+                toast.error(t("toasts.invalidFileTypeOnlyJpgPng"));
                 setImageFile(null);
                 setImagePreview(null);
                 setImageUrl("");
@@ -130,7 +132,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                 const imageUrl = encodeURI((uploadRes as any).data);
                 setImageUrl(imageUrl);
                 form.setValue('image', (uploadRes as any).data);
-                toast.success("Image uploaded successfully");
+                toast.success(t("toasts.imageUploadedSuccessfully"));
             } else {
                 setImageUrl("");
                 setImageFile(null);
@@ -145,7 +147,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
         try {
             setLoading(true)
             if (!imageUrl) {
-                toast.error("Please upload a product image before submitting.");
+                toast.error(t("toasts.pleaseUploadAProductImageBefore"));
                 setLoading(false);
                 return;
             }
@@ -164,7 +166,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
             if (response.success) {
                 onProductAdded();
             }
-            toast.success("Product created successfully!")
+            toast.success(t("toasts.productCreatedSuccessfully"))
             form.reset()
             setImageFile(null);
             setImagePreview(null);
@@ -174,7 +176,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
             onProductAdded()
         } catch (error) {
             console.error("Error creating product:", error)
-            toast.error("Failed to create product. Please try again.")
+            toast.error(t("toasts.failedToCreateProductPleaseTry"))
         } finally {
             setLoading(false)
         }
@@ -189,14 +191,14 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
             <DialogTrigger asChild>
                 <Button>
                     <Plus className="mr-2 h-4 w-4" />
-                    Add Product
+                    {t("addProductDialog.addProduct")}
                 </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
-                    <DialogTitle>Add New Product</DialogTitle>
+                    <DialogTitle>{t("addProductDialog.addNewProduct")}</DialogTitle>
                     <DialogDescription>
-                        Fill in the details below to create a new product. Click save when you are done.
+                        {t("addProductDialog.fillInTheDetailsBelowTo")}
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -207,9 +209,9 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 name="name"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Product Name</FormLabel>
+                                        <FormLabel>{t("addProductDialog.productName")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Enter product name" {...field} />
+                                            <Input placeholder={t("addProductDialog.enterProductName")} {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -220,9 +222,9 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 name="brand"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Brand</FormLabel>
+                                        <FormLabel>{t("addProductDialog.brand")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Enter brand name" {...field} />
+                                            <Input placeholder={t("addProductDialog.enterBrandName")} {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -235,10 +237,10 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                             name="description"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Description</FormLabel>
+                                    <FormLabel>{t("addProductDialog.description")}</FormLabel>
                                     <FormControl>
                                         <Textarea
-                                            placeholder="Enter product description"
+                                            placeholder={t("addProductDialog.enterProductDescription")}
                                             className="resize-none"
                                             {...field}
                                         />
@@ -250,7 +252,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
 
                         {/* Image upload input */}
                         <div className="flex flex-col gap-2">
-                            <label className="font-medium">Product Image</label>
+                            <label className="font-medium">{t("addProductDialog.productImage")}</label>
                             <input
                                 type="file"
                                 accept="image/jpeg,image/png,image/jpg"
@@ -258,7 +260,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 disabled={loading || imageUploading}
                             />
                             {imagePreview && (
-                                <Image src={imagePreview} alt="Preview" className="w-32 h-32 object-cover rounded border mt-2"  width={400} height={400}/>
+                                <Image src={imagePreview} alt={t("addProductDialog.preview")} className="w-32 h-32 object-cover rounded border mt-2"  width={400} height={400}/>
                             )}
                             {imageUploading && (
                                 <div className="w-32 mt-2">
@@ -268,11 +270,11 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                             style={{ width: `${imageUploadProgress}%` }}
                                         ></div>
                                     </div>
-                                    <span className="text-xs">Uploading: {imageUploadProgress}%</span>
+                                    <span className="text-xs">{t("addProductDialog.uploading")} {imageUploadProgress}%</span>
                                 </div>
                             )}
                             {imageUrl && !imageUploading && (
-                                <span className="text-xs text-green-600">Image uploaded!</span>
+                                <span className="text-xs text-green-600">{t("addProductDialog.imageUploaded")}</span>
                             )}
                             <div className="error text-red-500">
                                 {form.getFieldState('image')?.error?.message}
@@ -285,17 +287,17 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 name="gender"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Gender</FormLabel>
+                                        <FormLabel>{t("addProductDialog.gender")}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select gender" />
+                                                    <SelectValue placeholder={t("addProductDialog.selectGender")} />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                <SelectItem value="male">Male</SelectItem>
-                                                <SelectItem value="female">Female</SelectItem>
-                                                <SelectItem value="unisex">Unisex</SelectItem>
+                                                <SelectItem value="male">{t("addProductDialog.male")}</SelectItem>
+                                                <SelectItem value="female">{t("addProductDialog.female")}</SelectItem>
+                                                <SelectItem value="unisex">{t("addProductDialog.unisex")}</SelectItem>
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -307,16 +309,16 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 name="product_type"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Product Type</FormLabel>
+                                        <FormLabel>{t("addProductDialog.productType")}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select type" />
+                                                    <SelectValue placeholder={t("addProductDialog.selectType")} />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                <SelectItem value="hair">Hair</SelectItem>
-                                                <SelectItem value="skin">Skin</SelectItem>
+                                                <SelectItem value="hair">{t("addProductDialog.hair")}</SelectItem>
+                                                <SelectItem value="skin">{t("addProductDialog.skin")}</SelectItem>
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -328,9 +330,9 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 name="quantity"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Quantity</FormLabel>
+                                        <FormLabel>{t("addProductDialog.quantity")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="e.g., 30ML" {...field} />
+                                            <Input placeholder={t("addProductDialog.eG30ml")} {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -344,7 +346,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 name="category"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Category</FormLabel>
+                                        <FormLabel>{t("addProductDialog.category")}</FormLabel>
                                         <Select onValueChange={(value: string) => {
                                             if (categories) {
                                                 const category_id = Number.parseInt(value);
@@ -357,7 +359,7 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                         }} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select category" />
+                                                    <SelectValue placeholder={t("addProductDialog.selectCategory")} />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
@@ -377,11 +379,11 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                             name="sub_category"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Sub-Category</FormLabel>
+                                    <FormLabel>{t("addProductDialog.subCategory")}</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select sub-category" />
+                                                <SelectValue placeholder={t("addProductDialog.selectSubCategory")} />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -401,9 +403,9 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                             name="price"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Price</FormLabel>
+                                    <FormLabel>{t("addProductDialog.price")}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Enter price" {...field} onChange={(e) => field.onChange(Number.parseInt(e.target.value.replace(/[^0-9.]/g, '')))} type="number" />
+                                        <Input placeholder={t("addProductDialog.enterPrice")} {...field} onChange={(e) => field.onChange(Number.parseInt(e.target.value.replace(/[^0-9.]/g, '')))} type="number" />
                                     </FormControl>
                                 </FormItem>
 
@@ -415,9 +417,9 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                             render={({ field }) => (
                                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                     <div className="space-y-0.5">
-                                        <FormLabel className="text-base">Active Status</FormLabel>
+                                        <FormLabel className="text-base">{t("addProductDialog.activeStatus")}</FormLabel>
                                         <FormDescription>
-                                            Enable this to make the product available for purchase
+                                            {t("addProductDialog.enableThisToMakeTheProduct")}
                                         </FormDescription>
                                     </div>
                                     <FormControl>
@@ -437,10 +439,10 @@ export function AddProductDialog({ onProductAdded }: AddProductDialogProps) {
                                 onClick={() => setOpen(false)}
                                 disabled={loading}
                             >
-                                Cancel
+                                {t("addProductDialog.cancel")}
                             </Button>
                             <Button type="submit" disabled={loading}>
-                                {loading ? "Creating..." : "Create Product"}
+                                {loading ? t("addProductDialog.creating") : t("addProductDialog.createProduct")}
                             </Button>
                         </DialogFooter>
                     </form>

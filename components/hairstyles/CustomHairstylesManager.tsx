@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AlertCircle, Check, ImagePlus, Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
@@ -92,8 +93,9 @@ function GenderToggle({
   onChange: (g: HairstyleGender) => void;
   disabled?: boolean;
 }) {
+  const t = useTranslations();
   return (
-    <div className="inline-flex rounded-md border p-0.5" role="group" aria-label="Gender">
+    <div className="inline-flex rounded-md border p-0.5" role="group" aria-label={t("customHairstylesManager.gender")}>
       {(["female", "male"] as const).map((g) => (
         <button
           key={g}
@@ -106,7 +108,7 @@ function GenderToggle({
             value === g ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
           )}
         >
-          {g === "female" ? "Female" : "Male"}
+          {g === "female" ? t("customHairstylesManager.female") : t("customHairstylesManager.male")}
         </button>
       ))}
     </div>
@@ -115,6 +117,7 @@ function GenderToggle({
 
 /** Click or drop images. `compact` is the "add more" strip above the list. */
 function DropZone({ onFiles, compact, disabled }: { onFiles: (files: File[]) => void; compact?: boolean; disabled?: boolean }) {
+  const t = useTranslations();
   const input = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
   return (
@@ -156,7 +159,7 @@ function DropZone({ onFiles, compact, disabled }: { onFiles: (files: File[]) => 
         <>
           <ImagePlus className="h-4 w-4 text-muted-foreground" />
           <span>
-            <span className="font-medium text-primary">Add more photos</span> or drop them here
+            {t.rich("customHairstylesManager.addMoreOrDrop", { b: (c) => <span className="font-medium text-primary">{c}</span> })}
           </span>
         </>
       ) : (
@@ -166,10 +169,10 @@ function DropZone({ onFiles, compact, disabled }: { onFiles: (files: File[]) => 
           </div>
           <div>
             <p className="font-medium">
-              <span className="text-primary">Choose photos</span> or drag and drop them here
+              {t.rich("customHairstylesManager.chooseOrDrag", { b: (c) => <span className="text-primary">{c}</span> })}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-              JPG or PNG, up to {MAX_FILES} at once. One photo per hairstyle; it&apos;s the tile customers see on the mirror.
+              {t("customHairstylesManager.fileHint", { max: MAX_FILES })}
             </p>
           </div>
         </>
@@ -179,6 +182,7 @@ function DropZone({ onFiles, compact, disabled }: { onFiles: (files: File[]) => 
 }
 
 export function CustomHairstylesManager({ api, upload }: { api: CustomHairstylesApi; upload: UploadImage }) {
+  const t = useTranslations();
   const [hairstyles, setHairstyles] = useState<CustomHairstyle[]>([]);
   const [loading, setLoading] = useState(true);
   const [genderFilter, setGenderFilter] = useState<"all" | HairstyleGender>("all");
@@ -190,7 +194,7 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
     try {
       setHairstyles(await api.list());
     } catch {
-      toast.error("Failed to load hairstyles");
+      toast.error(t("toasts.failedToLoadHairstyles"));
     } finally {
       setLoading(false);
     }
@@ -207,18 +211,18 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
       const updated = await api.update(h.id, { is_active: !h.is_active });
       setHairstyles((prev) => prev.map((x) => (x.id === h.id ? { ...x, ...updated } : x)));
     } catch {
-      toast.error("Failed to update hairstyle");
+      toast.error(t("toasts.failedToUpdateHairstyle"));
     }
   };
 
   const remove = async (h: CustomHairstyle) => {
-    if (!window.confirm(`Delete "${h.name}"? It will no longer show on the mirror.`)) return;
+    if (!window.confirm(t("customHairstylesManager.confirmDelete", { name: h.name }))) return;
     try {
       await api.remove(h.id);
       setHairstyles((prev) => prev.filter((x) => x.id !== h.id));
-      toast.success("Hairstyle deleted");
+      toast.success(t("toasts.hairstyleDeleted"));
     } catch {
-      toast.error("Failed to delete hairstyle");
+      toast.error(t("toasts.failedToDeleteHairstyle"));
     }
   };
 
@@ -231,7 +235,7 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
         <div className="flex gap-2">
           {(["all", "female", "male"] as const).map((g) => (
             <Button key={g} size="sm" variant={genderFilter === g ? "default" : "outline"} onClick={() => setGenderFilter(g)}>
-              {g === "all" ? "All" : g === "female" ? "Female" : "Male"}
+              {g === "all" ? t("customHairstylesManager.all") : g === "female" ? t("customHairstylesManager.female") : t("customHairstylesManager.male")}
               {!loading && (
                 <span className="ml-1.5 tabular-nums opacity-70">{g === "all" ? hairstyles.length : count(g)}</span>
               )}
@@ -240,7 +244,7 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
         </div>
         <Button onClick={() => setAdding({ files: [] })} className="w-full sm:w-auto">
           <Plus className="mr-2 h-4 w-4" />
-          Add hairstyles
+          {t("customHairstylesManager.addHairstyles")}
         </Button>
       </div>
 
@@ -253,7 +257,7 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
       ) : hairstyles.length === 0 ? (
         <DropZone onFiles={(files) => setAdding({ files })} />
       ) : shown.length === 0 ? (
-        <p className="py-10 text-center text-sm text-muted-foreground">No {genderFilter} hairstyles yet.</p>
+        <p className="py-10 text-center text-sm text-muted-foreground">{t("customHairstylesManager.noneYet", { gender: genderFilter })}</p>
       ) : (
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {shown.map((h) => (
@@ -266,7 +270,7 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
                 </Badge>
                 {!h.is_active && (
                   <Badge variant="outline" className="absolute right-2 top-2 bg-background">
-                    Hidden
+                    {t("customHairstylesManager.hidden")}
                   </Badge>
                 )}
               </div>
@@ -278,17 +282,17 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
                 <div className="mt-auto flex items-center justify-between pt-1">
                   <label className="flex items-center gap-2 text-xs">
                     <Switch checked={h.is_active} onCheckedChange={() => toggleActive(h)} />
-                    {h.is_active ? "Shown" : "Hidden"}
+                    {h.is_active ? t("customHairstylesManager.shown") : t("customHairstylesManager.hidden")}
                   </label>
                   <div className="flex">
-                    <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Edit" onClick={() => setEditing(h)}>
+                    <Button variant="ghost" size="icon" className="h-8 w-8" aria-label={t("customHairstylesManager.edit")} onClick={() => setEditing(h)}>
                       <Pencil className="h-4 w-4" />
                     </Button>
                     <Button
                       variant="ghost"
                       size="icon"
                       className="h-8 w-8 text-destructive hover:text-destructive"
-                      aria-label="Delete"
+                      aria-label={t("customHairstylesManager.delete")}
                       onClick={() => remove(h)}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -342,9 +346,10 @@ function AddHairstylesDialog({
   create: CustomHairstylesApi["create"];
   onCreated: (created: CustomHairstyle[]) => void;
 }) {
+  const t = useTranslations();
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [saving, setSaving] = useState(false);
-  const [phase, setPhase] = useState<string | null>(null);
+  const [phase, setPhase] = useState<"uploading" | "saving" | null>(null);
   /** Missing fields are only flagged after the first save attempt. */
   const [showErrors, setShowErrors] = useState(false);
 
@@ -357,10 +362,10 @@ function AddHairstylesDialog({
 
   const addFiles = (files: File[]) => {
     const images = files.filter((f) => ACCEPTED_TYPES.includes(f.type));
-    if (images.length < files.length) toast.error("Only JPG and PNG photos can be added");
+    if (images.length < files.length) toast.error(t("toasts.onlyJpgAndPngPhotosCan"));
     setDrafts((prev) => {
       const room = MAX_FILES - prev.length;
-      if (images.length > room) toast.error(`You can add up to ${MAX_FILES} hairstyles at once`);
+      if (images.length > room) toast.error(t("toasts.youCanAddUpToTpl", { MAX_FILES }));
       return [
         ...prev,
         ...images.slice(0, room).map((file) => ({
@@ -417,7 +422,7 @@ function AddHairstylesDialog({
     setSaving(true);
     try {
       // Upload in small parallel batches; images uploaded on an earlier attempt are reused.
-      setPhase("Uploading photos…");
+      setPhase("uploading");
       const urls = new Map(drafts.filter((d) => d.url).map((d) => [d.key, d.url!]));
       const queue = drafts.filter((d) => !d.url);
       let failed = 0;
@@ -437,16 +442,16 @@ function AddHairstylesDialog({
       };
       await Promise.all(Array.from({ length: PARALLEL_UPLOADS }, worker));
       if (failed) {
-        toast.error(`${failed} photo${failed === 1 ? "" : "s"} failed to upload. Remove ${failed === 1 ? "it" : "them"} or try again.`);
+        toast.error(t("customHairstylesManager.uploadFailed", { count: failed }));
         return;
       }
 
-      setPhase("Saving hairstyles…");
+      setPhase("saving");
       const created = await create(
         drafts.map((d) => ({ name: d.name.trim(), prompt: d.prompt.trim(), gender: d.gender, image: urls.get(d.key)! })),
       );
       onCreated(created);
-      toast.success(`${created.length} hairstyle${created.length === 1 ? "" : "s"} added`);
+      toast.success(t("toasts.addedTpl", { count: created.length }));
       reset();
       onClose();
     } catch (e) {
@@ -465,10 +470,9 @@ function AddHairstylesDialog({
         onEscapeKeyDown={(e) => saving && e.preventDefault()}
       >
         <DialogHeader className="border-b p-6 pb-4">
-          <DialogTitle>Add hairstyles</DialogTitle>
+          <DialogTitle>{t("customHairstylesManager.addHairstyles")}</DialogTitle>
           <DialogDescription>
-            Add a photo, a name and a prompt for each hairstyle. The photo is what customers see on the mirror; the prompt tells the AI how to style
-            their hair.
+            {t("customHairstylesManager.addAPhotoANameAnd")}
           </DialogDescription>
         </DialogHeader>
 
@@ -479,10 +483,10 @@ function AddHairstylesDialog({
             <>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="text-sm font-medium">
-                  {drafts.length} photo{drafts.length === 1 ? "" : "s"}
+                  {t("customHairstylesManager.photoCount", { count: drafts.length })}
                 </p>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  Set all to
+                  {t("customHairstylesManager.setAllTo")}
                   <GenderToggle
                     value={drafts.every((d) => d.gender === drafts[0].gender) ? drafts[0].gender : null}
                     onChange={setAllGenders}
@@ -516,7 +520,7 @@ function AddHairstylesDialog({
                             {d.status === "uploading" && <Loader2 className="h-3 w-3 animate-spin" />}
                             {d.status === "uploaded" && <Check className="h-3 w-3 text-primary" />}
                             {d.status === "error" && <AlertCircle className="h-3 w-3" />}
-                            {d.status === "uploading" ? "Uploading" : d.status === "uploaded" ? "Uploaded" : "Failed"}
+                            {d.status === "uploading" ? t("customHairstylesManager.uploading") : d.status === "uploaded" ? t("customHairstylesManager.uploaded") : t("customHairstylesManager.failed")}
                           </div>
                         )}
                       </div>
@@ -524,7 +528,7 @@ function AddHairstylesDialog({
                       <div className="grid min-w-0 flex-1 gap-3 pr-8">
                         <div className="flex flex-wrap items-end gap-3">
                           <div className="min-w-[180px] flex-1 space-y-1">
-                            <Label htmlFor={`name-${d.key}`}>Name</Label>
+                            <Label htmlFor={`name-${d.key}`}>{t("customHairstylesManager.name")}</Label>
                             <Input
                               id={`name-${d.key}`}
                               value={d.name}
@@ -537,7 +541,7 @@ function AddHairstylesDialog({
                           <GenderToggle value={d.gender} onChange={(gender) => updateDraft(d.key, { gender })} disabled={saving} />
                         </div>
                         <div className="space-y-1">
-                          <Label htmlFor={`prompt-${d.key}`}>Prompt</Label>
+                          <Label htmlFor={`prompt-${d.key}`}>{t("customHairstylesManager.prompt")}</Label>
                           <Textarea
                             id={`prompt-${d.key}`}
                             rows={2}
@@ -551,7 +555,7 @@ function AddHairstylesDialog({
                         </div>
                         {(nameMissing || promptMissing || d.error) && (
                           <p className="text-xs text-destructive">
-                            {d.error ?? `${[nameMissing && "Name", promptMissing && "Prompt"].filter(Boolean).join(" and ")} required`}
+                            {d.error ?? (nameMissing && promptMissing ? t("customHairstylesManager.nameAndPromptAreRequired") : nameMissing ? t("customHairstylesManager.nameRequired") : t("customHairstylesManager.promptRequired"))}
                           </p>
                         )}
                       </div>
@@ -560,7 +564,7 @@ function AddHairstylesDialog({
                         variant="ghost"
                         size="icon"
                         className="absolute right-2 top-2 h-7 w-7"
-                        aria-label={`Remove photo ${i + 1}`}
+                        aria-label={t("customHairstylesManager.removePhotoN", { n: i + 1 })}
                         onClick={() => removeDraft(d.key)}
                         disabled={saving}
                       >
@@ -580,22 +584,22 @@ function AddHairstylesDialog({
           <div className="min-w-0 flex-1 text-sm text-muted-foreground">
             {saving ? (
               <div className="space-y-1.5">
-                <p>{phase === "Uploading photos…" ? `Uploading photos… ${uploadedCount} of ${drafts.length}` : phase}</p>
-                <Progress value={phase === "Uploading photos…" ? (uploadedCount / drafts.length) * 100 : 100} className="h-1.5" />
+                <p>{phase === "uploading" ? t("customHairstylesManager.uploadingProgress", { done: uploadedCount, total: drafts.length }) : phase === "saving" ? t("customHairstylesManager.savingHairstyles") : null}</p>
+                <Progress value={phase === "uploading" ? (uploadedCount / drafts.length) * 100 : 100} className="h-1.5" />
               </div>
             ) : showErrors && missing ? (
               <p className="text-destructive">
-                {missing} hairstyle{missing === 1 ? " needs" : "s need"} a name and prompt
+                {t("customHairstylesManager.missingCount", { count: missing })}
               </p>
             ) : null}
           </div>
           <div className="flex gap-2">
             <Button variant="outline" onClick={close} disabled={saving}>
-              Cancel
+              {t("customHairstylesManager.cancel")}
             </Button>
             <Button onClick={save} disabled={saving || drafts.length === 0}>
               {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {drafts.length ? `Add ${drafts.length} hairstyle${drafts.length === 1 ? "" : "s"}` : "Add hairstyles"}
+              {drafts.length ? t("customHairstylesManager.addCount", { count: drafts.length }) : t("customHairstylesManager.addHairstyles")}
             </Button>
           </div>
         </DialogFooter>
@@ -615,6 +619,7 @@ function EditHairstyleDialog({
   onSave: (id: number, data: Partial<NewCustomHairstyle>) => Promise<void>;
   upload: UploadImage;
 }) {
+  const t = useTranslations();
   const [form, setForm] = useState<NewCustomHairstyle | null>(null);
   const [newImage, setNewImage] = useState<{ file: File; preview: string } | null>(null);
   const [saving, setSaving] = useState(false);
@@ -639,7 +644,7 @@ function EditHairstyleDialog({
     try {
       const image = newImage ? await upload(newImage.file) : form.image;
       await onSave(hairstyle.id, { ...form, name: form.name.trim(), prompt: form.prompt.trim(), image });
-      toast.success("Hairstyle updated");
+      toast.success(t("toasts.hairstyleUpdated"));
       onClose();
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed to update hairstyle");
@@ -655,7 +660,7 @@ function EditHairstyleDialog({
     <Dialog open={!!hairstyle} onOpenChange={(open) => !open && !saving && onClose()}>
       <DialogContent className="sm:max-w-[600px]">
         <DialogHeader>
-          <DialogTitle>Edit hairstyle</DialogTitle>
+          <DialogTitle>{t("customHairstylesManager.editHairstyle")}</DialogTitle>
         </DialogHeader>
         {form && (
           <div className="flex flex-col gap-5 sm:flex-row">
@@ -664,13 +669,13 @@ function EditHairstyleDialog({
               onClick={() => fileInput.current?.click()}
               disabled={saving}
               className="group relative h-48 w-36 shrink-0 self-center overflow-hidden rounded-md bg-muted sm:self-start"
-              aria-label="Change photo"
+              aria-label={t("customHairstylesManager.changePhoto")}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={newImage?.preview ?? form.image} alt="" className="h-full w-full object-cover object-top" />
               <span className="absolute inset-x-0 bottom-0 flex items-center justify-center gap-1 bg-background/90 py-1.5 text-xs font-medium opacity-90 group-hover:opacity-100">
                 <ImagePlus className="h-3.5 w-3.5" />
-                Change photo
+                {t("customHairstylesManager.changePhoto")}
               </span>
               <input
                 ref={fileInput}
@@ -679,7 +684,7 @@ function EditHairstyleDialog({
                 className="hidden"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
-                  if (file && !ACCEPTED_TYPES.includes(file.type)) toast.error("Only JPG and PNG photos can be added");
+                  if (file && !ACCEPTED_TYPES.includes(file.type)) toast.error(t("toasts.onlyJpgAndPngPhotosCan"));
                   else if (file) setNewImage({ file, preview: URL.createObjectURL(file) });
                   e.target.value = "";
                 }}
@@ -687,7 +692,7 @@ function EditHairstyleDialog({
             </button>
             <div className="grid flex-1 content-start gap-4">
               <div className="space-y-1">
-                <Label htmlFor="edit-name">Name</Label>
+                <Label htmlFor="edit-name">{t("customHairstylesManager.name")}</Label>
                 <Input
                   id="edit-name"
                   value={form.name}
@@ -697,13 +702,13 @@ function EditHairstyleDialog({
                 />
               </div>
               <div className="space-y-1">
-                <Label>Gender</Label>
+                <Label>{t("customHairstylesManager.gender")}</Label>
                 <div>
                   <GenderToggle value={form.gender} onChange={(gender) => setForm({ ...form, gender })} disabled={saving} />
                 </div>
               </div>
               <div className="space-y-1">
-                <Label htmlFor="edit-prompt">Prompt</Label>
+                <Label htmlFor="edit-prompt">{t("customHairstylesManager.prompt")}</Label>
                 <Textarea
                   id="edit-prompt"
                   rows={4}
@@ -713,18 +718,18 @@ function EditHairstyleDialog({
                   aria-invalid={promptMissing}
                   className={cn("resize-none", promptMissing && "border-destructive")}
                 />
-                {(nameMissing || promptMissing) && <p className="text-xs text-destructive">Name and prompt are required</p>}
+                {(nameMissing || promptMissing) && <p className="text-xs text-destructive">{t("customHairstylesManager.nameAndPromptAreRequired")}</p>}
               </div>
             </div>
           </div>
         )}
         <DialogFooter>
           <Button variant="outline" onClick={onClose} disabled={saving}>
-            Cancel
+            {t("customHairstylesManager.cancel")}
           </Button>
           <Button onClick={save} disabled={saving}>
             {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Save changes
+            {t("customHairstylesManager.saveChanges")}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -20,8 +20,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useTranslation } from "@/lib/i18n/language-provider";
-import { LANGUAGES, Language } from "@/lib/i18n/translations";
+import { useTranslations } from "next-intl";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   getCurrentSalon,
   updateCurrentSalon,
@@ -118,7 +118,7 @@ const dummyProfileData: ProfileData = {
 };
 
 const ProfilePage = () => {
-  const { t, language, setLanguage } = useTranslation();
+  const t = useTranslations();
   const [profile, setProfile] = useState<ProfileData>(dummyProfileData);
   const [salonData, setSalonData] = useState<SalonData | null>(null);
   const [loadingSalonData, setLoadingSalonData] = useState(false);
@@ -206,14 +206,14 @@ const ProfilePage = () => {
         }));
         setIsEditingSalon(false);
         // Show success message
-        alert("Salon information updated successfully!");
+        alert(t("toasts.salonInformationUpdatedSuccessfully"));
       } else {
         console.error("Failed to update salon:", response.message);
-        alert(`Failed to update salon: ${response.message}`);
+        alert(t("toasts.updateSalonFailed", { message: response.message ?? "" }));
       }
     } catch (error) {
       console.error("Failed to update salon data:", error);
-      alert("Failed to update salon data. Please try again.");
+      alert(t("toasts.failedToUpdateSalonDataPlease"));
     } finally {
       setLoadingSalon(false);
     }
@@ -222,18 +222,18 @@ const ProfilePage = () => {
   // Security password change handler
   const handlePasswordChange = async () => {
     if (newPassword !== confirmPassword) {
-      alert("Passwords do not match");
+      alert(t("toasts.passwordsDoNotMatch"));
       return;
     }
 
     if (!password || !newPassword || !confirmPassword) {
-      alert("Please fill in all password fields");
+      alert(t("toasts.pleaseFillInAllPasswordFields"));
       return;
     }
 
     // Basic password validation
     if (newPassword.length < 6) {
-      alert("New password must be at least 6 characters long");
+      alert(t("toasts.newPasswordMustBeAtLeast"));
       return;
     }
 
@@ -252,13 +252,13 @@ const ProfilePage = () => {
         setNewPassword("");
         setConfirmPassword("");
         setIsEditingSecurity(false);
-        alert("Password changed successfully!");
+        alert(t("toasts.passwordChangedSuccessfully"));
       } else {
-        alert(`Failed to change password: ${response.message}`);
+        alert(t("toasts.changePasswordFailed", { message: response.message ?? "" }));
       }
     } catch (error) {
       console.error("Failed to change password:", error);
-      alert("Failed to change password. Please try again.");
+      alert(t("toasts.failedToChangePasswordPleaseTry"));
     } finally {
       setLoadingSecurity(false);
     }
@@ -302,18 +302,7 @@ const ProfilePage = () => {
           <CardDescription>{t("profile.languageDesc")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <Select value={language} onValueChange={(v) => setLanguage(v as Language)}>
-            <SelectTrigger className="w-full sm:w-[240px]" aria-label={t("profile.language")}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {LANGUAGES.map((l) => (
-                <SelectItem key={l.code} value={l.code}>
-                  {l.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <LanguageSwitcher className="w-full sm:w-[240px]" />
         </CardContent>
       </Card>
 
@@ -321,19 +310,19 @@ const ProfilePage = () => {
         <div className="img flex flex-col items-center gap-8 md:flex-row md:items-center md:justify-between md:gap-10">
           {/* Current Logo */}
           <div className="flex flex-col items-center">
-            <span className="font-semibold mb-2 text-gray-500">Current</span>
+            <span className="font-semibold mb-2 text-gray-500">{t("profile.current")}</span>
             <div className="w-[100px] h-[100px] bg-black border border-gray-300 flex items-center justify-center rounded shadow-inner overflow-hidden">
               {profile.salon.logo_image != null &&
               profile.salon.logo_image !== "" ? (
                 <Image
                   width={100}
                   height={100}
-                  alt="Current salon logo"
+                  alt={t("profile.currentSalonLogo")}
                   className="object-contain w-full h-full"
                   src={profile.salon.logo_image}
                 />
               ) : (
-                <span className="text-xs text-gray-400">No Logo</span>
+                <span className="text-xs text-gray-400">{t("profile.noLogo")}</span>
               )}
             </div>
           </div>
@@ -342,22 +331,22 @@ const ProfilePage = () => {
             <span className="material-symbols-outlined rotate-90 text-3xl text-gray-400 select-none md:rotate-0">
               &#8594;
             </span>
-            <span className="sr-only">to</span>
+            <span className="sr-only">{t("profile.to")}</span>
           </div>
           {/* New Preview Logo */}
           <div className="flex flex-col items-center">
-            <span className="font-semibold mb-2 text-gray-500">Preview</span>
+            <span className="font-semibold mb-2 text-gray-500">{t("profile.preview")}</span>
             <div className="w-[100px] h-[100px] bg-black border border-gray-300 flex items-center justify-center rounded shadow-inner overflow-hidden">
               {salonLogoImg ? (
                 <Image
                   width={100}
                   height={100}
-                  alt="Preview new salon logo"
+                  alt={t("profile.previewNewSalonLogo")}
                   className="object-contain w-full h-full"
                   src={URL.createObjectURL(salonLogoImg)}
                 />
               ) : (
-                <span className="text-xs text-gray-400">No Change</span>
+                <span className="text-xs text-gray-400">{t("profile.noChange")}</span>
               )}
             </div>
           </div>
@@ -377,7 +366,7 @@ const ProfilePage = () => {
                 handleInputImage();
               }}
             >
-              Choose Image
+              {t("profile.chooseImage")}
             </Button>
 
             <Button
@@ -385,7 +374,7 @@ const ProfilePage = () => {
                 updateImage();
               }}
             >
-              Save Image
+              {t("profile.saveImage")}
             </Button>
           </div>
         </div>
@@ -577,7 +566,7 @@ const ProfilePage = () => {
                   type={showPassword ? "text" : "password"}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter current password"
+                  placeholder={t("profile.enterCurrentPassword")}
                   disabled={!isEditingSecurity}
                 />
                 {isEditingSecurity && (
@@ -605,18 +594,18 @@ const ProfilePage = () => {
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Enter new password (minimum 6 characters)"
+                placeholder={t("profile.enterNewPasswordMinimum6Characters")}
                 disabled={!isEditingSecurity}
               />
               {isEditingSecurity && newPassword && (
                 <div className="text-xs text-muted-foreground">
                   {newPassword.length < 6 ? (
                     <span className="text-red-500">
-                      Password must be at least 6 characters
+                      {t("profile.passwordMustBeAtLeast6")}
                     </span>
                   ) : (
                     <span className="text-green-500">
-                      Password meets minimum requirements
+                      {t("profile.passwordMeetsMinimumRequirements")}
                     </span>
                   )}
                 </div>
@@ -630,7 +619,7 @@ const ProfilePage = () => {
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="Confirm new password"
+                placeholder={t("profile.confirmNewPassword")}
                 disabled={!isEditingSecurity}
               />
             </div>

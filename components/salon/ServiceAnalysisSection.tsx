@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { StatCard } from "@/components/kpi/StatCard";
 import { TrendChart } from "@/components/charts/TrendChart";
@@ -68,6 +69,7 @@ export function ServiceAnalysisSection({
   kind,
   monthlyTrend,
 }: ServiceAnalysisSectionProps) {
+  const t = useTranslations();
   const [chartMonths, setChartMonths] = useState<ChartMonthOption>(6);
   const chartData = monthlyTrend
     ? prepareServiceMonthlyTrend(monthlyTrend, kind, chartMonths)
@@ -84,7 +86,7 @@ export function ServiceAnalysisSection({
     <div className="space-y-6">
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
         <StatCard
-          label={kind === "skin" ? "Total Skin Analyses" : "Total Hair Analyses"}
+          label={t("serviceAnalysisSection.totalAnalyses", { kind })}
           value={analysis.total_analyses}
           icon={Users}
           accent={accent}
@@ -95,9 +97,9 @@ export function ServiceAnalysisSection({
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-semibold">Monthly Usage</h3>
+              <h3 className="text-sm font-semibold">{t("serviceAnalysisSection.monthlyUsage")}</h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                {kind === "skin" ? "Skin" : "Hair"} analyses per month
+                {t("serviceAnalysisSection.perMonth", { kind })}
               </p>
             </div>
             <ToggleGroup
@@ -115,8 +117,8 @@ export function ServiceAnalysisSection({
             </ToggleGroup>
           </div>
           <TrendChart
-            title={kind === "skin" ? "Skin Analysis Trend" : "Hair Analysis Trend"}
-            description={`Last ${chartMonths} month${chartMonths > 1 ? "s" : ""}`}
+            title={t("serviceAnalysisSection.trendTitle", { kind })}
+            description={t("serviceAnalysisSection.lastMonths", { count: chartMonths })}
             data={chartData}
             series={[
               {
@@ -134,9 +136,9 @@ export function ServiceAnalysisSection({
         <div>
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-4">
             <div>
-              <h3 className="text-sm font-semibold">Parameter Averages</h3>
+              <h3 className="text-sm font-semibold">{t("serviceAnalysisSection.parameterAverages")}</h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Average score per parameter
+                {t("serviceAnalysisSection.averageScorePerParameter")}
               </p>
             </div>
             <ScoreTallyLegend />
@@ -156,16 +158,16 @@ export function ServiceAnalysisSection({
       <div>
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-4">
           <div>
-            <h3 className="text-sm font-semibold">Score Tally</h3>
+            <h3 className="text-sm font-semibold">{t("serviceAnalysisSection.scoreTally")}</h3>
             <p className="text-xs text-muted-foreground mt-0.5">
-              3 score bands per parameter
+              {t("serviceAnalysisSection.n3ScoreBandsPerParameter")}
             </p>
           </div>
           <ScoreTallyLegend />
         </div>
         {tallyTotal === 0 && analysis.total_analyses > 0 && (
           <p className="text-xs text-muted-foreground mb-3">
-            No per-parameter scores found in {kind} analysis results for this period.
+            {t("serviceAnalysisSection.noScores", { kind })}
           </p>
         )}
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">

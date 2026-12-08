@@ -33,7 +33,7 @@ import {
 } from "lucide-react";
 import { getSalonSessions, SalonSession } from "@/lib/api/salon/sessions_api";
 import { vtoResultLabel } from "@/lib/analytics/vtoResultLabel";
-import { useTranslation } from "@/lib/i18n/language-provider";
+import { useTranslations } from "next-intl";
 
 const formatDateTime = (dateString: string | null): string => {
   if (!dateString) return "-";
@@ -52,7 +52,7 @@ const DataPage = () => {
   const [search, setSearch] = useState("");
   const [fromDate, setFromDate] = useState<string>("");
   const [toDate, setToDate] = useState<string>("");
-  const { t } = useTranslation();
+  const t = useTranslations();
 
   const fetchSessions = async () => {
     try {
@@ -65,7 +65,7 @@ const DataPage = () => {
         setError(res.message || "Failed to fetch sessions");
       }
     } catch (e) {
-      setError("Failed to fetch sessions");
+      setError(t("toasts.failedToFetchSessions"));
     } finally {
       setLoading(false);
     }
@@ -203,7 +203,7 @@ const DataPage = () => {
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
                 className="w-[150px]"
-                aria-label="From date"
+                aria-label={t("data.fromDate")}
               />
               <span className="text-sm text-muted-foreground">{t("vto.to")}</span>
               <Input
@@ -211,7 +211,7 @@ const DataPage = () => {
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
                 className="w-[150px]"
-                aria-label="To date"
+                aria-label={t("data.toDate")}
               />
               {(fromDate || toDate) && (
                 <Button
@@ -233,7 +233,7 @@ const DataPage = () => {
               onValueChange={(v) => setSortOrder(v as SortOrder)}
             >
               <SelectTrigger className="w-full sm:w-[160px]">
-                <SelectValue placeholder="Sort" />
+                <SelectValue placeholder={t("data.sort")} />
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="newest">{t("vto.newest")}</SelectItem>
@@ -295,7 +295,7 @@ const DataPage = () => {
                       <AccordionContent>
                         {session.results.length === 0 ? (
                           <div className="py-2 text-sm text-muted-foreground">
-                            No results for this session yet.
+                            {t("data.noResultsForThisSessionYet")}
                           </div>
                         ) : (
                           <div className="grid gap-4 md:grid-cols-2">

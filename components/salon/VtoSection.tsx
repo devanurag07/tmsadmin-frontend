@@ -1,6 +1,6 @@
 "use client";
 
-import { format } from "date-fns";
+import { useLocale, useTranslations } from "next-intl";
 import { TrendChart } from "@/components/charts/TrendChart";
 import { ServiceMetricRow } from "@/components/kpi/ServiceMetricRow";
 import { BarChartCard } from "@/components/charts/BarChartCard";
@@ -34,39 +34,40 @@ function chartRows(items: { name: string; count: number }[] | undefined) {
 }
 
 function TopBeardAndMakeup({ vto }: { vto: VtoAnalytics }) {
+  const t = useTranslations();
   const byType = vto.top_makeup_by_type;
 
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <BarChartCard
-        title="Top Beard Styles"
+        title={t("vtoSection.topBeardStyles")}
         data={chartRows(vto.top_beards)}
         color="#f59e0b"
-        emptyMessage="No beard trials yet"
+        emptyMessage={t("vtoSection.noBeardTrialsYet")}
       />
       <BarChartCard
-        title="Top Lipstick"
+        title={t("vtoSection.topLipstick")}
         data={chartRows(byType?.lipstick)}
         color="#f43f5e"
-        emptyMessage="No lipstick trials yet"
+        emptyMessage={t("vtoSection.noLipstickTrialsYet")}
       />
       <BarChartCard
-        title="Top Blush"
+        title={t("vtoSection.topBlush")}
         data={chartRows(byType?.blush)}
         color="#fb7185"
-        emptyMessage="No blush trials yet"
+        emptyMessage={t("vtoSection.noBlushTrialsYet")}
       />
       <BarChartCard
-        title="Top Eyeshadow"
+        title={t("vtoSection.topEyeshadow")}
         data={chartRows(byType?.eyeshadow)}
         color="#e11d48"
-        emptyMessage="No eyeshadow trials yet"
+        emptyMessage={t("vtoSection.noEyeshadowTrialsYet")}
       />
       <BarChartCard
-        title="Top Bridal Looks"
+        title={t("vtoSection.topBridalLooks")}
         data={chartRows(byType?.bridal)}
         color="#c026d3"
-        emptyMessage="No bridal makeup trials yet"
+        emptyMessage={t("vtoSection.noBridalMakeupTrialsYet")}
       />
     </div>
   );
@@ -99,6 +100,8 @@ function bridalAndMakeupTotals(vto: VtoAnalytics): {
 }
 
 export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
+  const t = useTranslations();
+  const locale = useLocale();
   const created = new Date(createdAt);
   const trendSource = lifetimeVto ?? vto;
   const trend = fillVtoLifetimeRange(
@@ -120,13 +123,13 @@ export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
   return (
     <div className="space-y-6">
       <ServiceMetricRow
-        title="Services by Customer"
-        subtitle="Each customer counts once per service tried in a session"
+        title={t("vtoSection.servicesByCustomer")}
+        subtitle={t("vtoSection.eachCustomerCountsOncePerService")}
         values={vto.customers_by_service}
       />
       <ServiceMetricRow
-        title="Services by Usage"
-        subtitle="Every try-on counted · avg uses per customer below"
+        title={t("vtoSection.servicesByUsage")}
+        subtitle={t("vtoSection.everyTryOnCountedAvgUses")}
         values={usageByService}
         subValues={vto.avg_usage_by_service}
         formatSub={(v) => `avg ${v.toFixed(1)} / customer`}
@@ -134,26 +137,26 @@ export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
 
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border bg-card p-4">
-          <p className="text-[11px] text-muted-foreground">Distinct customers</p>
+          <p className="text-[11px] text-muted-foreground">{t("vtoSection.distinctCustomers")}</p>
           <p className="text-lg font-bold mt-1">{vto.distinct_customers.toLocaleString()}</p>
         </div>
         <div className="rounded-xl border bg-card p-4">
-          <p className="text-[11px] text-muted-foreground">Trials / customer</p>
+          <p className="text-[11px] text-muted-foreground">{t("vtoSection.trialsCustomer")}</p>
           <p className="text-lg font-bold mt-1">{vto.sessions_per_customer_avg}</p>
         </div>
         <div className="rounded-xl border bg-card p-4">
-          <p className="text-[11px] text-muted-foreground">Repeat users</p>
+          <p className="text-[11px] text-muted-foreground">{t("vtoSection.repeatUsers")}</p>
           <p className="text-lg font-bold mt-1">{vto.repeat_users.toLocaleString()}</p>
         </div>
         <div className="rounded-xl border bg-card p-4">
-          <p className="text-[11px] text-muted-foreground">New users</p>
+          <p className="text-[11px] text-muted-foreground">{t("vtoSection.newUsers")}</p>
           <p className="text-lg font-bold mt-1">{vto.new_users.toLocaleString()}</p>
         </div>
       </div>
 
       <TrendChart
-        title="Virtual Try-On Monthly Trend"
-        description={`Since ${format(created, "MMM yyyy")} · full salon history · current month projected to a 30-day pace`}
+        title={t("vtoSection.virtualTryOnMonthlyTrend")}
+        description={t("vtoSection.sinceHistory", { since: created.toLocaleDateString(locale, { month: "short", year: "numeric" }) })}
         data={trend}
         series={[
           { key: "hairstyle", color: "#8b5cf6", label: "Hairstyle" },
@@ -165,25 +168,23 @@ export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
       />
       {bridalTrendPending && (
         <p className="text-xs text-muted-foreground -mt-4">
-          Bridal looks are counted in the cards below, but the monthly bridal
-          line needs the updated salon dashboard API (bridal split). Until then
-          those trials are included in Makeup Try-On on the chart.
+          {t("vtoSection.bridalLooksAreCountedInThe")}
         </p>
       )}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <BarChartCard
-          title="Top Hairstyles"
-          description="Most popular styles tried"
+          title={t("vtoSection.topHairstyles")}
+          description={t("vtoSection.mostPopularStylesTried")}
           data={chartRows(vto.top_hairstyles)}
-          emptyMessage="No hairstyle trials yet"
+          emptyMessage={t("vtoSection.noHairstyleTrialsYet")}
         />
         <BarChartCard
-          title="Top Haircolors"
-          description="Most popular colors tried"
+          title={t("vtoSection.topHaircolors")}
+          description={t("vtoSection.mostPopularColorsTried")}
           data={chartRows(vto.top_haircolors)}
           color="#ec4899"
-          emptyMessage="No haircolor trials yet"
+          emptyMessage={t("vtoSection.noHaircolorTrialsYet")}
         />
       </div>
 

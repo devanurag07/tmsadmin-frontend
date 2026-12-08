@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState, useRef } from "react";
 import { Loader2, Palette, Type, ImageIcon, Trash2 } from "lucide-react";
 import { Label } from "@/components/ui/label";
@@ -34,6 +35,7 @@ export function HomepageCustomizationSection({
   onChange,
   disabled,
 }: HomepageCustomizationSectionProps) {
+  const t = useTranslations();
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +71,7 @@ export function HomepageCustomizationSection({
       setSuccess("Homepage customization saved!");
       setTimeout(() => setSuccess(null), 3000);
     } catch {
-      setError("Failed to save customization");
+      setError(t("toasts.failedToSaveCustomization"));
     } finally {
       setSaving(false);
     }
@@ -96,7 +98,7 @@ export function HomepageCustomizationSection({
       setSuccess("Doodle image updated!");
       setTimeout(() => setSuccess(null), 3000);
     } catch {
-      setError("Failed to upload doodle image");
+      setError(t("toasts.failedToUploadDoodleImage"));
     } finally {
       setUploading(false);
     }
@@ -117,7 +119,7 @@ export function HomepageCustomizationSection({
       setSuccess("Doodle image removed!");
       setTimeout(() => setSuccess(null), 3000);
     } catch {
-      setError("Failed to remove doodle image");
+      setError(t("toasts.failedToRemoveDoodleImage"));
     } finally {
       setSaving(false);
     }
@@ -150,7 +152,7 @@ export function HomepageCustomizationSection({
       setSuccess("Reset to defaults!");
       setTimeout(() => setSuccess(null), 3000);
     } catch {
-      setError("Failed to reset");
+      setError(t("toasts.failedToReset"));
     } finally {
       setSaving(false);
     }
@@ -163,11 +165,10 @@ export function HomepageCustomizationSection({
       <div>
         <h3 className="flex items-center gap-2 text-base font-semibold">
           <Palette className="h-5 w-5" />
-          Homepage Customization
+          {t("homepageCustomizationSection.homepageCustomization")}
         </h3>
         <p className="mt-1 text-sm text-muted-foreground">
-          Customize your mirror kiosk homepage for celebrations, festivals, or
-          seasonal themes. Change the welcome text, doodle art, and color scheme.
+          {t("homepageCustomizationSection.customizeYourMirrorKioskHomepageFor")}
         </p>
       </div>
 
@@ -178,15 +179,14 @@ export function HomepageCustomizationSection({
           className="flex items-center gap-2 text-sm font-medium"
         >
           <Type className="h-4 w-4" />
-          Welcome Text
+          {t("homepageCustomizationSection.welcomeText")}
         </Label>
         <p className="text-xs text-muted-foreground">
-          Custom welcome message on the landing page. Leave empty for the
-          default &quot;Welcome to the future!&quot;
+          {t("homepageCustomizationSection.customWelcomeMessageOnTheLanding")}
         </p>
         <Input
           id="welcome-text"
-          placeholder="e.g. Happy Diwali! Welcome to TryMyStyle"
+          placeholder={t("homepageCustomizationSection.eGHappyDiwaliWelcomeTo")}
           value={localWelcomeText}
           onChange={(e) => setLocalWelcomeText(e.target.value)}
           disabled={busy}
@@ -198,25 +198,24 @@ export function HomepageCustomizationSection({
       <div className="space-y-2">
         <Label className="flex items-center gap-2 text-sm font-medium">
           <ImageIcon className="h-4 w-4" />
-          Homepage Doodle / Art
+          {t("homepageCustomizationSection.homepageDoodleArt")}
         </Label>
         <p className="text-xs text-muted-foreground">
-          Upload a custom doodle or illustration for the homepage hero section.
-          Leave empty for the default art.
+          {t("homepageCustomizationSection.uploadACustomDoodleOrIllustration")}
         </p>
         <div className="flex items-center gap-4">
           {doodleImage ? (
             <div className="relative w-[120px] h-[80px] rounded border bg-black overflow-hidden">
               <Image
                 src={doodleImage}
-                alt="Current doodle"
+                alt={t("homepageCustomizationSection.currentDoodle")}
                 fill
                 className="object-contain"
               />
             </div>
           ) : (
             <div className="flex items-center justify-center w-[120px] h-[80px] rounded border bg-muted">
-              <span className="text-xs text-muted-foreground">Default</span>
+              <span className="text-xs text-muted-foreground">{t("homepageCustomizationSection.default")}</span>
             </div>
           )}
           <div className="flex flex-col gap-2">
@@ -240,10 +239,10 @@ export function HomepageCustomizationSection({
               {uploading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin mr-1" />
-                  Uploading...
+                  {t("homepageCustomizationSection.uploading")}
                 </>
               ) : (
-                "Upload Doodle"
+                t("homepageCustomizationSection.uploadDoodle")
               )}
             </Button>
             {doodleImage && (
@@ -255,7 +254,7 @@ export function HomepageCustomizationSection({
                 className="text-destructive hover:text-destructive"
               >
                 <Trash2 className="h-3 w-3 mr-1" />
-                Remove
+                {t("homepageCustomizationSection.remove")}
               </Button>
             )}
           </div>
@@ -266,18 +265,17 @@ export function HomepageCustomizationSection({
       <div className="space-y-4">
         <Label className="flex items-center gap-2 text-sm font-medium">
           <Palette className="h-4 w-4" />
-          Theme Colors
+          {t("homepageCustomizationSection.themeColors")}
         </Label>
         <p className="text-xs text-muted-foreground">
-          Set custom colors for celebrations (Diwali, Christmas, Halloween,
-          etc.). Leave at defaults when not running a theme.
+          {t("homepageCustomizationSection.setCustomColorsForCelebrationsDiwali")}
         </p>
 
         <div className="grid gap-4 sm:grid-cols-3">
           {/* Background Color */}
           <div className="space-y-1.5">
             <Label htmlFor="bg-color" className="text-xs">
-              Background
+              {t("homepageCustomizationSection.background")}
             </Label>
             <div className="flex items-center gap-2">
               <input
@@ -301,7 +299,7 @@ export function HomepageCustomizationSection({
           {/* Primary / Button Color */}
           <div className="space-y-1.5">
             <Label htmlFor="primary-color" className="text-xs">
-              Button / CTA
+              {t("homepageCustomizationSection.buttonCta")}
             </Label>
             <div className="flex items-center gap-2">
               <input
@@ -325,7 +323,7 @@ export function HomepageCustomizationSection({
           {/* Accent / Text Color */}
           <div className="space-y-1.5">
             <Label htmlFor="accent-color" className="text-xs">
-              Text / Accent
+              {t("homepageCustomizationSection.textAccent")}
             </Label>
             <div className="flex items-center gap-2">
               <input
@@ -356,7 +354,7 @@ export function HomepageCustomizationSection({
             className="text-lg font-semibold italic"
             style={{ color: localAccentColor }}
           >
-            {localWelcomeText || "Welcome to the future!"}
+            {localWelcomeText || t("homepageCustomizationSection.welcomeToTheFuture")}
           </p>
           <div
             className="mt-2 inline-block rounded-lg px-4 py-1.5 text-sm font-medium"
@@ -365,7 +363,7 @@ export function HomepageCustomizationSection({
               color: localBgColor,
             }}
           >
-            Begin your AI Consultation
+            {t("homepageCustomizationSection.beginYourAiConsultation")}
           </div>
         </div>
       </div>
@@ -376,14 +374,14 @@ export function HomepageCustomizationSection({
           {saving ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin mr-1" />
-              Saving...
+              {t("homepageCustomizationSection.saving")}
             </>
           ) : (
-            "Save Changes"
+            t("homepageCustomizationSection.saveChanges")
           )}
         </Button>
         <Button variant="outline" onClick={handleResetColors} disabled={busy}>
-          Reset to Defaults
+          {t("homepageCustomizationSection.resetToDefaults")}
         </Button>
       </div>
 

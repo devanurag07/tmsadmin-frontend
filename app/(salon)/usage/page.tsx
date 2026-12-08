@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
@@ -28,14 +29,15 @@ const PeakHoursChart = dynamic(
 );
 
 export default function UsagePage() {
+  const t = useTranslations();
   const [filters, setFilters] = useState<SalonDashboardFilters>(DEFAULT_SALON_FILTERS);
   // One request: the backend already returns VTO monthly trends over the salon's
   // whole lifetime, independent of the date filter.
   const { data, loading, error, reload } = useSalonDashboard(filters);
 
-  if (loading && !data) return <LoadingState message="Loading salon dashboard..." />;
+  if (loading && !data) return <LoadingState message={t("usage.loadingSalonDashboard")} />;
   if (error && !data) return <ErrorState message={error} onRetry={reload} />;
-  if (!data) return <ErrorState message="No dashboard data available" onRetry={reload} />;
+  if (!data) return <ErrorState message={t("usage.noDashboardDataAvailable")} onRetry={reload} />;
 
   const { salon, summary, virtual_tryon, skin_analysis, hair_analysis } = data;
 
@@ -47,10 +49,10 @@ export default function UsagePage() {
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
             <span className="inline-flex items-center gap-1">
               <MapPin className="h-3 w-3" />
-              {salon.city ? `${salon.city}, ${salon.state}` : salon.state || "—"} · Code: {salon.code}
+              {salon.city ? `${salon.city}, ${salon.state}` : salon.state || "—"} {t("usage.code")} {salon.code}
             </span>
             <Badge variant={salon.is_active ? "default" : "secondary"} className="text-xs">
-              {salon.is_active ? "Active" : "Inactive"}
+              {salon.is_active ? t("usage.active") : t("usage.inactive")}
             </Badge>
           </span>
         }
@@ -60,12 +62,12 @@ export default function UsagePage() {
       <DashboardFilters filters={filters} onChange={setFilters} />
 
       <p className="text-xs text-muted-foreground -mt-2">
-        Showing data for: <span className="font-medium text-foreground">{dateRangeDescription(filters)}</span>
+        {t("usage.showingDataFor")} <span className="font-medium text-foreground">{dateRangeDescription(filters)}</span>
       </p>
 
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
-        <StatCard label="Total Customers" value={summary.total_customers} icon={Users} accent="#6366f1" />
-        <StatCard label="Total Sessions" value={summary.total_sessions} icon={Zap} accent="#8b5cf6" />
+        <StatCard label={t("usage.totalCustomers")} value={summary.total_customers} icon={Users} accent="#6366f1" />
+        <StatCard label={t("usage.totalSessions")} value={summary.total_sessions} icon={Zap} accent="#8b5cf6" />
       </div>
 
       {data.stylist_consultations && data.stylist_consultations.length > 0 ? (
@@ -86,15 +88,15 @@ export default function UsagePage() {
         <ServiceTabsList>
           <ServiceTabsTrigger value="vto">
             <Scissors />
-            Virtual Try-On
+            {t("usage.virtualTryOn")}
           </ServiceTabsTrigger>
           <ServiceTabsTrigger value="skin">
             <Sparkles />
-            Skin Analysis
+            {t("usage.skinAnalysis")}
           </ServiceTabsTrigger>
           <ServiceTabsTrigger value="hair">
             <Waves />
-            Hair Analysis
+            {t("usage.hairAnalysis")}
           </ServiceTabsTrigger>
         </ServiceTabsList>
 

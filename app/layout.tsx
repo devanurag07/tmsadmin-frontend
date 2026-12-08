@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { LanguageProvider } from "@/lib/i18n/language-provider";
+import { NextIntlClientProvider } from "next-intl";
+import { getLocale, getMessages } from "next-intl/server";
+import { rtlLocales } from "@/i18n/config";
 import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
@@ -20,13 +22,15 @@ export const metadata: Metadata = {
   description: "TryMyStyle Salon Administration Dashboard",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} dir={rtlLocales.includes(locale) ? "rtl" : "ltr"} suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
@@ -36,7 +40,9 @@ export default function RootLayout({
           forcedTheme="light"
           disableTransitionOnChange
         >
-          <LanguageProvider>{children}</LanguageProvider>
+          <NextIntlClientProvider locale={locale} messages={messages}>
+            {children}
+          </NextIntlClientProvider>
           <Toaster richColors position="top-right" />
         </ThemeProvider>
       </body>

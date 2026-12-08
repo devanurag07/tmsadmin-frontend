@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -39,16 +40,16 @@ import { update_product } from "@/lib/api/products/update_product"
 import { upload_product_image } from "@/lib/api/products/upload_image"
 
 const productFormSchema = z.object({
-    name: z.string().min(1, "Product name is required"),
-    brand: z.string().min(1, "Brand is required"),
-    description: z.string().min(1, "Description is required"),
+    name: z.string().min(1, "productNameIsRequired"),
+    brand: z.string().min(1, "brandIsRequired"),
+    description: z.string().min(1, "descriptionIsRequired"),
     gender: z.enum(["male", "female", "unisex"]),
-    quantity: z.string().min(1, "Quantity is required"),
+    quantity: z.string().min(1, "quantityIsRequired"),
     is_active: z.boolean(),
-    category: z.string().min(1, "Category is required"),
+    category: z.string().min(1, "categoryIsRequired"),
     sub_category: z.string(),
-    price: z.number().min(1, "Price is required"),
-    image: z.string().min(1, "Image is required")
+    price: z.number().min(1, "priceIsRequired"),
+    image: z.string().min(1, "imageIsRequired")
 })
 
 type ProductFormValues = z.infer<typeof productFormSchema>
@@ -61,6 +62,7 @@ interface UpdateProductDialogProps {
 }
 
 export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }: UpdateProductDialogProps) {
+  const t = useTranslations();
     const [loading, setLoading] = useState(false)
     const [categories, setCategories] = useState<ProductCategory[]>();
     const [selectedCategory, setSelectedCategory] = useState<ProductCategory>();
@@ -111,7 +113,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
         if (file) {
             const validTypes = ["image/jpeg", "image/png", "image/jpg"];
             if (!validTypes.includes(file.type)) {
-                toast.error("Invalid file type. Only jpg, png, and jpeg are allowed.");
+                toast.error(t("toasts.invalidFileTypeOnlyJpgPng"));
                 setImageFile(null);
                 setImagePreview(null);
                 setImageUrl("");
@@ -139,7 +141,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                 const imageUrl = encodeURI((uploadRes as any).data);
                 setImageUrl(imageUrl);
                 form.setValue('image', (uploadRes as any).data);
-                toast.success("Image uploaded successfully");
+                toast.success(t("toasts.imageUploadedSuccessfully"));
             } else {
                 setImageUrl("");
                 setImageFile(null);
@@ -157,7 +159,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
         try {
             setLoading(true)
             if (!imageUrl) {
-                toast.error("Please upload a product image before submitting.");
+                toast.error(t("toasts.pleaseUploadAProductImageBefore"));
                 setLoading(false);
                 return;
             }
@@ -177,7 +179,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                 onProductUpdated();
             }
 
-            toast.success("Product updated successfully!")
+            toast.success(t("toasts.productUpdatedSuccessfully"))
             form.reset()
             setImageFile(null);
             setImagePreview(null);
@@ -187,7 +189,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
             onProductUpdated()
         } catch (error) {
             console.error("Error updating product:", error)
-            toast.error("Failed to update product. Please try again.")
+            toast.error(t("toasts.failedToUpdateProductPleaseTry"))
         } finally {
             setLoading(false)
         }
@@ -208,9 +210,9 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="sm:max-w-[600px]">
                 <DialogHeader>
-                    <DialogTitle>Update Product</DialogTitle>
+                    <DialogTitle>{t("updateProductDialog.updateProduct")}</DialogTitle>
                     <DialogDescription>
-                        Fill in the details below to create a new product. Click save when you are done.
+                        {t("updateProductDialog.fillInTheDetailsBelowTo")}
                     </DialogDescription>
                 </DialogHeader>
                 <Form {...form}>
@@ -221,9 +223,9 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 name="name"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Product Name</FormLabel>
+                                        <FormLabel>{t("updateProductDialog.productName")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Enter product name" {...field} />
+                                            <Input placeholder={t("updateProductDialog.enterProductName")} {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -234,9 +236,9 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 name="brand"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Brand</FormLabel>
+                                        <FormLabel>{t("updateProductDialog.brand")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Enter brand name" {...field} />
+                                            <Input placeholder={t("updateProductDialog.enterBrandName")} {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -249,10 +251,10 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                             name="description"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Description</FormLabel>
+                                    <FormLabel>{t("updateProductDialog.description")}</FormLabel>
                                     <FormControl>
                                         <Textarea
-                                            placeholder="Enter product description"
+                                            placeholder={t("updateProductDialog.enterProductDescription")}
                                             className="resize-none"
                                             {...field}
                                         />
@@ -264,7 +266,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
 
                         {/* Image upload input */}
                         <div className="flex flex-col gap-2">
-                            <label className="font-medium">Product Image</label>
+                            <label className="font-medium">{t("updateProductDialog.productImage")}</label>
                             <input
                                 type="file"
                                 accept="image/jpeg,image/png,image/jpg"
@@ -272,7 +274,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 disabled={loading || imageUploading}
                             />
                             {imagePreview && (
-                                <img src={imagePreview} alt="Preview" className="w-32 h-32 object-cover rounded border mt-2" />
+                                <img src={imagePreview} alt={t("updateProductDialog.preview")} className="w-32 h-32 object-cover rounded border mt-2" />
                             )}
                             {imageUploading && (
                                 <div className="w-32 mt-2">
@@ -282,11 +284,11 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                             style={{ width: `${imageUploadProgress}%` }}
                                         ></div>
                                     </div>
-                                    <span className="text-xs">Uploading: {imageUploadProgress}%</span>
+                                    <span className="text-xs">{t("updateProductDialog.uploading")} {imageUploadProgress}%</span>
                                 </div>
                             )}
                             {imageUrl && !imageUploading && (
-                                <span className="text-xs text-green-600">Image uploaded!</span>
+                                <span className="text-xs text-green-600">{t("updateProductDialog.imageUploaded")}</span>
                             )}
                             <div className="error text-red-500">
                                 {form.getFieldState('image')?.error?.message}
@@ -299,17 +301,17 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 name="gender"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Gender</FormLabel>
+                                        <FormLabel>{t("updateProductDialog.gender")}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select gender" />
+                                                    <SelectValue placeholder={t("updateProductDialog.selectGender")} />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                <SelectItem value="male">Male</SelectItem>
-                                                <SelectItem value="female">Female</SelectItem>
-                                                <SelectItem value="unisex">Unisex</SelectItem>
+                                                <SelectItem value="male">{t("updateProductDialog.male")}</SelectItem>
+                                                <SelectItem value="female">{t("updateProductDialog.female")}</SelectItem>
+                                                <SelectItem value="unisex">{t("updateProductDialog.unisex")}</SelectItem>
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -321,9 +323,9 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 name="quantity"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Quantity</FormLabel>
+                                        <FormLabel>{t("updateProductDialog.quantity")}</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="e.g., 30ML" {...field} />
+                                            <Input placeholder={t("updateProductDialog.eG30ml")} {...field} />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -334,7 +336,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 name="category"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Category</FormLabel>
+                                        <FormLabel>{t("updateProductDialog.category")}</FormLabel>
                                         <Select onValueChange={(value: string) => {
                                             if (categories) {
                                                 const category_id = Number.parseInt(value);
@@ -347,7 +349,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                         }} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger>
-                                                    <SelectValue placeholder="Select category" />
+                                                    <SelectValue placeholder={t("updateProductDialog.selectCategory")} />
                                                 </SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
@@ -367,11 +369,11 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                             name="sub_category"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Sub-Category</FormLabel>
+                                    <FormLabel>{t("updateProductDialog.subCategory")}</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
                                             <SelectTrigger>
-                                                <SelectValue placeholder="Select sub-category" />
+                                                <SelectValue placeholder={t("updateProductDialog.selectSubCategory")} />
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
@@ -391,9 +393,9 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                             name="price"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Price</FormLabel>
+                                    <FormLabel>{t("updateProductDialog.price")}</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Enter price" {...field} type="number" onChange={(e) => field.onChange(Number.parseInt(e.target.value.replace(/[^0-9.]/g, '')))} />
+                                        <Input placeholder={t("updateProductDialog.enterPrice")} {...field} type="number" onChange={(e) => field.onChange(Number.parseInt(e.target.value.replace(/[^0-9.]/g, '')))} />
                                     </FormControl>
                                 </FormItem>
 
@@ -405,9 +407,9 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                             render={({ field }) => (
                                 <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                                     <div className="space-y-0.5">
-                                        <FormLabel className="text-base">Active Status</FormLabel>
+                                        <FormLabel className="text-base">{t("updateProductDialog.activeStatus")}</FormLabel>
                                         <FormDescription>
-                                            Enable this to make the product available for purchase
+                                            {t("updateProductDialog.enableThisToMakeTheProduct")}
                                         </FormDescription>
                                     </div>
                                     <FormControl>
@@ -427,10 +429,10 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                 onClick={() => setOpen(false)}
                                 disabled={loading}
                             >
-                                Cancel
+                                {t("updateProductDialog.cancel")}
                             </Button>
                             <Button type="submit" disabled={loading || imageUploading}>
-                                {loading ? "Updating..." : "Update Product"}
+                                {loading ? t("updateProductDialog.updating") : t("updateProductDialog.updateProduct")}
                             </Button>
                         </DialogFooter>
                     </form>

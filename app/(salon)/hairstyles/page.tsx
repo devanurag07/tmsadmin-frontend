@@ -3,10 +3,10 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CustomHairstylesManager } from "@/components/hairstyles/CustomHairstylesManager";
 import { salonCustomHairstylesApi, uploadHairstyleImage } from "@/lib/api/hairstyles/custom_hairstyles_api";
-import { useTranslation } from "@/lib/i18n/language-provider";
+import { useTranslations } from "next-intl";
 
 export default function CustomHairstylesPage() {
-  const { t } = useTranslation();
+  const t = useTranslations();
 
   return (
     <div className="w-full min-w-0 space-y-6">

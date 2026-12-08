@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
 export function ThemeProvider({ children, ...props }: any) {
@@ -8,6 +9,7 @@ export function ThemeProvider({ children, ...props }: any) {
 
 // Theme switcher component
 export function ThemeSwitcher() {
+  const t = useTranslations();
   const [mounted, setMounted] = React.useState(false)
   const { theme, setTheme } = useTheme()
 
@@ -24,7 +26,7 @@ export function ThemeSwitcher() {
     <button
       onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
       className="p-2 rounded-md bg-white/20 hover:bg-white/30 transition-colors text-white"
-      aria-label="Toggle theme"
+      aria-label={t("themeProvider.toggleTheme")}
     >
       {theme === "dark" ? (
         <Sun className="h-4 w-4" />
