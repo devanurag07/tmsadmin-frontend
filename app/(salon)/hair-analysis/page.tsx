@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMetricLabel } from "@/i18n/use-metric-label";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 import { useApiMessage } from "@/lib/i18n/use-api-message";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -164,6 +165,13 @@ const HairAnalysisPage = () => {
       return (at - bt) * dir;
     });
   }, [records, filters]);
+
+  // AI analysis text comes from the API in English: translated for display (search uses the source).
+  const tr = useTranslatedTexts([
+    ...filtered.flatMap((r) => (r.result?.hair_attributes ?? []).map((m) => m.analysis)),
+    ...(selected?.result?.hair_attributes ?? []).flatMap((m) => [m.analysis, m.recommendation]),
+    ...(selected?.result?.weekly_routine ?? []),
+  ]);
 
   const metricAverage = (attribute: ParamKey): string => {
     const vals: number[] = [];
@@ -451,7 +459,7 @@ const HairAnalysisPage = () => {
                                 </div>
                                 <div className="font-mono text-xs">{m.score}</div>
                                 <div className="line-clamp-2 text-[11px] text-muted-foreground">
-                                  {m.analysis}
+                                  {tr(m.analysis)}
                                 </div>
                               </div>
                             );
@@ -538,7 +546,7 @@ const HairAnalysisPage = () => {
                                       </div>
                                     </div>
                                     <div className="line-clamp-2 text-xs text-muted-foreground">
-                                      {m.analysis}
+                                      {tr(m.analysis)}
                                     </div>
                                   </div>
                                 );
@@ -608,7 +616,7 @@ const HairAnalysisPage = () => {
                     <ul className="space-y-1 text-sm">
                       {selected.result.weekly_routine.map((routine, idx) => (
                         <li key={idx} className="text-muted-foreground">
-                          • {routine}
+                          • {tr(routine)}
                         </li>
                       ))}
                     </ul>
@@ -636,10 +644,10 @@ const HairAnalysisPage = () => {
                             <Badge variant="outline">{m.score}</Badge>
                           </div>
                         </div>
-                        <div className="text-sm mb-2">{m.analysis}</div>
+                        <div className="text-sm mb-2">{tr(m.analysis)}</div>
                         <div className="text-xs text-muted-foreground mt-1">
                           <span className="font-medium">{t("hairAnalysis.recommendation")} </span>
-                          {m.recommendation}
+                          {tr(m.recommendation)}
                         </div>
                       </div>
                     );

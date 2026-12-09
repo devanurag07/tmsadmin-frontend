@@ -2,6 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMetricLabel } from "@/i18n/use-metric-label";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 import { useApiMessage } from "@/lib/i18n/use-api-message";
 import React, { useEffect, useMemo, useState } from "react";
 import {
@@ -171,6 +172,12 @@ const SkinAnalysisPage = () => {
       return (at - bt) * dir;
     });
   }, [records, filters]);
+
+  // AI analysis text comes from the API in English: translated for display (search uses the source).
+  const tr = useTranslatedTexts([
+    ...filtered.flatMap((r) => (r.result?.skin_analysis ?? []).map((m) => m.analysis)),
+    ...(selected?.result?.skin_analysis ?? []).map((m) => m.analysis),
+  ]);
 
   const metricAverage = (name: ParamKey): string => {
     const vals: number[] = [];
@@ -434,7 +441,7 @@ const SkinAnalysisPage = () => {
                               </div>
                               <div className="font-mono text-xs">{m.score}</div>
                               <div className="line-clamp-2 text-[11px] text-muted-foreground">
-                                {m.analysis}
+                                {tr(m.analysis)}
                               </div>
                             </div>
                           );
@@ -510,7 +517,7 @@ const SkinAnalysisPage = () => {
                                       </div>
                                     </div>
                                     <div className="line-clamp-2 text-xs text-muted-foreground">
-                                      {m.analysis}
+                                      {tr(m.analysis)}
                                     </div>
                                   </div>
                                 );
@@ -586,7 +593,7 @@ const SkinAnalysisPage = () => {
                             <Badge variant="outline">{m.score}</Badge>
                           </div>
                         </div>
-                        <div className="text-sm">{m.analysis}</div>
+                        <div className="text-sm">{tr(m.analysis)}</div>
                         <div className="text-xs text-muted-foreground mt-1">
                           {m.suggestions}
                         </div>
