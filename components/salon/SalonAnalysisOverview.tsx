@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DashboardFilters } from "@/components/salon/DashboardFilters";
 import { ServiceAnalysisSection } from "@/components/salon/ServiceAnalysisSection";
@@ -24,6 +24,7 @@ interface SalonAnalysisOverviewProps {
  */
 export function SalonAnalysisOverview({ kind }: SalonAnalysisOverviewProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const [filters, setFilters] = useState<SalonDashboardFilters>({
     ...DEFAULT_SALON_FILTERS,
     service: kind,
@@ -40,7 +41,7 @@ export function SalonAnalysisOverview({ kind }: SalonAnalysisOverviewProps) {
           </p>
         </div>
         <span className="text-xs text-muted-foreground">
-          {dateRangeDescription(filters)}
+          {dateRangeDescription(filters, t, locale)}
         </span>
       </div>
 

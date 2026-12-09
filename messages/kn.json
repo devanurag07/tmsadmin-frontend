@@ -26,7 +26,10 @@
     "inactive": "ನಿಷ್ಕ್ರಿಯ",
     "delete": "ಅಳಿಸಿ",
     "search": "ಹುಡುಕಿ",
-    "language": "ಭಾಷೆ"
+    "language": "ಭಾಷೆ",
+    "notAvailable": "ಲಭ್ಯವಿಲ್ಲ",
+    "close": "ಮುಚ್ಚಿ",
+    "notifications": "ಅಧಿಸೂಚನೆಗಳು"
   },
   "login": {
     "title": "ನಿಮ್ಮ ಸಲೂನ್‌ಗೆ ಲಾಗಿನ್ ಮಾಡಿ",
@@ -151,7 +154,9 @@
     "data": "ಡೇಟಾ",
     "week": "ವಾರ",
     "ms": "ms",
-    "breakdownByPeriod": "{range, select, daily {ದೈನಂದಿನ} weekly {ವಾರದ} monthly {ಮಾಸಿಕ} other {{range}}} ಅವಧಿಯ API ವಿನಂತಿಗಳ ಸಂಪೂರ್ಣ ವಿವರ"
+    "breakdownByPeriod": "{range, select, daily {ದೈನಂದಿನ} weekly {ವಾರದ} monthly {ಮಾಸಿಕ} other {{range}}} ಅವಧಿಯ API ವಿನಂತಿಗಳ ಸಂಪೂರ್ಣ ವಿವರ",
+    "requests": "ವಿನಂತಿಗಳು",
+    "weekN": "{n}ನೇ ವಾರ"
   },
   "data": {
     "noResultsForThisSessionYet": "ಈ ಸೆಷನ್‌ಗೆ ಇನ್ನೂ ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ.",
@@ -270,7 +275,9 @@
     "price": "ಬೆಲೆ",
     "brand": "ಬ್ರ್ಯಾಂಡ್",
     "name": "ಹೆಸರು",
-    "id": "ID"
+    "id": "ಗುರುತು",
+    "image": "ಚಿತ್ರ",
+    "description": "ವಿವರಣೆ"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "ವಿಂಗಡಣೆ, ಫಿಲ್ಟರ್‌ಗಳು ಮತ್ತು ದಾಸ್ತಾನು ನಿಯಂತ್ರಣದೊಂದಿಗೆ ನಿಮ್ಮ TryMyStyle ಸಲೂನ್ ಉತ್ಪನ್ನಗಳನ್ನು ನಿರ್ವಹಿಸಿ.",
@@ -336,7 +343,12 @@
     "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
     "value": "ಮೌಲ್ಯ",
     "ready": "ಸಿದ್ಧ",
-    "to": "ಗೆ"
+    "to": "ಗೆ",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "ಉದಾ. ಕೆರಾಟಿನ್ ಟ್ರೀಟ್‌ಮೆಂಟ್",
@@ -379,7 +391,19 @@
     "image": "ಚಿತ್ರ",
     "skin": "ಚರ್ಮ",
     "view": "ವೀಕ್ಷಿಸಿ",
-    "all": "ಎಲ್ಲಾ"
+    "all": "ಎಲ್ಲಾ",
+    "params": {
+      "Acne": "ಮೊಡವೆ",
+      "Oiliness": "ಚರ್ಮದ ಎಣ್ಣೆಯಂಶ",
+      "Redness": "ಕೆಂಪಾಗುವಿಕೆ",
+      "Wrinkles": "ಸುಕ್ಕುಗಳು",
+      "Pores": "ರಂಧ್ರಗಳು",
+      "Pigmentation": "ವರ್ಣದ್ರವ್ಯದ ಕಲೆಗಳು",
+      "SkinTexture": "ಚರ್ಮದ ಮೇಲ್ಮೈ",
+      "DarkCircles": "ಕಣ್ಣಿನ ಕೆಳಗಿನ ಕಪ್ಪು ವರ್ತುಲಗಳು",
+      "Hydration": "ತೇವಾಂಶ",
+      "Comedone": "ಬ್ಲ್ಯಾಕ್‌ಹೆಡ್‌ಗಳು"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ",
@@ -406,11 +430,15 @@
     "shareOfSessions": "ಸೆಷನ್‌ಗಳಲ್ಲಿ {pct} · {count}",
     "sessionsCount": "{count} ಸೆಷನ್‌ಗಳು",
     "avgPerHour": "ಪ್ರತಿ ಗಂಟೆಗೆ ಸರಾಸರಿ {avg} ({pct})",
-    "sessionsInParens": "({count} ಸೆಷನ್‌ಗಳು)"
+    "sessionsInParens": "({count} ಸೆಷನ್‌ಗಳು)",
+    "eachSalonLocalTime": "ಪ್ರತಿ ಸಲೂನ್‌ನ ಸ್ಥಳೀಯ ಸಮಯ",
+    "localTime": "ಸ್ಥಳೀಯ ಸಮಯ",
+    "ist": "ಭಾರತೀಯ ಪ್ರಮಾಣಿತ ಸಮಯ"
   },
   "trendChart": {
     "n30DayProjected": "(30 ದಿನಗಳ ಅಂದಾಜು)",
-    "actualValue": "(ವಾಸ್ತವ: {value})"
+    "actualValue": "(ವಾಸ್ತವ: {value})",
+    "noDataYet": "ಇನ್ನೂ ಯಾವುದೇ ಡೇಟಾ ಇಲ್ಲ"
   },
   "customHairstylesManager": {
     "uploading": "ಅಪ್‌ಲೋಡ್ ಆಗುತ್ತಿದೆ",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {# ಕೇಶವಿನ್ಯಾಸ ಸೇರಿಸಿ} other {# ಕೇಶವಿನ್ಯಾಸಗಳನ್ನು ಸೇರಿಸಿ}}",
     "removePhotoN": "ಫೋಟೋ {n} ತೆಗೆದುಹಾಕಿ",
     "confirmDelete": "“{name}” ಅಳಿಸಬೇಕೇ? ಇದು ಇನ್ನು ಮುಂದೆ ಕನ್ನಡಿಯಲ್ಲಿ ಕಾಣಿಸುವುದಿಲ್ಲ.",
-    "uploadFailed": "{count, plural, one {# ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಅದನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.} other {# ಫೋಟೋಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಅವುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.}}"
+    "uploadFailed": "{count, plural, one {# ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಅದನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.} other {# ಫೋಟೋಗಳು ಅಪ್‌ಲೋಡ್ ಆಗಲಿಲ್ಲ. ಅವುಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.}}",
+    "promptExampleFemale": "ಉದಾ. ಅವರಿಗೆ ಭುಜದವರೆಗಿನ ಲೇಯರ್ಡ್ ಶ್ಯಾಗ್ ಕಟ್ ಮತ್ತು ಕರ್ಟನ್ ಬ್ಯಾಂಗ್ಸ್ ನೀಡಿ.",
+    "promptExampleMale": "ಉದಾ. ಅವರಿಗೆ ಕ್ಲಾಸಿಕ್ ಸೈಡ್ ಪಾರ್ಟ್ ಮತ್ತು ಮಿಡ್ ಸ್ಕಿನ್ ಫೇಡ್ ನೀಡಿ."
   },
   "loadingState": {
-    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ",
+    "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "ಅವಧಿ",
     "from": "ಇಂದ",
-    "to": "ವರೆಗೆ"
+    "to": "ವರೆಗೆ",
+    "presets": {
+      "today": "ಇಂದು",
+      "week": "ಕಳೆದ 7 ದಿನಗಳು",
+      "month": "ಈ ತಿಂಗಳು",
+      "last_month": "ಕಳೆದ ತಿಂಗಳು",
+      "overall": "ಒಟ್ಟು",
+      "custom": "ಕಸ್ಟಮ್"
+    },
+    "describe": {
+      "overall": "ಒಟ್ಟು (ಎಲ್ಲಾ ಅವಧಿ)",
+      "today": "ಇಂದು",
+      "week": "ಕಳೆದ 7 ದಿನಗಳು",
+      "month": "ಈ ತಿಂಗಳು ({month})",
+      "last_month": "ಕಳೆದ ಕ್ಯಾಲೆಂಡರ್ ತಿಂಗಳು ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# ದಿನ} other {# ದಿನಗಳು}})",
+      "customEmpty": "ಕಸ್ಟಮ್ ದಿನಾಂಕದ ಅವಧಿ"
+    }
   },
   "downloadReportButton": {
-    "generating": "ರಚಿಸಲಾಗುತ್ತಿದೆ…"
+    "generating": "ರಚಿಸಲಾಗುತ್ತಿದೆ…",
+    "downloadReport": "ವರದಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "ಆಚರಣೆಗಳು, ಹಬ್ಬಗಳು ಅಥವಾ ಋತುಮಾನಕ್ಕೆ ತಕ್ಕ ಥೀಮ್‌ಗಳಿಗಾಗಿ ನಿಮ್ಮ ಮಿರರ್ ಕಿಯೋಸ್ಕ್ ಮುಖಪುಟವನ್ನು ಕಸ್ಟಮೈಸ್ ಮಾಡಿ. ಸ್ವಾಗತ ಸಂದೇಶ, ಡೂಡಲ್ ಕಲೆ ಮತ್ತು ಬಣ್ಣ ವಿನ್ಯಾಸವನ್ನು ಬದಲಾಯಿಸಿ.",
@@ -485,7 +535,11 @@
     "background": "ಹಿನ್ನೆಲೆ",
     "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
     "default": "ಡೀಫಾಲ್ಟ್",
-    "remove": "ತೆಗೆದುಹಾಕಿ"
+    "remove": "ತೆಗೆದುಹಾಕಿ",
+    "savedCustomization": "ಮುಖಪುಟದ ಕಸ್ಟಮೈಸೇಶನ್ ಉಳಿಸಲಾಗಿದೆ!",
+    "doodleUpdated": "ಡೂಡಲ್ ಚಿತ್ರವನ್ನು ನವೀಕರಿಸಲಾಗಿದೆ!",
+    "doodleRemoved": "ಡೂಡಲ್ ಚಿತ್ರವನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ!",
+    "resetDone": "ಡೀಫಾಲ್ಟ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳಿಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "ಆಫ್ ಮಾಡಿದಾಗ, ಮಿರರ್ ಕಿಯೋಸ್ಕ್ ಕ್ಯಾಟಲಾಗ್, ಶಿಫಾರಸುಗಳು, ಕಾರ್ಟ್ ಮತ್ತು ವರದಿಗಳಲ್ಲಿ ಉತ್ಪನ್ನಗಳ ಬೆಲೆಗಳನ್ನು ಮರೆಮಾಡುತ್ತದೆ.",
@@ -511,7 +565,7 @@
     "uploadVideo": "ವೀಡಿಯೊ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
     "removeVideo": "ವೀಡಿಯೊ ತೆಗೆದುಹಾಕಿ",
     "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} ಮೆ.ಬಿ. / {total} ಮೆ.ಬಿ."
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "ಪ್ರತಿ ನಿಯತಾಂಕದ ಸರಾಸರಿ ಅಂಕ",
@@ -534,7 +588,8 @@
     "servicesByUsage": "ಬಳಕೆಯ ಪ್ರಕಾರ ಸೇವೆಗಳು",
     "serviceTrends": "ಸೇವೆಗಳ ಪ್ರವೃತ್ತಿ",
     "uniqueCustomers": "ಪ್ರತಿ ಸೇವೆಯ ಅನನ್ಯ ಗ್ರಾಹಕರು · {range}",
-    "everyTryOn": "ಪ್ರತಿ ಸೇವೆಯ ಪ್ರತಿಯೊಂದು ಪ್ರಯೋಗ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ · {range}"
+    "everyTryOn": "ಪ್ರತಿ ಸೇವೆಯ ಪ್ರತಿಯೊಂದು ಪ್ರಯೋಗ ಮತ್ತು ವಿಶ್ಲೇಷಣೆ · {range}",
+    "lastMonths": "{count, plural, one {ಕಳೆದ # ತಿಂಗಳು} other {ಕಳೆದ # ತಿಂಗಳು}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "ಅನನ್ಯ ಗ್ರಾಹಕರು ಎಂದರೆ ಮಿರರ್ ಸೆಷನ್‌ಗಳು (ಪ್ರತಿ ಗ್ರಾಹಕರ ಫೋಟೋಗೆ ಒಂದು). ಸಮಾಲೋಚನೆಗಳು ಎಂದರೆ ಆ ಸೆಷನ್‌ಗಳಲ್ಲಿನ ಪ್ರತಿಯೊಂದು ಪ್ರಯೋಗ, ಚರ್ಮ ಅಥವಾ ಕೂದಲಿನ ವಿಶ್ಲೇಷಣೆ.",
@@ -587,7 +642,8 @@
     "repeatUsers": "ಮರುಬಳಕೆದಾರರು",
     "topBlush": "ಜನಪ್ರಿಯ ಬ್ಲಶ್",
     "newUsers": "ಹೊಸ ಬಳಕೆದಾರರು",
-    "sinceHistory": "{since}ರಿಂದ · ಸಲೂನ್‌ನ ಸಂಪೂರ್ಣ ಇತಿಹಾಸ · ಪ್ರಸ್ತುತ ತಿಂಗಳ ಅಂದಾಜು 30 ದಿನಗಳ ಆಧಾರದಲ್ಲಿ"
+    "sinceHistory": "{since}ರಿಂದ · ಸಲೂನ್‌ನ ಸಂಪೂರ್ಣ ಇತಿಹಾಸ · ಪ್ರಸ್ತುತ ತಿಂಗಳ ಅಂದಾಜು 30 ದಿನಗಳ ಆಧಾರದಲ್ಲಿ",
+    "avgPerCustomer": "ಪ್ರತಿ ಗ್ರಾಹಕರಿಗೆ ಸರಾಸರಿ {value}"
   },
   "themeProvider": {
     "toggleTheme": "ಥೀಮ್ ಬದಲಾಯಿಸಿ"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {message}",
     "youCanAddUpToTpl": "ಒಂದೇ ಬಾರಿಗೆ {MAX_FILES} ಕೇಶವಿನ್ಯಾಸಗಳನ್ನು ಸೇರಿಸಬಹುದು",
     "addedTpl": "{count, plural, one {# ಕೇಶವಿನ್ಯಾಸ} other {# ಕೇಶವಿನ್ಯಾಸಗಳು}} ಸೇರಿಸಲಾಗಿದೆ"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "ಉತ್ಪನ್ನವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ",
+    "failed": "ವಿಫಲವಾಗಿದೆ",
+    "failedToChangePassword": "ಪಾಸ್‌ವರ್ಡ್ ಬದಲಾಯಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchHairResults": "ಕೂದಲಿನ ಫಲಿತಾಂಶಗಳನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchMirrorApiResults": "ಮಿರರ್ API ಫಲಿತಾಂಶಗಳನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchMirrorResults": "ಮಿರರ್ ಫಲಿತಾಂಶಗಳನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchSalonDashboard": "ಸಲೂನ್ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchSalonData": "ಸಲೂನ್ ಡೇಟಾ ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchSalonSessions": "ಸಲೂನ್ ಸೆಷನ್‌ಗಳನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchSessions": "ಸೆಷನ್‌ಗಳನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToFetchSkinResults": "ಚರ್ಮದ ಫಲಿತಾಂಶಗಳನ್ನು ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToGenerateReport": "ವರದಿ ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToGenerateReportToken": "ವರದಿ ಟೋಕನ್ ರಚಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToGetUploadUrl": "ಅಪ್‌ಲೋಡ್ URL ಪಡೆಯಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToLoadDashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToLoadStylists": "ಸ್ಟೈಲಿಸ್ಟ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToRemoveDoodleImage": "ಡೂಡಲ್ ಚಿತ್ರವನ್ನು ತೆಗೆದುಹಾಕಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToRemoveStylist": "ಸ್ಟೈಲಿಸ್ಟ್ ಅನ್ನು ತೆಗೆದುಹಾಕಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToReset": "ಮರುಹೊಂದಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToSaveCustomization": "ಕಸ್ಟಮೈಸೇಶನ್ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToSaveDoodleImage": "ಡೂಡಲ್ ಚಿತ್ರವನ್ನು ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToSaveHairstyles": "ಕೇಶವಿನ್ಯಾಸಗಳನ್ನು ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToSavePricingSetting": "ಬೆಲೆ ನಿಗದಿ ಸೆಟ್ಟಿಂಗ್ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToSaveScreensaverVideo": "ಸ್ಕ್ರೀನ್‌ಸೇವರ್ ವೀಡಿಯೊ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToSaveStylistSetting": "ಸ್ಟೈಲಿಸ್ಟ್ ಸೆಟ್ಟಿಂಗ್ ಉಳಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUpdateHairstyle": "ಕೇಶವಿನ್ಯಾಸ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUpdateHomepageCustomization": "ಮುಖಪುಟದ ಕಸ್ಟಮೈಸೇಶನ್ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUpdatePricingSetting": "ಬೆಲೆ ನಿಗದಿ ಸೆಟ್ಟಿಂಗ್ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUpdateSalonData": "ಸಲೂನ್‌ನ ಮಾಹಿತಿ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUpdateScreensaverVideo": "ಸ್ಕ್ರೀನ್‌ಸೇವರ್ ವೀಡಿಯೊ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUpdateStylistSetting": "ಸ್ಟೈಲಿಸ್ಟ್ ಸೆಟ್ಟಿಂಗ್ ನವೀಕರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToUploadDoodleImage": "ಡೂಡಲ್ ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+    "fetchedCategoriesSuccessfully": "ವರ್ಗಗಳನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಪಡೆಯಲಾಗಿದೆ",
+    "imageUploadFailed": "ಚಿತ್ರ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+    "imageUploadedSuccessfully": "ಚಿತ್ರವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ",
+    "invalidEmailOrPassword": "ಇಮೇಲ್ ಅಥವಾ ಪಾಸ್‌ವರ್ಡ್ ತಪ್ಪಾಗಿದೆ",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "ಫೈಲ್ ಪ್ರಕಾರ ಅಮಾನ್ಯವಾಗಿದೆ. jpg, png ಮತ್ತು jpeg ಮಾತ್ರ ಅನುಮತಿಸಲಾಗಿದೆ.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "ಫೈಲ್ ಪ್ರಕಾರ ಅಮಾನ್ಯವಾಗಿದೆ. mp4 ಮತ್ತು webm ಮಾತ್ರ ಅನುಮತಿಸಲಾಗಿದೆ.",
+    "productDeletedSuccessfully": "ಉತ್ಪನ್ನವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಅಳಿಸಲಾಗಿದೆ",
+    "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ",
+    "somethingWentWrongX": "ಏನೋ ತಪ್ಪಾಗಿದೆ.",
+    "stylistRemoved": "ಸ್ಟೈಲಿಸ್ಟ್ ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿದೆ",
+    "success": "ಯಶಸ್ವಿಯಾಗಿದೆ",
+    "uploadFailed": "ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+    "uploadTimedOutWhileProcessingOnTheServer": "ಸರ್ವರ್‌ನಲ್ಲಿ ಪ್ರಕ್ರಿಯೆಗೊಳಿಸುವಾಗ ಅಪ್‌ಲೋಡ್ ಸಮಯ ಮೀರಿದೆ. ಚಿಕ್ಕ ವೀಡಿಯೊ ಬಳಸಿ ಅಥವಾ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "videoMustBe200mbOrSmaller": "ವೀಡಿಯೊ 200MB ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ ಇರಬೇಕು.",
+    "videoUploadFailed": "ವೀಡಿಯೊ ಅಪ್‌ಲೋಡ್ ವಿಫಲವಾಗಿದೆ",
+    "videoUploadedSuccessfully": "ವೀಡಿಯೊವನ್ನು ಯಶಸ್ವಿಯಾಗಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಲಾಗಿದೆ",
+    "generic": "ಏನೋ ತಪ್ಪಾಗಿದೆ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "failedToAddStylist": "ಸ್ಟೈಲಿಸ್ಟ್ ಸೇರಿಸಲು ವಿಫಲವಾಗಿದೆ",
+    "failedToRenameStylist": "ಸ್ಟೈಲಿಸ್ಟ್ ಹೆಸರನ್ನು ಬದಲಾಯಿಸಲು ವಿಫಲವಾಗಿದೆ"
+  },
+  "serviceLabels": {
+    "hairstyle": "ಕೇಶವಿನ್ಯಾಸ",
+    "haircolor": "ಕೂದಲಿನ ಬಣ್ಣ",
+    "beard": "ಗಡ್ಡ",
+    "makeup": "ಮೇಕಪ್ ಟ್ರೈ-ಆನ್",
+    "bridal": "ವಧುವಿನ ಮೇಕಪ್",
+    "clothing": "ಉಡುಪು",
+    "vto": "VTO",
+    "skin": "ಚರ್ಮದ ವಿಶ್ಲೇಷಣೆ",
+    "hair": "ಕೂದಲಿನ ವಿಶ್ಲೇಷಣೆ",
+    "total": "ಒಟ್ಟು"
+  },
+  "vtoResult": {
+    "hairstyle": "ಕೇಶವಿನ್ಯಾಸ",
+    "haircolor": "ಕೂದಲಿನ ಬಣ್ಣ",
+    "beard": "ಗಡ್ಡ",
+    "makeup": "ಮೇಕಪ್",
+    "bridal": "ವಧುವಿನ ಮೇಕಪ್",
+    "clothing": "ಉಡುಪು",
+    "lipstick": "ಲಿಪ್‌ಸ್ಟಿಕ್",
+    "blush": "ಬ್ಲಷ್",
+    "eyeshadow": "ಐಶ್ಯಾಡೋ"
+  },
+  "metrics": {
+    "acne": "ಮೊಡವೆ",
+    "oiliness": "ಎಣ್ಣೆಯುಕ್ತತೆ",
+    "redness": "ಕೆಂಪಾಗುವಿಕೆ",
+    "wrinkles": "ಸುಕ್ಕುಗಳು",
+    "pores": "ರಂಧ್ರಗಳು",
+    "pigmentation": "ವರ್ಣದ್ರವ್ಯದ ಕಲೆಗಳು",
+    "skin_texture": "ಚರ್ಮದ ಮೇಲ್ಮೈ",
+    "dark_circles": "ಕಣ್ಣಿನ ಕೆಳಗಿನ ಕಪ್ಪು ಕಲೆಗಳು",
+    "hydration": "ತೇವಾಂಶ",
+    "comedone": "ಕಾಮೆಡೋನ್‌ಗಳು",
+    "hair_density": "ಕೂದಲಿನ ಸಾಂದ್ರತೆ",
+    "scalp_redness": "ನೆತ್ತಿಯ ಕೆಂಪಾಗುವಿಕೆ",
+    "hair_thinning": "ಕೂದಲು ತೆಳುವಾಗುವಿಕೆ",
+    "hair_texture": "ಕೂದಲಿನ ವಿನ್ಯಾಸ",
+    "shaft_thickness": "ಕೂದಲಿನ ಕಾಂಡದ ದಪ್ಪ",
+    "scalp_texture": "ನೆತ್ತಿಯ ಮೇಲ್ಮೈ",
+    "dandruff": "ಹೊಟ್ಟು",
+    "hair_thickness": "ಕೂದಲಿನ ದಪ್ಪ",
+    "scalp_health": "ನೆತ್ತಿಯ ಆರೋಗ್ಯ",
+    "frizz": "ಕೂದಲು ಒರಟಾಗುವಿಕೆ",
+    "split_ends": "ಕೂದಲಿನ ಸೀಳು ತುದಿಗಳು",
+    "hair_fall": "ಕೂದಲು ಉದುರುವಿಕೆ",
+    "hair_damage": "ಕೂದಲಿನ ಹಾನಿ",
+    "shine": "ಹೊಳಪು",
+    "volume": "ಕೂದಲಿನ ಭರಿತತೆ"
   }
 }

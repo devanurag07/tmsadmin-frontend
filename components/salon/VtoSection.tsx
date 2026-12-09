@@ -132,7 +132,7 @@ export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
         subtitle={t("vtoSection.everyTryOnCountedAvgUses")}
         values={usageByService}
         subValues={vto.avg_usage_by_service}
-        formatSub={(v) => `avg ${v.toFixed(1)} / customer`}
+        formatSub={(v) => t("vtoSection.avgPerCustomer", { value: v.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}
       />
 
       <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
@@ -172,13 +172,51 @@ export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
         </p>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      {/* Styles and colours split by gender; falls back to the mixed list on older backends. */}
+      {vto.top_hairstyles_by_gender ? (
+        <div className="grid gap-6 lg:grid-cols-2">
+          <BarChartCard
+            title={`${t("vtoSection.topHairstyles")} · ${t("services.male")}`}
+            description={t("vtoSection.mostPopularStylesTried")}
+            data={chartRows(vto.top_hairstyles_by_gender.male)}
+            color="#3b82f6"
+            emptyMessage={t("vtoSection.noHairstyleTrialsYet")}
+          />
+          <BarChartCard
+            title={`${t("vtoSection.topHairstyles")} · ${t("services.female")}`}
+            description={t("vtoSection.mostPopularStylesTried")}
+            data={chartRows(vto.top_hairstyles_by_gender.female)}
+            color="#ec4899"
+            emptyMessage={t("vtoSection.noHairstyleTrialsYet")}
+          />
+        </div>
+      ) : (
         <BarChartCard
           title={t("vtoSection.topHairstyles")}
           description={t("vtoSection.mostPopularStylesTried")}
           data={chartRows(vto.top_hairstyles)}
           emptyMessage={t("vtoSection.noHairstyleTrialsYet")}
         />
+      )}
+
+      {vto.top_haircolors_by_gender ? (
+        <div className="grid gap-6 lg:grid-cols-2">
+          <BarChartCard
+            title={`${t("vtoSection.topHaircolors")} · ${t("services.male")}`}
+            description={t("vtoSection.mostPopularColorsTried")}
+            data={chartRows(vto.top_haircolors_by_gender.male)}
+            color="#3b82f6"
+            emptyMessage={t("vtoSection.noHaircolorTrialsYet")}
+          />
+          <BarChartCard
+            title={`${t("vtoSection.topHaircolors")} · ${t("services.female")}`}
+            description={t("vtoSection.mostPopularColorsTried")}
+            data={chartRows(vto.top_haircolors_by_gender.female)}
+            color="#ec4899"
+            emptyMessage={t("vtoSection.noHaircolorTrialsYet")}
+          />
+        </div>
+      ) : (
         <BarChartCard
           title={t("vtoSection.topHaircolors")}
           description={t("vtoSection.mostPopularColorsTried")}
@@ -186,7 +224,7 @@ export function VtoSection({ vto, createdAt, lifetimeVto }: VtoSectionProps) {
           color="#ec4899"
           emptyMessage={t("vtoSection.noHaircolorTrialsYet")}
         />
-      </div>
+      )}
 
       <TopBeardAndMakeup vto={vto} />
     </div>

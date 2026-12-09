@@ -44,7 +44,7 @@ export function ServiceTrendsSection({ vto, createdAt, salonTrend }: ServiceTren
         salonTrend
       )
     : null;
-  const serviceRangeLabel = `last ${serviceChartMonths} month${serviceChartMonths > 1 ? "s" : ""}`;
+  const serviceRangeLabel = t("serviceTrendsSection.lastMonths", { count: serviceChartMonths });
 
   return (
     <div className="space-y-4">

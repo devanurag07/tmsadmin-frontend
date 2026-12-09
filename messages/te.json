@@ -12,7 +12,7 @@
   },
   "shell": {
     "logout": "లాగ్ అవుట్",
-    "adminTitle": "TryMyStyle Admin",
+    "adminTitle": "TryMyStyle నిర్వాహకుడు",
     "openMenu": "నావిగేషన్ మెనూను తెరవండి"
   },
   "common": {
@@ -26,7 +26,10 @@
     "inactive": "నిష్క్రియ",
     "delete": "తొలగించు",
     "search": "వెతుకు",
-    "language": "భాష"
+    "language": "భాష",
+    "notAvailable": "అందుబాటులో లేదు",
+    "close": "మూసివేయి",
+    "notifications": "నోటిఫికేషన్‌లు"
   },
   "login": {
     "title": "మీ సెలూన్‌లోకి లాగిన్ అవ్వండి",
@@ -151,7 +154,9 @@
     "data": "డేటా",
     "week": "వారం",
     "ms": "ms",
-    "breakdownByPeriod": "{range, select, daily {రోజువారీ} weekly {వారంవారీ} monthly {నెలవారీ} other {{range}}} వ్యవధి ప్రకారం API అభ్యర్థనల పూర్తి వివరాలు"
+    "breakdownByPeriod": "{range, select, daily {రోజువారీ} weekly {వారంవారీ} monthly {నెలవారీ} other {{range}}} వ్యవధి ప్రకారం API అభ్యర్థనల పూర్తి వివరాలు",
+    "requests": "అభ్యర్థనలు",
+    "weekN": "{n}వ వారం"
   },
   "data": {
     "noResultsForThisSessionYet": "ఈ సెషన్‌కు ఇంకా ఫలితాలు లేవు.",
@@ -270,7 +275,9 @@
     "price": "ధర",
     "brand": "బ్రాండ్",
     "name": "పేరు",
-    "id": "ID"
+    "id": "గుర్తింపు సంఖ్య",
+    "image": "చిత్రం",
+    "description": "వివరణ"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "సార్టింగ్, ఫిల్టర్‌లు, ఇన్వెంటరీ నియంత్రణతో మీ TryMyStyle సలోన్ ఉత్పత్తులను నిర్వహించండి.",
@@ -336,7 +343,12 @@
     "retry": "మళ్లీ ప్రయత్నించు",
     "value": "విలువ",
     "ready": "సిద్ధంగా ఉంది",
-    "to": "కు"
+    "to": "కు",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "ఉదా. కెరాటిన్ ట్రీట్‌మెంట్",
@@ -379,7 +391,19 @@
     "image": "చిత్రం",
     "skin": "చర్మం",
     "view": "చూడండి",
-    "all": "అన్నీ"
+    "all": "అన్నీ",
+    "params": {
+      "Acne": "మొటిమలు",
+      "Oiliness": "జిడ్డు",
+      "Redness": "ఎర్రదనం",
+      "Wrinkles": "ముడతలు",
+      "Pores": "చర్మ రంధ్రాలు",
+      "Pigmentation": "పిగ్మెంటేషన్",
+      "SkinTexture": "చర్మపు ఆకృతి",
+      "DarkCircles": "కళ్ల కింద నల్లటి వలయాలు",
+      "Hydration": "చర్మ తేమ",
+      "Comedone": "కామెడోన్లు"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "డ్యాష్‌బోర్డ్ డేటా అందుబాటులో లేదు",
@@ -406,11 +430,15 @@
     "shareOfSessions": "సెషన్లలో {pct} · {count}",
     "sessionsCount": "{count} సెషన్లు",
     "avgPerHour": "గంటకు సగటు {avg} ({pct})",
-    "sessionsInParens": "({count} సెషన్లు)"
+    "sessionsInParens": "({count} సెషన్లు)",
+    "eachSalonLocalTime": "ప్రతి సెలూన్ స్థానిక సమయం",
+    "localTime": "స్థానిక సమయం",
+    "ist": "భారత ప్రామాణిక సమయం"
   },
   "trendChart": {
     "n30DayProjected": "(30 రోజుల అంచనా)",
-    "actualValue": "(వాస్తవం: {value})"
+    "actualValue": "(వాస్తవం: {value})",
+    "noDataYet": "ఇంకా డేటా లేదు"
   },
   "customHairstylesManager": {
     "uploading": "అప్‌లోడ్ అవుతోంది",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {# హెయిర్‌స్టైల్ జోడించండి} other {# హెయిర్‌స్టైళ్లు జోడించండి}}",
     "removePhotoN": "ఫోటో {n}ను తీసివేయండి",
     "confirmDelete": "“{name}”ను తొలగించాలా? ఇది ఇకపై అద్దంపై కనిపించదు.",
-    "uploadFailed": "{count, plural, one {# ఫోటో అప్‌లోడ్ కాలేదు. దాన్ని తీసివేయండి లేదా మళ్లీ ప్రయత్నించండి.} other {# ఫోటోలు అప్‌లోడ్ కాలేదు. వాటిని తీసివేయండి లేదా మళ్లీ ప్రయత్నించండి.}}"
+    "uploadFailed": "{count, plural, one {# ఫోటో అప్‌లోడ్ కాలేదు. దాన్ని తీసివేయండి లేదా మళ్లీ ప్రయత్నించండి.} other {# ఫోటోలు అప్‌లోడ్ కాలేదు. వాటిని తీసివేయండి లేదా మళ్లీ ప్రయత్నించండి.}}",
+    "promptExampleFemale": "ఉదా: ఆమెకు భుజాల వరకు ఉండే లేయర్డ్ షాగ్ కట్, కర్టెన్ బ్యాంగ్స్ ఇవ్వండి.",
+    "promptExampleMale": "ఉదా: అతనికి క్లాసిక్ సైడ్ పార్ట్, మిడ్ స్కిన్ ఫేడ్ ఇవ్వండి."
   },
   "loadingState": {
-    "retry": "మళ్లీ ప్రయత్నించండి"
+    "retry": "మళ్లీ ప్రయత్నించండి",
+    "somethingWentWrong": "ఏదో తప్పు జరిగింది",
+    "loading": "లోడ్ అవుతోంది..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "కాలవ్యవధి",
     "from": "నుంచి",
-    "to": "వరకు"
+    "to": "వరకు",
+    "presets": {
+      "today": "ఈరోజు",
+      "week": "గత 7 రోజులు",
+      "month": "ఈ నెల",
+      "last_month": "గత నెల",
+      "overall": "మొత్తం",
+      "custom": "అనుకూలం"
+    },
+    "describe": {
+      "overall": "మొత్తం (ఎప్పటినుంచో)",
+      "today": "ఈరోజు",
+      "week": "గత 7 రోజులు",
+      "month": "ఈ నెల ({month})",
+      "last_month": "గత క్యాలెండర్ నెల ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# రోజు} other {# రోజులు}})",
+      "customEmpty": "అనుకూల తేదీ పరిధి"
+    }
   },
   "downloadReportButton": {
-    "generating": "రూపొందిస్తోంది…"
+    "generating": "రూపొందిస్తోంది…",
+    "downloadReport": "నివేదికను డౌన్‌లోడ్ చేయండి"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "వేడుకలు, పండుగలు లేదా సీజన్ థీమ్‌ల కోసం మీ మిర్రర్ కియోస్క్ హోమ్‌పేజీని అనుకూలీకరించండి. స్వాగత సందేశం, డూడుల్ ఆర్ట్, రంగుల పథకాన్ని మార్చండి.",
@@ -485,7 +535,11 @@
     "background": "నేపథ్యం",
     "saving": "సేవ్ అవుతోంది...",
     "default": "డిఫాల్ట్",
-    "remove": "తొలగించండి"
+    "remove": "తొలగించండి",
+    "savedCustomization": "హోమ్‌పేజీ అనుకూలీకరణ సేవ్ చేయబడింది!",
+    "doodleUpdated": "డూడుల్ చిత్రం నవీకరించబడింది!",
+    "doodleRemoved": "డూడుల్ చిత్రం తొలగించబడింది!",
+    "resetDone": "డిఫాల్ట్ సెట్టింగ్‌లకు రీసెట్ చేయబడింది!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "ఆఫ్‌లో ఉన్నప్పుడు, మిర్రర్ కియోస్క్ కేటలాగ్, సిఫార్సులు, కార్ట్, నివేదికల్లో ఉత్పత్తుల ధరలను దాచుతుంది.",
@@ -511,7 +565,7 @@
     "uploadVideo": "వీడియోను అప్‌లోడ్ చేయండి",
     "removeVideo": "వీడియోను తొలగించండి",
     "saving": "సేవ్ అవుతోంది...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} మె.బై. / {total} మె.బై."
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "ప్రతి పారామీటర్ సగటు స్కోరు",
@@ -534,7 +588,8 @@
     "servicesByUsage": "వినియోగం వారీగా సేవలు",
     "serviceTrends": "సేవల ట్రెండ్‌లు",
     "uniqueCustomers": "ప్రతి సేవకు ప్రత్యేక కస్టమర్లు · {range}",
-    "everyTryOn": "ప్రతి సేవకు అన్ని ట్రై-ఆన్‌లు మరియు విశ్లేషణలు · {range}"
+    "everyTryOn": "ప్రతి సేవకు అన్ని ట్రై-ఆన్‌లు మరియు విశ్లేషణలు · {range}",
+    "lastMonths": "{count, plural, one {గత # నెల} other {గత # నెలలు}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "ప్రత్యేక కస్టమర్ల లెక్క మిర్రర్ సెషన్‌ల ఆధారంగా ఉంటుంది (ప్రతి కస్టమర్ ఫోటోకు ఒకటి). సంప్రదింపుల లెక్కలో ఆ సెషన్‌లలోని ప్రతి ట్రై-ఆన్, చర్మ లేదా జుట్టు విశ్లేషణ ఉంటుంది.",
@@ -587,7 +642,8 @@
     "repeatUsers": "మళ్లీ ఉపయోగించినవారు",
     "topBlush": "అగ్ర బ్లష్",
     "newUsers": "కొత్త వినియోగదారులు",
-    "sinceHistory": "{since} నుండి · సలోన్ పూర్తి చరిత్ర · ప్రస్తుత నెలను 30 రోజుల వినియోగానికి అంచనా వేసింది"
+    "sinceHistory": "{since} నుండి · సలోన్ పూర్తి చరిత్ర · ప్రస్తుత నెలను 30 రోజుల వినియోగానికి అంచనా వేసింది",
+    "avgPerCustomer": "ప్రతి కస్టమర్‌కు సగటు {value}"
   },
   "themeProvider": {
     "toggleTheme": "థీమ్ మార్చండి"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "పాస్‌వర్డ్ మార్చడం విఫలమైంది: {message}",
     "youCanAddUpToTpl": "ఒకేసారి గరిష్ఠంగా {MAX_FILES} హెయిర్‌స్టైల్‌లను జోడించవచ్చు",
     "addedTpl": "{count, plural, one {# హెయిర్‌స్టైల్} other {# హెయిర్‌స్టైల్‌లు}} జోడించబడ్డాయి"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "ఉత్పత్తి విజయవంతంగా సృష్టించబడింది",
+    "failed": "విఫలమైంది",
+    "failedToChangePassword": "పాస్‌వర్డ్ మార్చడం విఫలమైంది",
+    "failedToFetchHairResults": "జుట్టు ఫలితాలను పొందడం విఫలమైంది",
+    "failedToFetchMirrorApiResults": "మిర్రర్ API ఫలితాలను పొందడం విఫలమైంది",
+    "failedToFetchMirrorResults": "మిర్రర్ ఫలితాలను పొందడం విఫలమైంది",
+    "failedToFetchSalonDashboard": "సెలూన్ డ్యాష్‌బోర్డ్‌ను పొందడం విఫలమైంది",
+    "failedToFetchSalonData": "సెలూన్ డేటాను పొందడం విఫలమైంది",
+    "failedToFetchSalonSessions": "సెలూన్ సెషన్‌లను పొందడం విఫలమైంది",
+    "failedToFetchSessions": "సెషన్‌లను పొందడం విఫలమైంది",
+    "failedToFetchSkinResults": "చర్మ ఫలితాలను పొందడం విఫలమైంది",
+    "failedToGenerateReport": "నివేదికను రూపొందించడం విఫలమైంది",
+    "failedToGenerateReportToken": "నివేదిక టోకెన్‌ను రూపొందించడం విఫలమైంది",
+    "failedToGetUploadUrl": "అప్‌లోడ్ URL పొందడం విఫలమైంది",
+    "failedToLoadDashboard": "డ్యాష్‌బోర్డ్‌ను లోడ్ చేయడం విఫలమైంది",
+    "failedToLoadStylists": "స్టైలిస్ట్‌లను లోడ్ చేయడం విఫలమైంది",
+    "failedToRemoveDoodleImage": "డూడుల్ చిత్రాన్ని తొలగించడం విఫలమైంది",
+    "failedToRemoveStylist": "స్టైలిస్ట్‌ను తొలగించడం విఫలమైంది",
+    "failedToReset": "రీసెట్ చేయడం విఫలమైంది",
+    "failedToSaveCustomization": "అనుకూలీకరణను సేవ్ చేయడం విఫలమైంది",
+    "failedToSaveDoodleImage": "డూడుల్ చిత్రాన్ని సేవ్ చేయడం విఫలమైంది",
+    "failedToSaveHairstyles": "హెయిర్‌స్టైల్‌లను సేవ్ చేయడం విఫలమైంది",
+    "failedToSavePricingSetting": "ధరల సెట్టింగ్‌ను సేవ్ చేయడం విఫలమైంది",
+    "failedToSaveScreensaverVideo": "స్క్రీన్‌సేవర్ వీడియోను సేవ్ చేయడం విఫలమైంది",
+    "failedToSaveStylistSetting": "స్టైలిస్ట్ సెట్టింగ్‌ను సేవ్ చేయడం విఫలమైంది",
+    "failedToUpdateHairstyle": "హెయిర్‌స్టైల్‌ను అప్‌డేట్ చేయడం విఫలమైంది",
+    "failedToUpdateHomepageCustomization": "హోమ్‌పేజీ అనుకూలీకరణను అప్‌డేట్ చేయడం విఫలమైంది",
+    "failedToUpdatePricingSetting": "ధరల సెట్టింగ్‌ను అప్‌డేట్ చేయడం విఫలమైంది",
+    "failedToUpdateSalonData": "సెలూన్ వివరాలను అప్‌డేట్ చేయడం విఫలమైంది",
+    "failedToUpdateScreensaverVideo": "స్క్రీన్‌సేవర్ వీడియోను అప్‌డేట్ చేయడం విఫలమైంది",
+    "failedToUpdateStylistSetting": "స్టైలిస్ట్ సెట్టింగ్‌ను అప్‌డేట్ చేయడం విఫలమైంది",
+    "failedToUploadDoodleImage": "డూడుల్ చిత్రాన్ని అప్‌లోడ్ చేయడం విఫలమైంది",
+    "fetchedCategoriesSuccessfully": "కేటగిరీలు విజయవంతంగా లోడ్ అయ్యాయి",
+    "imageUploadFailed": "చిత్రం అప్‌లోడ్ విఫలమైంది",
+    "imageUploadedSuccessfully": "చిత్రం విజయవంతంగా అప్‌లోడ్ అయింది",
+    "invalidEmailOrPassword": "ఈమెయిల్ లేదా పాస్‌వర్డ్ తప్పు",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "ఫైల్ రకం చెల్లదు. jpg, png, jpeg మాత్రమే అనుమతించబడతాయి.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "ఫైల్ రకం చెల్లదు. mp4, webm మాత్రమే అనుమతించబడతాయి.",
+    "productDeletedSuccessfully": "ఉత్పత్తి విజయవంతంగా తొలగించబడింది",
+    "somethingWentWrong": "ఏదో తప్పు జరిగింది",
+    "somethingWentWrongX": "ఏదో తప్పు జరిగింది.",
+    "stylistRemoved": "స్టైలిస్ట్ తొలగించబడ్డారు",
+    "success": "విజయవంతం",
+    "uploadFailed": "అప్‌లోడ్ విఫలమైంది",
+    "uploadTimedOutWhileProcessingOnTheServer": "సర్వర్‌లో ప్రాసెస్ చేస్తున్నప్పుడు అప్‌లోడ్ గడువు ముగిసింది. చిన్న వీడియోను ప్రయత్నించండి లేదా మళ్లీ ప్రయత్నించండి.",
+    "videoMustBe200mbOrSmaller": "వీడియో 200MB లేదా అంతకంటే చిన్నదిగా ఉండాలి.",
+    "videoUploadFailed": "వీడియో అప్‌లోడ్ విఫలమైంది",
+    "videoUploadedSuccessfully": "వీడియో విజయవంతంగా అప్‌లోడ్ అయింది",
+    "generic": "ఏదో తప్పు జరిగింది. దయచేసి మళ్లీ ప్రయత్నించండి.",
+    "failedToAddStylist": "స్టైలిస్ట్‌ను జోడించడం విఫలమైంది",
+    "failedToRenameStylist": "స్టైలిస్ట్ పేరును మార్చడం విఫలమైంది"
+  },
+  "serviceLabels": {
+    "hairstyle": "హెయిర్‌స్టైల్",
+    "haircolor": "జుట్టు రంగు",
+    "beard": "గడ్డం",
+    "makeup": "మేకప్ ట్రై-ఆన్",
+    "bridal": "పెళ్లి మేకప్",
+    "clothing": "దుస్తులు",
+    "vto": "VTO",
+    "skin": "చర్మ విశ్లేషణ",
+    "hair": "జుట్టు విశ్లేషణ",
+    "total": "మొత్తం"
+  },
+  "vtoResult": {
+    "hairstyle": "హెయిర్‌స్టైల్",
+    "haircolor": "జుట్టు రంగు",
+    "beard": "గడ్డం",
+    "makeup": "మేకప్",
+    "bridal": "పెళ్లి అలంకరణ",
+    "clothing": "దుస్తులు",
+    "lipstick": "లిప్‌స్టిక్",
+    "blush": "బ్లష్",
+    "eyeshadow": "ఐషాడో"
+  },
+  "metrics": {
+    "acne": "మొటిమలు",
+    "oiliness": "జిడ్డు",
+    "redness": "ఎర్రదనం",
+    "wrinkles": "ముడతలు",
+    "pores": "రంధ్రాలు",
+    "pigmentation": "పిగ్మెంటేషన్",
+    "skin_texture": "చర్మపు ఆకృతి",
+    "dark_circles": "కళ్ల కింద నల్లటి వలయాలు",
+    "hydration": "చర్మ తేమ",
+    "comedone": "కామెడోన్లు",
+    "hair_density": "జుట్టు సాంద్రత",
+    "scalp_redness": "తల చర్మం ఎర్రదనం",
+    "hair_thinning": "జుట్టు పలుచబడటం",
+    "hair_texture": "జుట్టు ఆకృతి",
+    "shaft_thickness": "వెంట్రుక కాండం మందం",
+    "scalp_texture": "తల చర్మపు ఆకృతి",
+    "dandruff": "చుండ్రు",
+    "hair_thickness": "జుట్టు మందం",
+    "scalp_health": "తల చర్మ ఆరోగ్యం",
+    "frizz": "జుట్టు పొంగడం",
+    "split_ends": "చీలిన జుట్టు చివర్లు",
+    "hair_fall": "జుట్టు రాలడం",
+    "hair_damage": "జుట్టు దెబ్బతినడం",
+    "shine": "మెరుపు",
+    "volume": "జుట్టు ఒత్తు"
   }
 }

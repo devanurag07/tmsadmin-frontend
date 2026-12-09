@@ -26,7 +26,10 @@
     "inactive": "غير نشط",
     "delete": "حذف",
     "search": "بحث",
-    "language": "اللغة"
+    "language": "اللغة",
+    "notAvailable": "غير متاح",
+    "close": "إغلاق",
+    "notifications": "الإشعارات"
   },
   "login": {
     "title": "تسجيل الدخول إلى صالونك",
@@ -151,7 +154,9 @@
     "data": "البيانات",
     "week": "الأسبوع",
     "ms": "ms",
-    "breakdownByPeriod": "تفصيل كامل لطلبات API حسب الفترة {range, select, daily {اليومية} weekly {الأسبوعية} monthly {الشهرية} other {{range}}}"
+    "breakdownByPeriod": "تفصيل كامل لطلبات API حسب الفترة {range, select, daily {اليومية} weekly {الأسبوعية} monthly {الشهرية} other {{range}}}",
+    "requests": "الطلبات",
+    "weekN": "الأسبوع {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "لا توجد نتائج لهذه الجلسة حتى الآن.",
@@ -270,7 +275,9 @@
     "price": "السعر",
     "brand": "العلامة التجارية",
     "name": "الاسم",
-    "id": "ID"
+    "id": "المعرّف",
+    "image": "الصورة",
+    "description": "الوصف"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "أدِر منتجات صالون TryMyStyle باستخدام الفرز والفلاتر وأدوات إدارة المخزون.",
@@ -336,7 +343,12 @@
     "retry": "إعادة المحاولة",
     "value": "القيمة",
     "ready": "جاهز",
-    "to": "إلى"
+    "to": "إلى",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "مثال: علاج الكيراتين",
@@ -379,7 +391,19 @@
     "image": "الصورة",
     "skin": "البشرة",
     "view": "عرض",
-    "all": "الكل"
+    "all": "الكل",
+    "params": {
+      "Acne": "حب الشباب",
+      "Oiliness": "الدهون",
+      "Redness": "الاحمرار",
+      "Wrinkles": "التجاعيد",
+      "Pores": "المسام",
+      "Pigmentation": "التصبغات",
+      "SkinTexture": "ملمس البشرة",
+      "DarkCircles": "الهالات السوداء",
+      "Hydration": "ترطيب البشرة",
+      "Comedone": "الزؤان"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "لا تتوفر بيانات للوحة المعلومات",
@@ -406,11 +430,15 @@
     "shareOfSessions": "{pct} من الجلسات · {count}",
     "sessionsCount": "{count} جلسة",
     "avgPerHour": "المتوسط {avg} في الساعة ({pct})",
-    "sessionsInParens": "({count} جلسة)"
+    "sessionsInParens": "({count} جلسة)",
+    "eachSalonLocalTime": "التوقيت المحلي لكل صالون",
+    "localTime": "التوقيت المحلي",
+    "ist": "التوقيت الهندي القياسي"
   },
   "trendChart": {
     "n30DayProjected": "(توقع 30 يومًا)",
-    "actualValue": "(الفعلي: {value})"
+    "actualValue": "(الفعلي: {value})",
+    "noDataYet": "لا توجد بيانات حتى الآن"
   },
   "customHairstylesManager": {
     "uploading": "جارٍ الرفع",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {أضف # تسريحة} other {أضف # تسريحات}}",
     "removePhotoN": "إزالة الصورة {n}",
     "confirmDelete": "هل تريد حذف «{name}»؟ لن تظهر بعد ذلك على المرآة.",
-    "uploadFailed": "{count, plural, one {تعذر رفع صورة واحدة (#). أزلها أو حاول مرة أخرى.} other {تعذر رفع # صور. أزلها أو حاول مرة أخرى.}}"
+    "uploadFailed": "{count, plural, one {تعذر رفع صورة واحدة (#). أزلها أو حاول مرة أخرى.} other {تعذر رفع # صور. أزلها أو حاول مرة أخرى.}}",
+    "promptExampleFemale": "مثال: امنحيها قصة شاج بطبقات بطول الكتفين مع غرة ستارية.",
+    "promptExampleMale": "مثال: امنحه فرقًا جانبيًا كلاسيكيًا مع تدرّج متوسط حتى البشرة."
   },
   "loadingState": {
-    "retry": "إعادة المحاولة"
+    "retry": "إعادة المحاولة",
+    "somethingWentWrong": "حدث خطأ ما",
+    "loading": "جارٍ التحميل..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "الفترة",
     "from": "من",
-    "to": "إلى"
+    "to": "إلى",
+    "presets": {
+      "today": "اليوم",
+      "week": "آخر 7 أيام",
+      "month": "هذا الشهر",
+      "last_month": "الشهر الماضي",
+      "overall": "الإجمالي",
+      "custom": "مخصص"
+    },
+    "describe": {
+      "overall": "الإجمالي (كل الوقت)",
+      "today": "اليوم",
+      "week": "آخر 7 أيام",
+      "month": "هذا الشهر ({month})",
+      "last_month": "الشهر التقويمي الماضي ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# يوم} other {# أيام}})",
+      "customEmpty": "نطاق تاريخ مخصص"
+    }
   },
   "downloadReportButton": {
-    "generating": "جارٍ الإنشاء…"
+    "generating": "جارٍ الإنشاء…",
+    "downloadReport": "تنزيل التقرير"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "خصّص الصفحة الرئيسية لكشك المرآة للاحتفالات أو المهرجانات أو المناسبات الموسمية. غيّر نص الترحيب والرسومات ونظام الألوان.",
@@ -485,7 +535,11 @@
     "background": "الخلفية",
     "saving": "جارٍ الحفظ...",
     "default": "افتراضي",
-    "remove": "إزالة"
+    "remove": "إزالة",
+    "savedCustomization": "تم حفظ تخصيص الصفحة الرئيسية!",
+    "doodleUpdated": "تم تحديث صورة الرسم!",
+    "doodleRemoved": "تمت إزالة صورة الرسم!",
+    "resetDone": "تمت استعادة الإعدادات الافتراضية!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "عند إيقاف هذا الخيار، يخفي كشك المرآة أسعار المنتجات في الكتالوج والتوصيات وسلة التسوق والتقارير.",
@@ -511,7 +565,7 @@
     "uploadVideo": "تحميل فيديو",
     "removeVideo": "إزالة الفيديو",
     "saving": "جارٍ الحفظ...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} ميغابايت / {total} ميغابايت"
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "متوسط الدرجة لكل معيار",
@@ -534,7 +588,8 @@
     "servicesByUsage": "الخدمات حسب الاستخدام",
     "serviceTrends": "اتجاهات الخدمات",
     "uniqueCustomers": "العملاء الفريدون لكل خدمة · {range}",
-    "everyTryOn": "كل تجربة افتراضية وتحليل لكل خدمة · {range}"
+    "everyTryOn": "كل تجربة افتراضية وتحليل لكل خدمة · {range}",
+    "lastMonths": "{count, plural, one {آخر # شهر} other {آخر # أشهر}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "العملاء الفريدون هم جلسات المرآة (جلسة واحدة لكل صورة عميل). وتشمل الاستشارات كل تجربة افتراضية أو تحليل للبشرة أو الشعر ضمن تلك الجلسات.",
@@ -587,7 +642,8 @@
     "repeatUsers": "المستخدمون العائدون",
     "topBlush": "أحمر الخدود الأكثر شيوعًا",
     "newUsers": "المستخدمون الجدد",
-    "sinceHistory": "منذ {since} · سجل الصالون بالكامل · تقدير الشهر الحالي محسوب على أساس 30 يومًا"
+    "sinceHistory": "منذ {since} · سجل الصالون بالكامل · تقدير الشهر الحالي محسوب على أساس 30 يومًا",
+    "avgPerCustomer": "متوسط {value} لكل عميل"
   },
   "themeProvider": {
     "toggleTheme": "تبديل المظهر"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "تعذّر تغيير كلمة المرور: {message}",
     "youCanAddUpToTpl": "يمكنك إضافة ما يصل إلى {MAX_FILES} تسريحات دفعة واحدة",
     "addedTpl": "{count, plural, one {تمت إضافة # تسريحة} other {تمت إضافة # تسريحات}}"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "تم إنشاء المنتج بنجاح",
+    "failed": "فشل",
+    "failedToChangePassword": "تعذر تغيير كلمة المرور",
+    "failedToFetchHairResults": "تعذر جلب نتائج الشعر",
+    "failedToFetchMirrorApiResults": "تعذر جلب نتائج واجهة المرآة البرمجية",
+    "failedToFetchMirrorResults": "تعذر جلب نتائج المرآة",
+    "failedToFetchSalonDashboard": "تعذر جلب لوحة تحكم الصالون",
+    "failedToFetchSalonData": "تعذر جلب بيانات الصالون",
+    "failedToFetchSalonSessions": "تعذر جلب جلسات الصالون",
+    "failedToFetchSessions": "تعذر جلب الجلسات",
+    "failedToFetchSkinResults": "تعذر جلب نتائج البشرة",
+    "failedToGenerateReport": "تعذر إنشاء التقرير",
+    "failedToGenerateReportToken": "تعذر إنشاء رمز التقرير",
+    "failedToGetUploadUrl": "تعذر الحصول على رابط التحميل",
+    "failedToLoadDashboard": "تعذر تحميل لوحة التحكم",
+    "failedToLoadStylists": "تعذر تحميل مصففي الشعر",
+    "failedToRemoveDoodleImage": "تعذرت إزالة صورة الرسم",
+    "failedToRemoveStylist": "تعذرت إزالة مصفف الشعر",
+    "failedToReset": "تعذرت إعادة الضبط",
+    "failedToSaveCustomization": "تعذر حفظ التخصيص",
+    "failedToSaveDoodleImage": "تعذر حفظ صورة الرسم",
+    "failedToSaveHairstyles": "تعذر حفظ تسريحات الشعر",
+    "failedToSavePricingSetting": "تعذر حفظ إعدادات الأسعار",
+    "failedToSaveScreensaverVideo": "تعذر حفظ فيديو شاشة التوقف",
+    "failedToSaveStylistSetting": "تعذر حفظ إعدادات المصفف",
+    "failedToUpdateHairstyle": "تعذر تحديث تسريحة الشعر",
+    "failedToUpdateHomepageCustomization": "تعذر تحديث تخصيص الصفحة الرئيسية",
+    "failedToUpdatePricingSetting": "تعذر تحديث إعدادات الأسعار",
+    "failedToUpdateSalonData": "تعذر تحديث بيانات الصالون",
+    "failedToUpdateScreensaverVideo": "تعذر تحديث فيديو شاشة التوقف",
+    "failedToUpdateStylistSetting": "تعذر تحديث إعدادات المصفف",
+    "failedToUploadDoodleImage": "تعذر رفع صورة الرسم",
+    "fetchedCategoriesSuccessfully": "تم جلب الفئات بنجاح",
+    "imageUploadFailed": "تعذر رفع الصورة",
+    "imageUploadedSuccessfully": "تم رفع الصورة بنجاح",
+    "invalidEmailOrPassword": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "نوع الملف غير صالح. يُسمح بملفات jpg وpng وjpeg فقط.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "نوع الملف غير صالح. يُسمح بملفات mp4 وwebm فقط.",
+    "productDeletedSuccessfully": "تم حذف المنتج بنجاح",
+    "somethingWentWrong": "حدث خطأ ما",
+    "somethingWentWrongX": "حدث خطأ ما.",
+    "stylistRemoved": "تمت إزالة المصفف",
+    "success": "تم بنجاح",
+    "uploadFailed": "تعذر الرفع",
+    "uploadTimedOutWhileProcessingOnTheServer": "انتهت مهلة الرفع أثناء معالجة الملف على الخادم. جرّب فيديو أقصر أو أعد المحاولة.",
+    "videoMustBe200mbOrSmaller": "يجب ألا يتجاوز حجم الفيديو 200MB.",
+    "videoUploadFailed": "تعذر رفع الفيديو",
+    "videoUploadedSuccessfully": "تم رفع الفيديو بنجاح",
+    "generic": "حدث خطأ ما. يُرجى المحاولة مرة أخرى.",
+    "failedToAddStylist": "تعذرت إضافة المصفف",
+    "failedToRenameStylist": "تعذرت إعادة تسمية المصفف"
+  },
+  "serviceLabels": {
+    "hairstyle": "تسريحة الشعر",
+    "haircolor": "لون الشعر",
+    "beard": "اللحية",
+    "makeup": "تجربة المكياج",
+    "bridal": "مكياج العروس",
+    "clothing": "الملابس",
+    "vto": "VTO",
+    "skin": "تحليل البشرة",
+    "hair": "تحليل الشعر",
+    "total": "الإجمالي"
+  },
+  "vtoResult": {
+    "hairstyle": "تسريحة الشعر",
+    "haircolor": "لون الشعر",
+    "beard": "اللحية",
+    "makeup": "المكياج",
+    "bridal": "مكياج العروس",
+    "clothing": "الملابس",
+    "lipstick": "أحمر الشفاه",
+    "blush": "أحمر الخدود",
+    "eyeshadow": "ظلال العيون"
+  },
+  "metrics": {
+    "acne": "حب الشباب",
+    "oiliness": "دهنية البشرة",
+    "redness": "الاحمرار",
+    "wrinkles": "التجاعيد",
+    "pores": "المسام",
+    "pigmentation": "التصبغات",
+    "skin_texture": "ملمس البشرة",
+    "dark_circles": "الهالات السوداء",
+    "hydration": "ترطيب البشرة",
+    "comedone": "الزؤان",
+    "hair_density": "كثافة الشعر",
+    "scalp_redness": "احمرار فروة الرأس",
+    "hair_thinning": "ترقق الشعر",
+    "hair_texture": "ملمس الشعر",
+    "shaft_thickness": "سماكة ساق الشعرة",
+    "scalp_texture": "ملمس فروة الرأس",
+    "dandruff": "القشرة",
+    "hair_thickness": "سماكة الشعر",
+    "scalp_health": "صحة فروة الرأس",
+    "frizz": "تجعد الشعر",
+    "split_ends": "تقصف الأطراف",
+    "hair_fall": "تساقط الشعر",
+    "hair_damage": "تلف الشعر",
+    "shine": "اللمعان",
+    "volume": "كثافة الشعر"
   }
 }

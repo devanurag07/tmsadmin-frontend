@@ -1,6 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useMetricLabel } from "@/i18n/use-metric-label";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -74,6 +76,9 @@ const getParameterStatus = (value: number) => {
 
 const HairAnalysisPage = () => {
   const t = useTranslations();
+  const locale = useLocale();
+  const metricLabel = useMetricLabel();
+  const apiMessage = useApiMessage();
   const [records, setRecords] = useState<HairResultRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -95,7 +100,7 @@ const HairAnalysisPage = () => {
       if (res.success && res.data) {
         setRecords(res.data);
       } else {
-        setError(res.message || "Failed to fetch hair results");
+        setError(apiMessage(res.message, "toasts.failedToFetchHairResults"));
       }
     } catch (e) {
       setError(t("toasts.failedToFetchHairResults"));
@@ -173,12 +178,7 @@ const HairAnalysisPage = () => {
     return (vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
   };
 
-  const formatAttributeName = (attribute: string): string => {
-    return attribute
-      .split("_")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  };
+  const formatAttributeName = metricLabel;
 
   if (loading) {
     return (
@@ -417,13 +417,13 @@ const HairAnalysisPage = () => {
                         </div>
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="truncate font-medium leading-snug">
-                            {r.name || "N/A"}
+                            {r.name || t("common.notAvailable")}
                           </div>
                           <div className="truncate text-sm text-muted-foreground">
-                            {r.phone_number || "N/A"}
+                            {r.phone_number || t("common.notAvailable")}
                           </div>
                           <div className="text-xs text-muted-foreground">
-                            {new Date(r.created_at).toLocaleString()}
+                            {new Date(r.created_at).toLocaleString(locale)}
                           </div>
                         </div>
                       </div>
@@ -500,14 +500,14 @@ const HairAnalysisPage = () => {
                             />
                           </div>
                           <div className="mt-2 text-xs text-muted-foreground">
-                            {new Date(r.created_at).toLocaleString()}
+                            {new Date(r.created_at).toLocaleString(locale)}
                           </div>
                         </TableCell>
                         <TableCell>
                           <div className="space-y-1">
-                            <div className="font-medium">{r.name || "N/A"}</div>
+                            <div className="font-medium">{r.name || t("common.notAvailable")}</div>
                             <div className="text-sm text-muted-foreground">
-                              {r.phone_number || "N/A"}
+                              {r.phone_number || t("common.notAvailable")}
                             </div>
                           </div>
                         </TableCell>
@@ -600,7 +600,7 @@ const HairAnalysisPage = () => {
                   />
                 </div>
                 <div className="mt-3 text-xs text-muted-foreground">
-                  {t("hairAnalysis.captured")} {new Date(selected.created_at).toLocaleString()}
+                  {t("hairAnalysis.captured")} {new Date(selected.created_at).toLocaleString(locale)}
                 </div>
                 {selected.result?.weekly_routine && (
                   <div className="mt-4">

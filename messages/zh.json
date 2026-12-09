@@ -26,7 +26,10 @@
     "inactive": "停用",
     "delete": "删除",
     "search": "搜索",
-    "language": "语言"
+    "language": "语言",
+    "notAvailable": "不适用",
+    "close": "关闭",
+    "notifications": "通知"
   },
   "login": {
     "title": "登录您的沙龙",
@@ -151,7 +154,9 @@
     "data": "数据",
     "week": "周",
     "ms": "毫秒",
-    "breakdownByPeriod": "按{range, select, daily {每日} weekly {每周} monthly {每月} other {{range}}}时段查看 API 请求明细"
+    "breakdownByPeriod": "按{range, select, daily {每日} weekly {每周} monthly {每月} other {{range}}}时段查看 API 请求明细",
+    "requests": "请求数",
+    "weekN": "第{n}周"
   },
   "data": {
     "noResultsForThisSessionYet": "此会话暂无结果。",
@@ -270,7 +275,9 @@
     "price": "价格",
     "brand": "品牌",
     "name": "名称",
-    "id": "ID"
+    "id": "编号",
+    "image": "图片",
+    "description": "描述"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "通过排序、筛选和库存管理，轻松管理您的 TryMyStyle 沙龙商品。",
@@ -336,7 +343,12 @@
     "retry": "重试",
     "value": "数值",
     "ready": "已就绪",
-    "to": "至"
+    "to": "至",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "例如：角蛋白护理",
@@ -379,7 +391,19 @@
     "image": "图片",
     "skin": "皮肤",
     "view": "查看",
-    "all": "全部"
+    "all": "全部",
+    "params": {
+      "Acne": "痤疮",
+      "Oiliness": "出油",
+      "Redness": "泛红",
+      "Wrinkles": "皱纹",
+      "Pores": "毛孔",
+      "Pigmentation": "色素沉着",
+      "SkinTexture": "肤质",
+      "DarkCircles": "黑眼圈",
+      "Hydration": "水润度",
+      "Comedone": "粉刺"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "暂无仪表盘数据",
@@ -406,11 +430,15 @@
     "shareOfSessions": "占会话的 {pct} · {count}",
     "sessionsCount": "{count} 个会话",
     "avgPerHour": "平均每小时 {avg}（{pct}）",
-    "sessionsInParens": "（{count} 个会话）"
+    "sessionsInParens": "（{count} 个会话）",
+    "eachSalonLocalTime": "各门店当地时间",
+    "localTime": "当地时间",
+    "ist": "印度标准时间"
   },
   "trendChart": {
     "n30DayProjected": "（30 天预测）",
-    "actualValue": "（实际：{value}）"
+    "actualValue": "（实际：{value}）",
+    "noDataYet": "暂无数据"
   },
   "customHairstylesManager": {
     "uploading": "正在上传",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {添加 # 款发型} other {添加 # 款发型}}",
     "removePhotoN": "移除照片 {n}",
     "confirmDelete": "确定删除“{name}”吗？删除后将不会在镜子上显示。",
-    "uploadFailed": "{count, plural, one {# 张照片上传失败。请移除或重试。} other {# 张照片上传失败。请移除或重试。}}"
+    "uploadFailed": "{count, plural, one {# 张照片上传失败。请移除或重试。} other {# 张照片上传失败。请移除或重试。}}",
+    "promptExampleFemale": "例如：给她设计一款齐肩的层次感狼尾发型，搭配八字刘海。",
+    "promptExampleMale": "例如：给他设计一款经典侧分发型，搭配中渐变寸头。"
   },
   "loadingState": {
-    "retry": "重试"
+    "retry": "重试",
+    "somethingWentWrong": "出了点问题",
+    "loading": "加载中..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "时间范围",
     "from": "开始日期",
-    "to": "结束日期"
+    "to": "结束日期",
+    "presets": {
+      "today": "今天",
+      "week": "最近 7 天",
+      "month": "本月",
+      "last_month": "上月",
+      "overall": "全部",
+      "custom": "自定义"
+    },
+    "describe": {
+      "overall": "全部（所有时间）",
+      "today": "今天",
+      "week": "最近 7 天",
+      "month": "本月（{month}）",
+      "last_month": "上个自然月（{month}）",
+      "custom": "{start} – {end}（{days, plural, one {# 天} other {# 天}}）",
+      "customEmpty": "自定义日期范围"
+    }
   },
   "downloadReportButton": {
-    "generating": "正在生成…"
+    "generating": "正在生成…",
+    "downloadReport": "下载报告"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "为庆典、节日或季节主题自定义镜面终端首页。更改欢迎语、涂鸦插画和配色方案。",
@@ -485,7 +535,11 @@
     "background": "背景",
     "saving": "正在保存...",
     "default": "默认",
-    "remove": "移除"
+    "remove": "移除",
+    "savedCustomization": "主页自定义设置已保存！",
+    "doodleUpdated": "涂鸦图片已更新！",
+    "doodleRemoved": "涂鸦图片已移除！",
+    "resetDone": "已恢复默认设置！"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "关闭后，镜面终端将在商品目录、推荐、购物车和报告中隐藏商品价格。",
@@ -511,7 +565,7 @@
     "uploadVideo": "上传视频",
     "removeVideo": "移除视频",
     "saving": "正在保存...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} 兆字节 / {total} 兆字节"
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "各项参数平均分",
@@ -534,7 +588,8 @@
     "servicesByUsage": "按使用量统计服务",
     "serviceTrends": "服务趋势",
     "uniqueCustomers": "每项服务的独立客户数 · {range}",
-    "everyTryOn": "每项服务的试用和分析总次数 · {range}"
+    "everyTryOn": "每项服务的试用和分析总次数 · {range}",
+    "lastMonths": "{count, plural, one {最近#个月} other {最近#个月}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "独立客户数按镜前会话统计（每位客户照片计 1 次）。咨询次数包括这些会话中的所有试用、皮肤分析和头发分析。",
@@ -587,7 +642,8 @@
     "repeatUsers": "回访用户",
     "topBlush": "热门腮红",
     "newUsers": "新用户",
-    "sinceHistory": "自 {since} 起 · 沙龙完整历史数据 · 当前月份按 30 天周期推算"
+    "sinceHistory": "自 {since} 起 · 沙龙完整历史数据 · 当前月份按 30 天周期推算",
+    "avgPerCustomer": "每位顾客平均 {value}"
   },
   "themeProvider": {
     "toggleTheme": "切换主题"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "修改密码失败：{message}",
     "youCanAddUpToTpl": "一次最多可添加 {MAX_FILES} 个发型",
     "addedTpl": "已添加 {count, plural, one {# 个发型} other {# 个发型}}"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "产品创建成功",
+    "failed": "失败",
+    "failedToChangePassword": "修改密码失败",
+    "failedToFetchHairResults": "获取头发分析结果失败",
+    "failedToFetchMirrorApiResults": "获取智能镜 API 结果失败",
+    "failedToFetchMirrorResults": "获取智能镜结果失败",
+    "failedToFetchSalonDashboard": "获取门店仪表盘失败",
+    "failedToFetchSalonData": "获取门店数据失败",
+    "failedToFetchSalonSessions": "获取门店会话失败",
+    "failedToFetchSessions": "获取会话失败",
+    "failedToFetchSkinResults": "获取皮肤分析结果失败",
+    "failedToGenerateReport": "生成报告失败",
+    "failedToGenerateReportToken": "生成报告令牌失败",
+    "failedToGetUploadUrl": "获取上传链接失败",
+    "failedToLoadDashboard": "加载仪表盘失败",
+    "failedToLoadStylists": "加载发型师列表失败",
+    "failedToRemoveDoodleImage": "移除涂鸦图片失败",
+    "failedToRemoveStylist": "移除发型师失败",
+    "failedToReset": "重置失败",
+    "failedToSaveCustomization": "保存自定义设置失败",
+    "failedToSaveDoodleImage": "保存涂鸦图片失败",
+    "failedToSaveHairstyles": "保存发型失败",
+    "failedToSavePricingSetting": "保存定价设置失败",
+    "failedToSaveScreensaverVideo": "保存屏保视频失败",
+    "failedToSaveStylistSetting": "保存造型师设置失败",
+    "failedToUpdateHairstyle": "更新发型失败",
+    "failedToUpdateHomepageCustomization": "更新首页自定义设置失败",
+    "failedToUpdatePricingSetting": "更新定价设置失败",
+    "failedToUpdateSalonData": "更新沙龙数据失败",
+    "failedToUpdateScreensaverVideo": "更新屏保视频失败",
+    "failedToUpdateStylistSetting": "更新造型师设置失败",
+    "failedToUploadDoodleImage": "上传涂鸦图片失败",
+    "fetchedCategoriesSuccessfully": "分类获取成功",
+    "imageUploadFailed": "图片上传失败",
+    "imageUploadedSuccessfully": "图片上传成功",
+    "invalidEmailOrPassword": "邮箱或密码错误",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "文件类型无效。仅支持 jpg、png 和 jpeg 格式。",
+    "invalidFileTypeOnlyMp4AndWebmAre": "文件类型无效。仅支持 mp4 和 webm 格式。",
+    "productDeletedSuccessfully": "商品删除成功",
+    "somethingWentWrong": "出了点问题",
+    "somethingWentWrongX": "出了点问题。",
+    "stylistRemoved": "造型师已移除",
+    "success": "成功",
+    "uploadFailed": "上传失败",
+    "uploadTimedOutWhileProcessingOnTheServer": "服务器处理时上传超时。请尝试缩短视频或重试。",
+    "videoMustBe200mbOrSmaller": "视频不能超过 200MB。",
+    "videoUploadFailed": "视频上传失败",
+    "videoUploadedSuccessfully": "视频上传成功",
+    "generic": "出了点问题，请重试。",
+    "failedToAddStylist": "添加造型师失败",
+    "failedToRenameStylist": "重命名造型师失败"
+  },
+  "serviceLabels": {
+    "hairstyle": "发型",
+    "haircolor": "染发",
+    "beard": "胡须",
+    "makeup": "虚拟试妆",
+    "bridal": "新娘妆",
+    "clothing": "穿搭",
+    "vto": "VTO",
+    "skin": "肌肤分析",
+    "hair": "头发分析",
+    "total": "总计"
+  },
+  "vtoResult": {
+    "hairstyle": "发型",
+    "haircolor": "染发",
+    "beard": "胡须",
+    "makeup": "妆容",
+    "bridal": "新娘妆",
+    "clothing": "穿搭",
+    "lipstick": "口红",
+    "blush": "腮红",
+    "eyeshadow": "眼影"
+  },
+  "metrics": {
+    "acne": "痤疮",
+    "oiliness": "出油",
+    "redness": "泛红",
+    "wrinkles": "皱纹",
+    "pores": "毛孔",
+    "pigmentation": "色素沉着",
+    "skin_texture": "肌肤纹理",
+    "dark_circles": "黑眼圈",
+    "hydration": "水润度",
+    "comedone": "粉刺",
+    "hair_density": "头发密度",
+    "scalp_redness": "头皮泛红",
+    "hair_thinning": "头发稀疏",
+    "hair_texture": "发质",
+    "shaft_thickness": "发干粗细",
+    "scalp_texture": "头皮纹理",
+    "dandruff": "头屑",
+    "hair_thickness": "发丝粗细",
+    "scalp_health": "头皮健康",
+    "frizz": "毛躁",
+    "split_ends": "分叉",
+    "hair_fall": "脱发",
+    "hair_damage": "头发受损",
+    "shine": "光泽度",
+    "volume": "蓬松度"
   }
 }

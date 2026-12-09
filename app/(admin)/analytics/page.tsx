@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizeMonthLabel } from "@/lib/i18n/format-month";
 import React, { useState, useEffect } from "react";
 import {
   Card,
@@ -226,45 +227,38 @@ const mockData: {
   ],
 };
 
-const chartConfig = {
-  requests: {
-    label: "Requests",
-    color: "hsl(var(--chart-1))",
-  },
-  success: {
-    label: "Success",
-    color: "hsl(var(--chart-2))",
-  },
-  failed: {
-    label: "Failed",
-    color: "hsl(var(--chart-3))",
-  },
-  avgResponse: {
-    label: "Avg Response (ms)",
-    color: "hsl(var(--chart-4))",
-  },
-};
-
-const pieChartConfig = {
-  success: {
-    label: "Success",
-    color: "hsl(var(--chart-2))",
-  },
-  failed: {
-    label: "Failed",
-    color: "hsl(var(--chart-3))",
-  },
-};
 
 const AnalyticsPage = () => {
   const t = useTranslations();
+  const chartConfig = {
+    requests: { label: t("analytics.requests"), color: "hsl(var(--chart-1))" },
+    success: { label: t("analytics.successful"), color: "hsl(var(--chart-2))" },
+    failed: { label: t("analytics.failed"), color: "hsl(var(--chart-3))" },
+    avgResponse: { label: t("analytics.avgResponseMs"), color: "hsl(var(--chart-4))" },
+  };
+  const pieChartConfig = {
+    success: { label: t("analytics.successful"), color: "hsl(var(--chart-2))" },
+    failed: { label: t("analytics.failed"), color: "hsl(var(--chart-3))" },
+  };
   const [timeRange, setTimeRange] = useState("daily");
   const [analyticsData, setAnalyticsData] = useState(mockData);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const locale = useLocale();
   const formatNumber = (num: number) => {
-    return new Intl.NumberFormat().format(num);
+    return new Intl.NumberFormat(locale).format(num);
+  };
+  // Period labels come from the API in English ("2024-01-03", "Week 1", "Jan 2024").
+  const periodLabel = (value: unknown): string => {
+    const text = String(value ?? "");
+    const week = /^Week\s+(\d+)$/i.exec(text);
+    if (week) return t("analytics.weekN", { n: Number(week[1]) });
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+      const d = new Date(`${text}T00:00:00`);
+      if (!Number.isNaN(d.getTime())) return d.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+    }
+    return localizeMonthLabel(text, locale);
   };
 
   const getTotalStats = (data: any[]) => {
@@ -461,6 +455,7 @@ const AnalyticsPage = () => {
                 <CartesianGrid strokeDasharray="3 3" />
                 <XAxis
                   dataKey={getDataKey()}
+                  tickFormatter={periodLabel}
                   stroke="#888888"
                   fontSize={12}
                   tickLine={false}
@@ -527,11 +522,13 @@ const AnalyticsPage = () => {
               {currentData.map((item, index) => (
                 <TableRow key={index}>
                   <TableCell className="font-medium">
-                    {timeRange === "daily"
-                      ? (item as DailyData).date
-                      : timeRange === "weekly"
-                        ? (item as WeeklyData).week
-                        : (item as MonthlyData).month}
+                    {periodLabel(
+                      timeRange === "daily"
+                        ? (item as DailyData).date
+                        : timeRange === "weekly"
+                          ? (item as WeeklyData).week
+                          : (item as MonthlyData).month
+                    )}
                   </TableCell>
                   <TableCell>{formatNumber(item.requests)}</TableCell>
                   <TableCell>{formatNumber(item.success)}</TableCell>

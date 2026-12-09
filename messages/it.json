@@ -1,6 +1,6 @@
 {
   "nav": {
-    "dashboard": "Dashboard",
+    "dashboard": "Pannello",
     "results": "Risultati",
     "vtoData": "Dati VTO per cliente",
     "products": "Prodotti",
@@ -26,13 +26,16 @@
     "inactive": "Inattivo",
     "delete": "Elimina",
     "search": "Cerca",
-    "language": "Lingua"
+    "language": "Lingua",
+    "notAvailable": "N/D",
+    "close": "Chiudi",
+    "notifications": "Notifiche"
   },
   "login": {
     "title": "Accedi al tuo salone",
     "subtitle": "Inserisci ID del salone e password per continuare",
     "id": "ID salone / Email",
-    "password": "Password",
+    "password": "Parola d’ordine",
     "submit": "Accedi",
     "submitting": "Accesso..."
   },
@@ -119,7 +122,7 @@
     "skin": "Pelle",
     "male": "Uomo",
     "female": "Donna",
-    "unisex": "Unisex"
+    "unisex": "Per tutti"
   },
   "hairstyles": {
     "title": "Acconciature personalizzate",
@@ -151,7 +154,9 @@
     "data": "Dati",
     "week": "Settimana",
     "ms": "ms",
-    "breakdownByPeriod": "Dettaglio completo delle richieste API per periodo: {range, select, daily {giornaliero} weekly {settimanale} monthly {mensile} other {{range}}}"
+    "breakdownByPeriod": "Dettaglio completo delle richieste API per periodo: {range, select, daily {giornaliero} weekly {settimanale} monthly {mensile} other {{range}}}",
+    "requests": "Richieste",
+    "weekN": "Settimana {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "Nessun risultato per questa sessione.",
@@ -243,7 +248,7 @@
     "female": "Femminile",
     "gender": "Genere",
     "cancel": "Annulla",
-    "unisex": "Unisex",
+    "unisex": "Per tutti",
     "price": "Prezzo",
     "brand": "Marca",
     "skin": "Pelle",
@@ -270,7 +275,9 @@
     "price": "Prezzo",
     "brand": "Marca",
     "name": "Nome",
-    "id": "ID"
+    "id": "Codice",
+    "image": "Immagine",
+    "description": "Descrizione"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "Gestisci i prodotti del salone TryMyStyle con ordinamento, filtri e controllo dell'inventario.",
@@ -310,7 +317,7 @@
     "female": "Femminile",
     "gender": "Genere",
     "cancel": "Annulla",
-    "unisex": "Unisex",
+    "unisex": "Per tutti",
     "price": "Prezzo",
     "brand": "Marchio",
     "male": "Maschile"
@@ -336,7 +343,12 @@
     "retry": "Riprova",
     "value": "Valore",
     "ready": "Pronto",
-    "to": "a"
+    "to": "a",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "es. Trattamento alla cheratina",
@@ -379,7 +391,19 @@
     "image": "Immagine",
     "skin": "Pelle",
     "view": "Visualizza",
-    "all": "Tutti"
+    "all": "Tutti",
+    "params": {
+      "Acne": "Acne",
+      "Oiliness": "Pelle grassa",
+      "Redness": "Rossori",
+      "Wrinkles": "Rughe",
+      "Pores": "Pori",
+      "Pigmentation": "Pigmentazione",
+      "SkinTexture": "Texture della pelle",
+      "DarkCircles": "Occhiaie",
+      "Hydration": "Idratazione",
+      "Comedone": "Comedoni"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "Nessun dato disponibile nella dashboard",
@@ -406,11 +430,15 @@
     "shareOfSessions": "{pct} delle sessioni · {count}",
     "sessionsCount": "{count} sessioni",
     "avgPerHour": "media di {avg} all’ora ({pct})",
-    "sessionsInParens": "({count} sessioni)"
+    "sessionsInParens": "({count} sessioni)",
+    "eachSalonLocalTime": "ora locale di ciascun salone",
+    "localTime": "ora locale",
+    "ist": "IST"
   },
   "trendChart": {
     "n30DayProjected": "(proiezione a 30 giorni)",
-    "actualValue": "(effettivo: {value})"
+    "actualValue": "(effettivo: {value})",
+    "noDataYet": "Nessun dato disponibile"
   },
   "customHairstylesManager": {
     "uploading": "Caricamento",
@@ -424,7 +452,7 @@
     "setAllTo": "Imposta tutti su",
     "nameAndPromptAreRequired": "Nome e prompt sono obbligatori",
     "addAPhotoANameAnd": "Aggiungi una foto, un nome e un prompt per ogni acconciatura. I clienti vedranno la foto sullo specchio; il prompt indica all’IA come acconciare i capelli.",
-    "prompt": "Prompt",
+    "prompt": "Istruzione",
     "failed": "Non riuscito",
     "cancel": "Annulla",
     "editHairstyle": "Modifica acconciatura",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {Aggiungi # acconciatura} other {Aggiungi # acconciature}}",
     "removePhotoN": "Rimuovi la foto {n}",
     "confirmDelete": "Eliminare “{name}”? Non sarà più visibile sullo specchio.",
-    "uploadFailed": "{count, plural, one {Impossibile caricare # foto. Rimuovila o riprova.} other {Impossibile caricare # foto. Rimuovile o riprova.}}"
+    "uploadFailed": "{count, plural, one {Impossibile caricare # foto. Rimuovila o riprova.} other {Impossibile caricare # foto. Rimuovile o riprova.}}",
+    "promptExampleFemale": "es. Falle un taglio shag scalato alle spalle con frangia a tendina.",
+    "promptExampleMale": "es. Fagli una riga laterale classica con una sfumatura a pelle media."
   },
   "loadingState": {
-    "retry": "Riprova"
+    "retry": "Riprova",
+    "somethingWentWrong": "Si è verificato un errore",
+    "loading": "Caricamento..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "Periodo",
     "from": "Da",
-    "to": "A"
+    "to": "A",
+    "presets": {
+      "today": "Oggi",
+      "week": "Ultimi 7 giorni",
+      "month": "Questo mese",
+      "last_month": "Mese scorso",
+      "overall": "Totale",
+      "custom": "Personalizzato"
+    },
+    "describe": {
+      "overall": "Totale (dall'inizio)",
+      "today": "Oggi",
+      "week": "Ultimi 7 giorni",
+      "month": "Questo mese ({month})",
+      "last_month": "Mese scorso ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# giorno} other {# giorni}})",
+      "customEmpty": "Intervallo di date personalizzato"
+    }
   },
   "downloadReportButton": {
-    "generating": "Generazione…"
+    "generating": "Generazione…",
+    "downloadReport": "Scarica report"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "Personalizza la pagina iniziale del chiosco a specchio per feste, festività o temi stagionali. Modifica il messaggio di benvenuto, i disegni e i colori.",
@@ -470,7 +520,7 @@
     "uploadACustomDoodleOrIllustration": "Carica un disegno o un'illustrazione personalizzati per la sezione principale della pagina iniziale. Lascia vuoto per usare l'immagine predefinita.",
     "eGHappyDiwaliWelcomeTo": "ad es. Happy Diwali! Welcome to TryMyStyle",
     "beginYourAiConsultation": "Inizia la tua consulenza AI",
-    "welcomeToTheFuture": "Welcome to the future!",
+    "welcomeToTheFuture": "Benvenuti nel futuro!",
     "homepageCustomization": "Personalizzazione della pagina iniziale",
     "homepageDoodleArt": "Disegno / illustrazione della pagina iniziale",
     "resetToDefaults": "Ripristina i valori predefiniti",
@@ -485,7 +535,11 @@
     "background": "Sfondo",
     "saving": "Salvataggio...",
     "default": "Predefinito",
-    "remove": "Rimuovi"
+    "remove": "Rimuovi",
+    "savedCustomization": "Personalizzazione della home page salvata!",
+    "doodleUpdated": "Immagine doodle aggiornata!",
+    "doodleRemoved": "Immagine doodle rimossa!",
+    "resetDone": "Impostazioni predefinite ripristinate!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "Se disattivata, l'app del chiosco a specchio nasconde i prezzi dei prodotti nel catalogo, nei consigli, nel carrello e nei report.",
@@ -534,14 +588,15 @@
     "servicesByUsage": "Servizi per utilizzo",
     "serviceTrends": "Andamento dei servizi",
     "uniqueCustomers": "Clienti unici per servizio · {range}",
-    "everyTryOn": "Ogni prova virtuale e analisi per servizio · {range}"
+    "everyTryOn": "Ogni prova virtuale e analisi per servizio · {range}",
+    "lastMonths": "{count, plural, one {ultimo # mese} other {ultimi # mesi}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "I clienti unici corrispondono alle sessioni allo specchio (una per foto del cliente). Le consulenze includono ogni prova virtuale e ogni analisi della pelle o dei capelli svolta in tali sessioni.",
     "consultationsPerStylist": "Consulenze per stylist",
     "uniqueCustomers": "Clienti unici",
     "consultations": "Consulenze",
-    "stylist": "Stylist",
+    "stylist": "Parrucchiere",
     "removed": "Rimosso",
     "total": "Totale",
     "share": "Percentuale"
@@ -587,7 +642,8 @@
     "repeatUsers": "Utenti abituali",
     "topBlush": "Fard più popolari",
     "newUsers": "Nuovi utenti",
-    "sinceHistory": "Dal {since} · storico completo del salone · mese corrente proiettato su 30 giorni"
+    "sinceHistory": "Dal {since} · storico completo del salone · mese corrente proiettato su 30 giorni",
+    "avgPerCustomer": "media {value} per cliente"
   },
   "themeProvider": {
     "toggleTheme": "Cambia tema"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "Impossibile modificare la password: {message}",
     "youCanAddUpToTpl": "Puoi aggiungere fino a {MAX_FILES} acconciature alla volta",
     "addedTpl": "{count, plural, one {# acconciatura aggiunta} other {# acconciature aggiunte}}"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "Prodotto creato",
+    "failed": "Operazione non riuscita",
+    "failedToChangePassword": "Impossibile modificare la password",
+    "failedToFetchHairResults": "Impossibile recuperare i risultati dell'analisi dei capelli",
+    "failedToFetchMirrorApiResults": "Impossibile recuperare i risultati dell'API dello specchio",
+    "failedToFetchMirrorResults": "Impossibile recuperare i risultati dello specchio",
+    "failedToFetchSalonDashboard": "Impossibile recuperare la dashboard del salone",
+    "failedToFetchSalonData": "Impossibile recuperare i dati del salone",
+    "failedToFetchSalonSessions": "Impossibile recuperare le sessioni del salone",
+    "failedToFetchSessions": "Impossibile recuperare le sessioni",
+    "failedToFetchSkinResults": "Impossibile recuperare i risultati dell'analisi della pelle",
+    "failedToGenerateReport": "Impossibile generare il report",
+    "failedToGenerateReportToken": "Impossibile generare il token del report",
+    "failedToGetUploadUrl": "Impossibile ottenere l'URL di caricamento",
+    "failedToLoadDashboard": "Impossibile caricare la dashboard",
+    "failedToLoadStylists": "Impossibile caricare gli hairstylist",
+    "failedToRemoveDoodleImage": "Impossibile rimuovere l'immagine doodle",
+    "failedToRemoveStylist": "Impossibile rimuovere l'hairstylist",
+    "failedToReset": "Impossibile ripristinare",
+    "failedToSaveCustomization": "Impossibile salvare la personalizzazione",
+    "failedToSaveDoodleImage": "Impossibile salvare l’immagine disegnata",
+    "failedToSaveHairstyles": "Impossibile salvare le acconciature",
+    "failedToSavePricingSetting": "Impossibile salvare l’impostazione dei prezzi",
+    "failedToSaveScreensaverVideo": "Impossibile salvare il video salvaschermo",
+    "failedToSaveStylistSetting": "Impossibile salvare l’impostazione dello stylist",
+    "failedToUpdateHairstyle": "Impossibile aggiornare l’acconciatura",
+    "failedToUpdateHomepageCustomization": "Impossibile aggiornare la personalizzazione della pagina iniziale",
+    "failedToUpdatePricingSetting": "Impossibile aggiornare l’impostazione dei prezzi",
+    "failedToUpdateSalonData": "Impossibile aggiornare i dati del salone",
+    "failedToUpdateScreensaverVideo": "Impossibile aggiornare il video salvaschermo",
+    "failedToUpdateStylistSetting": "Impossibile aggiornare l’impostazione dello stylist",
+    "failedToUploadDoodleImage": "Impossibile caricare l’immagine disegnata",
+    "fetchedCategoriesSuccessfully": "Categorie recuperate correttamente",
+    "imageUploadFailed": "Caricamento dell’immagine non riuscito",
+    "imageUploadedSuccessfully": "Immagine caricata correttamente",
+    "invalidEmailOrPassword": "Email o password non validi",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "Tipo di file non valido. Sono ammessi solo i formati jpg, png e jpeg.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "Tipo di file non valido. Sono ammessi solo i formati mp4 e webm.",
+    "productDeletedSuccessfully": "Prodotto eliminato correttamente",
+    "somethingWentWrong": "Si è verificato un errore",
+    "somethingWentWrongX": "Si è verificato un errore.",
+    "stylistRemoved": "Stylist rimosso",
+    "success": "Operazione riuscita",
+    "uploadFailed": "Caricamento non riuscito",
+    "uploadTimedOutWhileProcessingOnTheServer": "Il caricamento è scaduto durante l’elaborazione sul server. Prova con un video più breve o riprova.",
+    "videoMustBe200mbOrSmaller": "Il video deve avere una dimensione massima di 200MB.",
+    "videoUploadFailed": "Caricamento del video non riuscito",
+    "videoUploadedSuccessfully": "Video caricato correttamente",
+    "generic": "Si è verificato un errore. Riprova.",
+    "failedToAddStylist": "Impossibile aggiungere lo stylist",
+    "failedToRenameStylist": "Impossibile rinominare lo stylist"
+  },
+  "serviceLabels": {
+    "hairstyle": "Acconciatura",
+    "haircolor": "Colore dei capelli",
+    "beard": "Barba",
+    "makeup": "Prova trucco",
+    "bridal": "Trucco sposa",
+    "clothing": "Abbigliamento",
+    "vto": "VTO",
+    "skin": "Analisi della pelle",
+    "hair": "Analisi dei capelli",
+    "total": "Totale"
+  },
+  "vtoResult": {
+    "hairstyle": "Acconciatura",
+    "haircolor": "Colore dei capelli",
+    "beard": "Barba",
+    "makeup": "Trucco",
+    "bridal": "Sposa",
+    "clothing": "Abbigliamento",
+    "lipstick": "Rossetto",
+    "blush": "Fard",
+    "eyeshadow": "Ombretto"
+  },
+  "metrics": {
+    "acne": "Acne",
+    "oiliness": "Grasso",
+    "redness": "Rossore",
+    "wrinkles": "Rughe",
+    "pores": "Pori",
+    "pigmentation": "Pigmentazione",
+    "skin_texture": "Texture della pelle",
+    "dark_circles": "Occhiaie",
+    "hydration": "Idratazione",
+    "comedone": "Comedoni",
+    "hair_density": "Densità dei capelli",
+    "scalp_redness": "Rossore del cuoio capelluto",
+    "hair_thinning": "Diradamento dei capelli",
+    "hair_texture": "Texture dei capelli",
+    "shaft_thickness": "Spessore del fusto",
+    "scalp_texture": "Texture del cuoio capelluto",
+    "dandruff": "Forfora",
+    "hair_thickness": "Spessore dei capelli",
+    "scalp_health": "Salute del cuoio capelluto",
+    "frizz": "Crespo",
+    "split_ends": "Doppie punte",
+    "hair_fall": "Caduta dei capelli",
+    "hair_damage": "Danni ai capelli",
+    "shine": "Lucentezza",
+    "volume": "Volume"
   }
 }

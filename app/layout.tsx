@@ -42,8 +42,8 @@ export default async function RootLayout({
         >
           <NextIntlClientProvider locale={locale} messages={messages}>
             {children}
+            <Toaster richColors position="top-right" />
           </NextIntlClientProvider>
-          <Toaster richColors position="top-right" />
         </ThemeProvider>
       </body>
     </html>

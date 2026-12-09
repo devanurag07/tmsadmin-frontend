@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+import { serviceLabel } from "@/lib/i18n/service-label";
 import type { VtoService } from "@/lib/api/salon/dashboard_api";
 
 export const VTO_SERVICES: {
@@ -40,6 +42,7 @@ export function ServiceMetricRow({
   subValues?: Partial<Record<VtoService, number>>;
   formatSub?: (value: number) => string;
 }) {
+  const t = useTranslations();
   return (
     <div>
       <div className="mb-3">
@@ -52,7 +55,7 @@ export function ServiceMetricRow({
             <p className={`text-xl font-bold ${textClass}`}>
               {values ? (values[key] ?? 0).toLocaleString() : "—"}
             </p>
-            <p className="text-[11px] text-muted-foreground mt-1">{label}</p>
+            <p className="text-[11px] text-muted-foreground mt-1">{serviceLabel(t, key, label)}</p>
             {subValues && formatSub && (
               <p className="text-[10px] text-muted-foreground/80 mt-0.5">
                 {formatSub(subValues[key] ?? 0)}

@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import React, { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -50,6 +51,8 @@ function presetFromDate(preset: (typeof TIME_PRESETS)[number]): string {
 
 export default function ResultsPage() {
   const t = useTranslations();
+  const locale = useLocale();
+  const apiMessage = useApiMessage();
   const [mirrorResults, setMirrorResults] = useState<MirrorApiResult[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadingMirror, setLoadingMirror] = useState(false);
@@ -63,7 +66,7 @@ export default function ResultsPage() {
   const formatDate = (dateString: string) => {
     const d = new Date(dateString);
     if (Number.isNaN(d.getTime())) return dateString;
-    return d.toLocaleString("en-US", {
+    return d.toLocaleString(locale, {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -80,7 +83,7 @@ export default function ResultsPage() {
       if (response.success && response.data) {
         setMirrorResults(response.data);
       } else {
-        setError(response.message || "Failed to fetch mirror results");
+        setError(apiMessage(response.message, "toasts.failedToFetchMirrorResults"));
       }
     } catch (err) {
       console.error("Error fetching mirror results:", err);
@@ -123,16 +126,16 @@ export default function ResultsPage() {
     const counts = new Map<string, number>();
     for (const r of dateFilteredResults) {
       if (vtoResultService(r) !== service) continue;
-      const v = vtoResultValue(r);
+      const v = vtoResultValue(r, t);
       if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
     }
     return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  }, [dateFilteredResults, service]);
+  }, [dateFilteredResults, service, t]);
 
   const filteredAndSortedResults = useMemo(() => {
     const filtered = dateFilteredResults.filter((r) => {
       if (service !== ALL && vtoResultService(r) !== service) return false;
-      if (serviceValue !== ALL && vtoResultValue(r) !== serviceValue) return false;
+      if (serviceValue !== ALL && vtoResultValue(r, t) !== serviceValue) return false;
       return true;
     });
 
@@ -142,7 +145,7 @@ export default function ResultsPage() {
       const bt = new Date(b.created_at).getTime();
       return (at - bt) * dir;
     });
-  }, [dateFilteredResults, sortOrder, service, serviceValue]);
+  }, [dateFilteredResults, sortOrder, service, serviceValue, t]);
 
   if (loading) {
     return (
@@ -189,7 +192,7 @@ export default function ResultsPage() {
               const active = fromDate === from && !toDate;
               return (
                 <Button
-                  key={preset.label}
+                  key={t(`results.presets.${preset.label}`)}
                   type="button"
                   size="sm"
                   variant={active ? "default" : "outline"}
@@ -198,7 +201,7 @@ export default function ResultsPage() {
                     setToDate("");
                   }}
                 >
-                  {preset.label}
+                  {t(`results.presets.${preset.label}`)}
                 </Button>
               );
             })}
@@ -248,7 +251,7 @@ export default function ResultsPage() {
               <SelectItem value={ALL}>{t("results.allServices")}</SelectItem>
               {serviceOptions.map((s) => (
                 <SelectItem key={s} value={s}>
-                  {VTO_RESULT_SERVICE_LABELS[s]}
+                  {t(`vtoResult.${s}`)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -306,7 +309,7 @@ export default function ResultsPage() {
       ) : (
         <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {filteredAndSortedResults.map((result) => {
-            const label = vtoResultLabel(result);
+            const label = vtoResultLabel(result, t);
             return (
               <div
                 key={result.id}

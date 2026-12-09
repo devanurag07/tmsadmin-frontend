@@ -1,3 +1,6 @@
+"use client";
+
+import { useMetricLabel } from "@/i18n/use-metric-label";
 import { SCORE_TALLY_BUCKETS, scoreBandColor } from "@/lib/analytics/scoreTally";
 
 interface ScoreTallyCardProps {
@@ -22,11 +25,12 @@ export function ScoreTallyLegend() {
 }
 
 export function ScoreTallyCard({ name, buckets }: ScoreTallyCardProps) {
+  const metricLabel = useMetricLabel();
   const total = buckets.reduce((sum, b) => sum + b.count, 0);
 
   return (
     <div className="rounded-xl border bg-card p-4">
-      <p className="text-xs font-semibold capitalize mb-3">{name.replace(/_/g, " ")}</p>
+      <p className="text-xs font-semibold mb-3">{metricLabel(name)}</p>
       <div className="space-y-2">
         {buckets.map((b) => {
           const pct = total > 0 ? Math.round((b.count / total) * 100) : 0;
@@ -58,14 +62,15 @@ interface ParameterAverageCardProps {
 }
 
 export function ParameterAverageCard({ name, value }: ParameterAverageCardProps) {
+  const metricLabel = useMetricLabel();
   const pct = Math.min(Math.max(value, 0), 100);
   const color = scoreBandColor(value);
 
   return (
     <div className="rounded-xl border bg-card p-4 group hover:shadow-sm transition-shadow">
       <div className="flex items-center justify-between mb-2">
-        <p className="text-xs font-medium text-muted-foreground capitalize">
-          {name.replace(/_/g, " ")}
+        <p className="text-xs font-medium text-muted-foreground">
+          {metricLabel(name)}
         </p>
         <span className="text-sm font-bold tabular-nums" style={{ color }}>
           {value}

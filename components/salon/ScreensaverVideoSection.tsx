@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -34,6 +35,7 @@ export function ScreensaverVideoSection({
   disabled,
 }: ScreensaverVideoSectionProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [progress, setProgress] = useState<UploadProgressInfo>({
@@ -61,7 +63,7 @@ export function ScreensaverVideoSection({
     try {
       const response = await updateSalonScreensaverVideo(url);
       if (!response.success) {
-        setError(response.message || "Failed to save screensaver video");
+        setError(apiMessage(response.message, "toasts.failedToSaveScreensaverVideo"));
         return false;
       }
       onChange(url);
@@ -87,7 +89,7 @@ export function ScreensaverVideoSection({
     setUploading(false);
 
     if (!result.success || !result.data) {
-      setError(result.message);
+      setError(apiMessage(result.message));
       return;
     }
 

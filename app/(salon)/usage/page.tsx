@@ -1,6 +1,7 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
@@ -30,13 +31,15 @@ const PeakHoursChart = dynamic(
 
 export default function UsagePage() {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
+  const locale = useLocale();
   const [filters, setFilters] = useState<SalonDashboardFilters>(DEFAULT_SALON_FILTERS);
   // One request: the backend already returns VTO monthly trends over the salon's
   // whole lifetime, independent of the date filter.
   const { data, loading, error, reload } = useSalonDashboard(filters);
 
   if (loading && !data) return <LoadingState message={t("usage.loadingSalonDashboard")} />;
-  if (error && !data) return <ErrorState message={error} onRetry={reload} />;
+  if (error && !data) return <ErrorState message={apiMessage(error, "apiMessages.failedToLoadDashboard")} onRetry={reload} />;
   if (!data) return <ErrorState message={t("usage.noDashboardDataAvailable")} onRetry={reload} />;
 
   const { salon, summary, virtual_tryon, skin_analysis, hair_analysis } = data;
@@ -62,7 +65,7 @@ export default function UsagePage() {
       <DashboardFilters filters={filters} onChange={setFilters} />
 
       <p className="text-xs text-muted-foreground -mt-2">
-        {t("usage.showingDataFor")} <span className="font-medium text-foreground">{dateRangeDescription(filters)}</span>
+        {t("usage.showingDataFor")} <span className="font-medium text-foreground">{dateRangeDescription(filters, t, locale)}</span>
       </p>
 
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
@@ -81,7 +84,7 @@ export default function UsagePage() {
       />
 
       {data.peak_hours && (
-        <PeakHoursChart peakHours={data.peak_hours} periodLabel={dateRangeDescription(filters)} />
+        <PeakHoursChart peakHours={data.peak_hours} periodLabel={dateRangeDescription(filters, t, locale)} />
       )}
 
       <Tabs defaultValue="vto" className="space-y-6">

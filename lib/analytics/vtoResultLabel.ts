@@ -35,7 +35,9 @@ export function vtoResultService(r: MirrorApiResult): VtoResultService {
 }
 
 /** "Red · Pink" + "lipstick,blush" → "Red Lipstick, Pink Blush". */
-function makeupValue(name: string, makeupType: string): string {
+type Translate = (key: never) => string;
+
+function makeupValue(name: string, makeupType: string, t?: Translate): string {
   const types = makeupType
     .split(",")
     .map((t) => t.trim().toLowerCase())
@@ -48,7 +50,8 @@ function makeupValue(name: string, makeupType: string): string {
 
   return shades
     .map((shade, i) => {
-      const typeLabel = MAKEUP_TYPE_LABELS[types[i] ?? ""];
+      const type = types[i] ?? "";
+      const typeLabel = MAKEUP_TYPE_LABELS[type] && t ? t(`vtoResult.${type}` as never) : MAKEUP_TYPE_LABELS[type];
       if (!typeLabel || shade.toLowerCase().includes(typeLabel.toLowerCase())) return shade;
       return `${shade} ${typeLabel}`;
     })
@@ -56,15 +59,19 @@ function makeupValue(name: string, makeupType: string): string {
 }
 
 /** The style/shade part of the label, e.g. "Ash Blonde" or "Red Lipstick, Pink Blush". */
-export function vtoResultValue(r: MirrorApiResult): string {
+export function vtoResultValue(r: MirrorApiResult, t?: Translate): string {
   const name = (r.hairstyle_name ?? "").trim();
-  if (vtoResultService(r) === "makeup") return makeupValue(name, r.makeup_type ?? "");
+  if (vtoResultService(r) === "makeup") return makeupValue(name, r.makeup_type ?? "", t);
   return name;
 }
 
-/** "Haircolour - Ash Blonde". Falls back to just the service when there is no name. */
-export function vtoResultLabel(r: MirrorApiResult): string {
-  const service = VTO_RESULT_SERVICE_LABELS[vtoResultService(r)];
-  const value = vtoResultValue(r);
+/**
+ * "Haircolour - Ash Blonde". Falls back to just the service when there is no name.
+ * Pass next-intl's `t` to get the service and makeup type in the current language.
+ */
+export function vtoResultLabel(r: MirrorApiResult, t?: Translate): string {
+  const kind = vtoResultService(r);
+  const service = t ? t(`vtoResult.${kind}` as never) : VTO_RESULT_SERVICE_LABELS[kind];
+  const value = vtoResultValue(r, t);
   return value ? `${service} - ${value}` : service;
 }

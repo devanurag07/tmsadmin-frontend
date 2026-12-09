@@ -18,6 +18,7 @@ import {
 } from "@/lib/charts/vtoTrend";
 import type { SalonDashboard, ServiceAnalytics } from "@/lib/api/salon/dashboard_api";
 import { Users } from "lucide-react";
+import { useMetricLabel } from "@/i18n/use-metric-label";
 
 interface ServiceAnalysisSectionProps {
   analysis: ServiceAnalytics;
@@ -35,6 +36,7 @@ function MetricGrid({
   metrics: Record<string, number>;
   gradient: string;
 }) {
+  const metricLabel = useMetricLabel();
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
       {Object.entries(metrics).map(([key, val]) => {
@@ -45,8 +47,8 @@ function MetricGrid({
             className="rounded-xl border bg-card p-4 hover:shadow-sm transition-shadow"
           >
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-medium text-muted-foreground capitalize">
-                {key.replace(/_/g, " ")}
+              <p className="text-xs font-medium text-muted-foreground">
+                {metricLabel(key)}
               </p>
               <span className="text-sm font-bold tabular-nums">{val}</span>
             </div>

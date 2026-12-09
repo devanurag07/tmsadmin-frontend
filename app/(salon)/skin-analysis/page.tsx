@@ -1,6 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useMetricLabel } from "@/i18n/use-metric-label";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   Card,
@@ -84,6 +86,9 @@ const getParameterStatus = (value: number) => {
 
 const SkinAnalysisPage = () => {
   const t = useTranslations();
+  const locale = useLocale();
+  const metricLabel = useMetricLabel();
+  const apiMessage = useApiMessage();
   const [records, setRecords] = useState<SkinResultRecord[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -105,7 +110,7 @@ const SkinAnalysisPage = () => {
       if (res.success && res.data) {
         setRecords(res.data);
       } else {
-        setError(res.message || "Failed to fetch skin results");
+        setError(apiMessage(res.message, "toasts.failedToFetchSkinResults"));
       }
     } catch (e) {
       setError(t("toasts.failedToFetchSkinResults"));
@@ -311,7 +316,7 @@ const SkinAnalysisPage = () => {
                   <SelectItem value="all">{t("skinAnalysis.all")}</SelectItem>
                   {SKIN_PARAMS.map((p) => (
                     <SelectItem key={p} value={p}>
-                      {p}
+                      {t(`skinAnalysis.params.${p.replace(/\s+/g, "")}` as never)}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -406,7 +411,7 @@ const SkinAnalysisPage = () => {
                             {t("skinAnalysis.captured")}
                           </div>
                           <div className="text-sm text-muted-foreground">
-                            {new Date(r.created_at).toLocaleString()}
+                            {new Date(r.created_at).toLocaleString(locale)}
                           </div>
                         </div>
                       </div>
@@ -418,7 +423,7 @@ const SkinAnalysisPage = () => {
                             <div key={m.name} className="rounded-md border p-2">
                               <div className="flex items-center justify-between gap-1">
                                 <span className="truncate text-[11px] font-medium leading-tight">
-                                  {m.name}
+                                  {metricLabel(m.name)}
                                 </span>
                                 <Icon
                                   className={`h-3.5 w-3.5 shrink-0 ${status.color.replace(
@@ -477,7 +482,7 @@ const SkinAnalysisPage = () => {
                             />
                           </div>
                           <div className="mt-2 text-xs text-muted-foreground">
-                            {new Date(r.created_at).toLocaleString()}
+                            {new Date(r.created_at).toLocaleString(locale)}
                           </div>
                         </TableCell>
                         <TableCell>
@@ -493,7 +498,7 @@ const SkinAnalysisPage = () => {
                                     className="rounded-md border p-2"
                                   >
                                     <div className="flex items-center justify-between">
-                                      <div className="font-medium">{m.name}</div>
+                                      <div className="font-medium">{metricLabel(m.name)}</div>
                                       <div className="flex items-center gap-1 text-sm">
                                         <Icon
                                           className={`h-3.5 w-3.5 ${status.color.replace(
@@ -559,7 +564,7 @@ const SkinAnalysisPage = () => {
                   />
                 </div>
                 <div className="mt-3 text-xs text-muted-foreground">
-                  {t("skinAnalysis.captured")} {new Date(selected.created_at).toLocaleString()}
+                  {t("skinAnalysis.captured")} {new Date(selected.created_at).toLocaleString(locale)}
                 </div>
               </div>
               <div>
@@ -570,7 +575,7 @@ const SkinAnalysisPage = () => {
                     return (
                       <div key={m.name} className="p-3 border rounded-md">
                         <div className="flex items-center justify-between mb-1">
-                          <div className="font-medium">{m.name}</div>
+                          <div className="font-medium">{metricLabel(m.name)}</div>
                           <div className="flex items-center gap-2">
                             <Icon
                               className={`h-4 w-4 ${status.color.replace(

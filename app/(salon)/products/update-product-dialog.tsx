@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
@@ -63,6 +64,7 @@ interface UpdateProductDialogProps {
 
 export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }: UpdateProductDialogProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
     const [loading, setLoading] = useState(false)
     const [categories, setCategories] = useState<ProductCategory[]>();
     const [selectedCategory, setSelectedCategory] = useState<ProductCategory>();
@@ -147,7 +149,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                 setImageFile(null);
                 setImagePreview(null);
                 setImageUploadProgress(0);
-                toast.error((uploadRes && typeof uploadRes === 'object' && 'message' in uploadRes && (uploadRes as any).message) || "Image upload failed");
+                toast.error(apiMessage((uploadRes && typeof uploadRes === 'object' && 'message' in uploadRes && (uploadRes as any).message) || null, "apiMessages.imageUploadFailed"));
             }
         }
     };

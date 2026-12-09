@@ -56,7 +56,8 @@ export function useSalonDashboard(filters: SalonDashboardFilters): State {
         if (cancelled) return;
         // Keep showing cached numbers if we have them; otherwise surface the error.
         if (!cached) setData(null);
-        setError(e?.message ?? "Failed to load dashboard");
+        console.error("Failed to load dashboard:", e);
+        setError("Failed to load dashboard"); // translated by useApiMessage at display
       })
       .finally(() => {
         if (cancelled) return;

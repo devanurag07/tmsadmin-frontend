@@ -1,4 +1,4 @@
-import { differenceInCalendarDays, format, subMonths } from "date-fns";
+import { differenceInCalendarDays, subMonths } from "date-fns";
 
 export type DateRangePreset =
   | "overall"
@@ -36,34 +36,36 @@ export function salonFiltersToQuery(filters: SalonDashboardFilters): string {
   return qs ? `?${qs}` : "";
 }
 
-/** Human-readable period label aligned with backend date_range parsing. */
-export function dateRangeDescription(filters: SalonDashboardFilters): string {
+/** Human-readable period label aligned with backend date_range parsing, in the current language. */
+export function dateRangeDescription(
+  filters: SalonDashboardFilters,
+  t: (key: never, values?: never) => string,
+  locale: string
+): string {
   const today = new Date();
+  const month = (d: Date) => d.toLocaleDateString(locale, { month: "short", year: "numeric" });
+  const tr = (key: string, values?: Record<string, string | number>) =>
+    t(`dashboardFilters.describe.${key}` as never, values as never);
   switch (filters.dateRange) {
     case "overall":
-      return "Overall (all time)";
     case "today":
-      return "Today";
     case "week":
-      return "Last 7 days";
-    case "month":
-      return `This month (${format(today, "MMM yyyy")})`;
-    case "last_month": {
-      const last = subMonths(today, 1);
-      return `Last calendar month (${format(last, "MMM yyyy")})`;
-    }
+      return tr(filters.dateRange);
+    case "last_month":
+      return tr("last_month", { month: month(subMonths(today, 1)) });
     case "custom": {
       if (filters.startDate && filters.endDate) {
-        const days =
-          differenceInCalendarDays(
-            new Date(filters.endDate),
-            new Date(filters.startDate)
-          ) + 1;
-        return `${format(new Date(filters.startDate), "MMM d")} – ${format(new Date(filters.endDate), "MMM d, yyyy")} (${days} days)`;
+        const start = new Date(filters.startDate);
+        const endDate = new Date(filters.endDate);
+        return tr("custom", {
+          start: start.toLocaleDateString(locale, { month: "short", day: "numeric" }),
+          end: endDate.toLocaleDateString(locale, { month: "short", day: "numeric", year: "numeric" }),
+          days: differenceInCalendarDays(endDate, start) + 1,
+        });
       }
-      return "Custom date range";
+      return tr("customEmpty");
     }
     default:
-      return `This month (${format(today, "MMM yyyy")})`;
+      return tr("month", { month: month(today) });
   }
 }

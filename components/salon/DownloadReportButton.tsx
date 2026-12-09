@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { FileDown, Loader2 } from "lucide-react";
@@ -33,9 +34,10 @@ export function DownloadReportButton({
   variant = "outline",
   size = "sm",
   className,
-  label = "Download Report",
+  label,
 }: DownloadReportButtonProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,7 +51,7 @@ export function DownloadReportButton({
           : await generateHairReportToken(resultId);
 
       if (!res.success || !res.data) {
-        setError(res.message || "Failed to generate report");
+        setError(apiMessage(res.message, "apiMessages.failedToGenerateReport"));
         return;
       }
 
@@ -83,7 +85,7 @@ export function DownloadReportButton({
         ) : (
           <FileDown className="mr-2 h-4 w-4" />
         )}
-        {loading ? t("downloadReportButton.generating") : label}
+        {loading ? t("downloadReportButton.generating") : (label ?? t("downloadReportButton.downloadReport"))}
       </Button>
       {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
     </div>

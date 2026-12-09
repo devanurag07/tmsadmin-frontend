@@ -12,7 +12,7 @@
   },
   "shell": {
     "logout": "Αποσύνδεση",
-    "adminTitle": "TryMyStyle Admin",
+    "adminTitle": "Διαχείριση TryMyStyle",
     "openMenu": "Άνοιγμα μενού πλοήγησης"
   },
   "common": {
@@ -26,7 +26,10 @@
     "inactive": "Ανενεργό",
     "delete": "Διαγραφή",
     "search": "Αναζήτηση",
-    "language": "Γλώσσα"
+    "language": "Γλώσσα",
+    "notAvailable": "Μ/Δ",
+    "close": "Κλείσιμο",
+    "notifications": "Ειδοποιήσεις"
   },
   "login": {
     "title": "Σύνδεση στο σαλόνι σας",
@@ -119,7 +122,7 @@
     "skin": "Επιδερμίδα",
     "male": "Άνδρας",
     "female": "Γυναίκα",
-    "unisex": "Unisex"
+    "unisex": "Για όλους"
   },
   "hairstyles": {
     "title": "Προσαρμοσμένα χτενίσματα",
@@ -151,7 +154,9 @@
     "data": "Δεδομένα",
     "week": "Εβδομάδα",
     "ms": "ms",
-    "breakdownByPeriod": "Πλήρης ανάλυση αιτημάτων API ανά περίοδο: {range, select, daily {ημερήσια} weekly {εβδομαδιαία} monthly {μηνιαία} other {{range}}}"
+    "breakdownByPeriod": "Πλήρης ανάλυση αιτημάτων API ανά περίοδο: {range, select, daily {ημερήσια} weekly {εβδομαδιαία} monthly {μηνιαία} other {{range}}}",
+    "requests": "Αιτήματα",
+    "weekN": "Εβδομάδα {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "Δεν υπάρχουν ακόμη αποτελέσματα για αυτήν τη συνεδρία.",
@@ -243,7 +248,7 @@
     "female": "Γυναικείο",
     "gender": "Φύλο",
     "cancel": "Ακύρωση",
-    "unisex": "Unisex",
+    "unisex": "Για όλους",
     "price": "Τιμή",
     "brand": "Επωνυμία",
     "skin": "Δέρμα",
@@ -270,7 +275,9 @@
     "price": "Τιμή",
     "brand": "Μάρκα",
     "name": "Όνομα",
-    "id": "ID"
+    "id": "Κωδικός",
+    "image": "Εικόνα",
+    "description": "Περιγραφή"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "Διαχειριστείτε τα προϊόντα του κομμωτηρίου σας στο TryMyStyle με ταξινόμηση, φίλτρα και έλεγχο αποθέματος.",
@@ -310,7 +317,7 @@
     "female": "Γυναίκα",
     "gender": "Φύλο",
     "cancel": "Ακύρωση",
-    "unisex": "Unisex",
+    "unisex": "Για όλους",
     "price": "Τιμή",
     "brand": "Μάρκα",
     "male": "Άνδρας"
@@ -336,7 +343,12 @@
     "retry": "Προσπαθήστε ξανά",
     "value": "Τιμή",
     "ready": "Έτοιμο",
-    "to": "έως"
+    "to": "έως",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "π.χ. Θεραπεία κερατίνης",
@@ -379,7 +391,19 @@
     "image": "Εικόνα",
     "skin": "Δέρμα",
     "view": "Προβολή",
-    "all": "Όλα"
+    "all": "Όλα",
+    "params": {
+      "Acne": "Ακμή",
+      "Oiliness": "Λιπαρότητα",
+      "Redness": "Ερυθρότητα",
+      "Wrinkles": "Ρυτίδες",
+      "Pores": "Πόροι",
+      "Pigmentation": "Μελάγχρωση",
+      "SkinTexture": "Υφή δέρματος",
+      "DarkCircles": "Μαύροι κύκλοι",
+      "Hydration": "Ενυδάτωση",
+      "Comedone": "Φαγέσωρες"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "Δεν υπάρχουν διαθέσιμα δεδομένα πίνακα ελέγχου",
@@ -406,11 +430,15 @@
     "shareOfSessions": "{pct} των συνεδριών · {count}",
     "sessionsCount": "{count} συνεδρίες",
     "avgPerHour": "μ.ό. {avg} ανά ώρα ({pct})",
-    "sessionsInParens": "({count} συνεδρίες)"
+    "sessionsInParens": "({count} συνεδρίες)",
+    "eachSalonLocalTime": "τοπική ώρα κάθε κομμωτηρίου",
+    "localTime": "τοπική ώρα",
+    "ist": "Ινδική ώρα"
   },
   "trendChart": {
     "n30DayProjected": "(πρόβλεψη 30 ημερών)",
-    "actualValue": "(πραγματικό: {value})"
+    "actualValue": "(πραγματικό: {value})",
+    "noDataYet": "Δεν υπάρχουν ακόμα δεδομένα"
   },
   "customHairstylesManager": {
     "uploading": "Μεταφόρτωση",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {Προσθήκη # χτενίσματος} other {Προσθήκη # χτενισμάτων}}",
     "removePhotoN": "Αφαίρεση φωτογραφίας {n}",
     "confirmDelete": "Να διαγραφεί το «{name}»; Δεν θα εμφανίζεται πλέον στον καθρέφτη.",
-    "uploadFailed": "{count, plural, one {Δεν ήταν δυνατή η μεταφόρτωση # φωτογραφίας. Αφαιρέστε την ή δοκιμάστε ξανά.} other {Δεν ήταν δυνατή η μεταφόρτωση # φωτογραφιών. Αφαιρέστε τις ή δοκιμάστε ξανά.}}"
+    "uploadFailed": "{count, plural, one {Δεν ήταν δυνατή η μεταφόρτωση # φωτογραφίας. Αφαιρέστε την ή δοκιμάστε ξανά.} other {Δεν ήταν δυνατή η μεταφόρτωση # φωτογραφιών. Αφαιρέστε τις ή δοκιμάστε ξανά.}}",
+    "promptExampleFemale": "π.χ. Κάνε της ένα φιλαριστό shag μέχρι τους ώμους με αφέλειες-κουρτίνα.",
+    "promptExampleMale": "π.χ. Κάνε του μια κλασική χωρίστρα στο πλάι με mid skin fade."
   },
   "loadingState": {
-    "retry": "Δοκιμάστε ξανά"
+    "retry": "Δοκιμάστε ξανά",
+    "somethingWentWrong": "Κάτι πήγε στραβά",
+    "loading": "Φόρτωση..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "Περίοδος",
     "from": "Από",
-    "to": "Έως"
+    "to": "Έως",
+    "presets": {
+      "today": "Σήμερα",
+      "week": "Τελευταίες 7 ημέρες",
+      "month": "Αυτόν τον μήνα",
+      "last_month": "Προηγούμενος μήνας",
+      "overall": "Συνολικά",
+      "custom": "Προσαρμοσμένο"
+    },
+    "describe": {
+      "overall": "Συνολικά (όλο το διάστημα)",
+      "today": "Σήμερα",
+      "week": "Τελευταίες 7 ημέρες",
+      "month": "Αυτόν τον μήνα ({month})",
+      "last_month": "Προηγούμενος ημερολογιακός μήνας ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# ημέρα} other {# ημέρες}})",
+      "customEmpty": "Προσαρμοσμένο εύρος ημερομηνιών"
+    }
   },
   "downloadReportButton": {
-    "generating": "Δημιουργία…"
+    "generating": "Δημιουργία…",
+    "downloadReport": "Λήψη αναφοράς"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "Προσαρμόστε την αρχική οθόνη του καθρέφτη για γιορτές, φεστιβάλ ή εποχιακά θέματα. Αλλάξτε το μήνυμα καλωσορίσματος, το σχέδιο και τα χρώματα.",
@@ -485,7 +535,11 @@
     "background": "Φόντο",
     "saving": "Αποθήκευση...",
     "default": "Προεπιλογή",
-    "remove": "Αφαίρεση"
+    "remove": "Αφαίρεση",
+    "savedCustomization": "Η προσαρμογή της αρχικής σελίδας αποθηκεύτηκε!",
+    "doodleUpdated": "Η εικόνα doodle ενημερώθηκε!",
+    "doodleRemoved": "Η εικόνα doodle αφαιρέθηκε!",
+    "resetDone": "Επαναφορά στις προεπιλογές!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "Όταν είναι απενεργοποιημένη, ο σταθμός καθρέφτη αποκρύπτει τις τιμές των προϊόντων στον κατάλογο, στις προτάσεις, στο καλάθι και στις αναφορές.",
@@ -511,7 +565,7 @@
     "uploadVideo": "Μεταφόρτωση βίντεο",
     "removeVideo": "Αφαίρεση βίντεο",
     "saving": "Αποθήκευση...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} ΜΒ / {total} ΜΒ"
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "Μέση βαθμολογία ανά παράμετρο",
@@ -534,7 +588,8 @@
     "servicesByUsage": "Υπηρεσίες ανά χρήση",
     "serviceTrends": "Τάσεις υπηρεσιών",
     "uniqueCustomers": "Μοναδικοί πελάτες ανά υπηρεσία · {range}",
-    "everyTryOn": "Κάθε δοκιμή και ανάλυση ανά υπηρεσία · {range}"
+    "everyTryOn": "Κάθε δοκιμή και ανάλυση ανά υπηρεσία · {range}",
+    "lastMonths": "{count, plural, one {τελευταίος # μήνας} other {τελευταίοι # μήνες}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "Οι μοναδικοί πελάτες αντιστοιχούν σε συνεδρίες καθρέφτη (μία ανά φωτογραφία πελάτη). Οι συμβουλευτικές συνεδρίες περιλαμβάνουν κάθε δοκιμή και κάθε ανάλυση δέρματος ή μαλλιών σε αυτές τις συνεδρίες.",
@@ -587,7 +642,8 @@
     "repeatUsers": "Επαναλαμβανόμενοι χρήστες",
     "topBlush": "Δημοφιλέτερα ρουζ",
     "newUsers": "Νέοι χρήστες",
-    "sinceHistory": "Από {since} · πλήρες ιστορικό σαλονιού · ο τρέχων μήνας εκτιμάται με βάση ρυθμό 30 ημερών"
+    "sinceHistory": "Από {since} · πλήρες ιστορικό σαλονιού · ο τρέχων μήνας εκτιμάται με βάση ρυθμό 30 ημερών",
+    "avgPerCustomer": "μ.ό. {value} / πελάτη"
   },
   "themeProvider": {
     "toggleTheme": "Εναλλαγή θέματος"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "Δεν ήταν δυνατή η αλλαγή του κωδικού πρόσβασης: {message}",
     "youCanAddUpToTpl": "Μπορείτε να προσθέσετε έως και {MAX_FILES} χτενίσματα κάθε φορά",
     "addedTpl": "{count, plural, one {# χτένισμα} other {# χτενίσματα}} προστέθηκαν"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "Το προϊόν δημιουργήθηκε με επιτυχία",
+    "failed": "Αποτυχία",
+    "failedToChangePassword": "Η αλλαγή κωδικού πρόσβασης απέτυχε",
+    "failedToFetchHairResults": "Η ανάκτηση των αποτελεσμάτων μαλλιών απέτυχε",
+    "failedToFetchMirrorApiResults": "Η ανάκτηση των αποτελεσμάτων του Mirror API απέτυχε",
+    "failedToFetchMirrorResults": "Η ανάκτηση των αποτελεσμάτων του καθρέφτη απέτυχε",
+    "failedToFetchSalonDashboard": "Η ανάκτηση του πίνακα ελέγχου του κομμωτηρίου απέτυχε",
+    "failedToFetchSalonData": "Η ανάκτηση των δεδομένων του κομμωτηρίου απέτυχε",
+    "failedToFetchSalonSessions": "Η ανάκτηση των συνεδριών του κομμωτηρίου απέτυχε",
+    "failedToFetchSessions": "Η ανάκτηση των συνεδριών απέτυχε",
+    "failedToFetchSkinResults": "Η ανάκτηση των αποτελεσμάτων ανάλυσης δέρματος απέτυχε",
+    "failedToGenerateReport": "Η δημιουργία της αναφοράς απέτυχε",
+    "failedToGenerateReportToken": "Η δημιουργία του διακριτικού αναφοράς απέτυχε",
+    "failedToGetUploadUrl": "Η λήψη της διεύθυνσης URL μεταφόρτωσης απέτυχε",
+    "failedToLoadDashboard": "Η φόρτωση του πίνακα ελέγχου απέτυχε",
+    "failedToLoadStylists": "Η φόρτωση των στιλίστ απέτυχε",
+    "failedToRemoveDoodleImage": "Η αφαίρεση της εικόνας doodle απέτυχε",
+    "failedToRemoveStylist": "Η αφαίρεση του στιλίστ απέτυχε",
+    "failedToReset": "Η επαναφορά απέτυχε",
+    "failedToSaveCustomization": "Η αποθήκευση της προσαρμογής απέτυχε",
+    "failedToSaveDoodleImage": "Η αποθήκευση της εικόνας σχεδίου απέτυχε",
+    "failedToSaveHairstyles": "Η αποθήκευση των χτενισμάτων απέτυχε",
+    "failedToSavePricingSetting": "Η αποθήκευση της ρύθμισης τιμολόγησης απέτυχε",
+    "failedToSaveScreensaverVideo": "Η αποθήκευση του βίντεο προφύλαξης οθόνης απέτυχε",
+    "failedToSaveStylistSetting": "Η αποθήκευση της ρύθμισης στυλίστα απέτυχε",
+    "failedToUpdateHairstyle": "Η ενημέρωση του χτενίσματος απέτυχε",
+    "failedToUpdateHomepageCustomization": "Η ενημέρωση της προσαρμογής της αρχικής σελίδας απέτυχε",
+    "failedToUpdatePricingSetting": "Η ενημέρωση της ρύθμισης τιμολόγησης απέτυχε",
+    "failedToUpdateSalonData": "Η ενημέρωση των στοιχείων του κομμωτηρίου απέτυχε",
+    "failedToUpdateScreensaverVideo": "Η ενημέρωση του βίντεο προφύλαξης οθόνης απέτυχε",
+    "failedToUpdateStylistSetting": "Η ενημέρωση της ρύθμισης στυλίστα απέτυχε",
+    "failedToUploadDoodleImage": "Η μεταφόρτωση της εικόνας σχεδίου απέτυχε",
+    "fetchedCategoriesSuccessfully": "Οι κατηγορίες ανακτήθηκαν με επιτυχία",
+    "imageUploadFailed": "Η μεταφόρτωση της εικόνας απέτυχε",
+    "imageUploadedSuccessfully": "Η εικόνα μεταφορτώθηκε με επιτυχία",
+    "invalidEmailOrPassword": "Μη έγκυρο email ή κωδικός πρόσβασης",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "Μη έγκυρος τύπος αρχείου. Επιτρέπονται μόνο jpg, png και jpeg.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "Μη έγκυρος τύπος αρχείου. Επιτρέπονται μόνο mp4 και webm.",
+    "productDeletedSuccessfully": "Το προϊόν διαγράφηκε με επιτυχία",
+    "somethingWentWrong": "Κάτι πήγε στραβά",
+    "somethingWentWrongX": "Κάτι πήγε στραβά.",
+    "stylistRemoved": "Ο στυλίστας αφαιρέθηκε",
+    "success": "Επιτυχία",
+    "uploadFailed": "Η μεταφόρτωση απέτυχε",
+    "uploadTimedOutWhileProcessingOnTheServer": "Η μεταφόρτωση έληξε λόγω χρονικού ορίου κατά την επεξεργασία στον διακομιστή. Δοκιμάστε ένα μικρότερο βίντεο ή προσπαθήστε ξανά.",
+    "videoMustBe200mbOrSmaller": "Το βίντεο πρέπει να είναι έως 200MB.",
+    "videoUploadFailed": "Η μεταφόρτωση του βίντεο απέτυχε",
+    "videoUploadedSuccessfully": "Το βίντεο μεταφορτώθηκε με επιτυχία",
+    "generic": "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
+    "failedToAddStylist": "Η προσθήκη στυλίστα απέτυχε",
+    "failedToRenameStylist": "Η μετονομασία στυλίστα απέτυχε"
+  },
+  "serviceLabels": {
+    "hairstyle": "Χτένισμα",
+    "haircolor": "Χρώμα μαλλιών",
+    "beard": "Γενειάδα",
+    "makeup": "Δοκιμή μακιγιάζ",
+    "bridal": "Νυφικό μακιγιάζ",
+    "clothing": "Ρούχα",
+    "vto": "VTO",
+    "skin": "Ανάλυση επιδερμίδας",
+    "hair": "Ανάλυση μαλλιών",
+    "total": "Σύνολο"
+  },
+  "vtoResult": {
+    "hairstyle": "Χτένισμα",
+    "haircolor": "Χρώμα μαλλιών",
+    "beard": "Γενειάδα",
+    "makeup": "Μακιγιάζ",
+    "bridal": "Νυφικό",
+    "clothing": "Ρούχα",
+    "lipstick": "Κραγιόν",
+    "blush": "Ρουζ",
+    "eyeshadow": "Σκιά ματιών"
+  },
+  "metrics": {
+    "acne": "Ακμή",
+    "oiliness": "Λιπαρότητα",
+    "redness": "Ερυθρότητα",
+    "wrinkles": "Ρυτίδες",
+    "pores": "Πόροι",
+    "pigmentation": "Μελάγχρωση",
+    "skin_texture": "Υφή επιδερμίδας",
+    "dark_circles": "Μαύροι κύκλοι",
+    "hydration": "Ενυδάτωση",
+    "comedone": "Φαγεσώρες",
+    "hair_density": "Πυκνότητα μαλλιών",
+    "scalp_redness": "Ερυθρότητα τριχωτού",
+    "hair_thinning": "Αραίωση μαλλιών",
+    "hair_texture": "Υφή μαλλιών",
+    "shaft_thickness": "Πάχος τρίχας",
+    "scalp_texture": "Υφή τριχωτού",
+    "dandruff": "Πιτυρίδα",
+    "hair_thickness": "Πάχος μαλλιών",
+    "scalp_health": "Υγεία τριχωτού",
+    "frizz": "Φριζάρισμα",
+    "split_ends": "Ψαλίδα",
+    "hair_fall": "Τριχόπτωση",
+    "hair_damage": "Φθορά μαλλιών",
+    "shine": "Λάμψη",
+    "volume": "Όγκος"
   }
 }

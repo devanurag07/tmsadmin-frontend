@@ -26,7 +26,10 @@
     "inactive": "निष्क्रिय",
     "delete": "हटाएँ",
     "search": "खोजें",
-    "language": "भाषा"
+    "language": "भाषा",
+    "notAvailable": "उपलब्ध नहीं",
+    "close": "बंद करें",
+    "notifications": "सूचनाएँ"
   },
   "login": {
     "title": "अपने सैलून में लॉग इन करें",
@@ -151,7 +154,9 @@
     "data": "डेटा",
     "week": "सप्ताह",
     "ms": "ms",
-    "breakdownByPeriod": "{range, select, daily {दैनिक} weekly {साप्ताहिक} monthly {मासिक} other {{range}}} अवधि के अनुसार API अनुरोधों का पूरा विवरण"
+    "breakdownByPeriod": "{range, select, daily {दैनिक} weekly {साप्ताहिक} monthly {मासिक} other {{range}}} अवधि के अनुसार API अनुरोधों का पूरा विवरण",
+    "requests": "अनुरोध",
+    "weekN": "सप्ताह {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "इस सेशन के लिए अभी कोई नतीजा नहीं है।",
@@ -270,7 +275,9 @@
     "price": "कीमत",
     "brand": "ब्रांड",
     "name": "नाम",
-    "id": "ID"
+    "id": "पहचान",
+    "image": "छवि",
+    "description": "विवरण"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "अपने TryMyStyle सैलून के प्रोडक्ट्स को सॉर्टिंग, फ़िल्टर और इन्वेंट्री नियंत्रण के साथ मैनेज करें।",
@@ -336,7 +343,12 @@
     "retry": "फिर से कोशिश करें",
     "value": "मान",
     "ready": "तैयार",
-    "to": "से"
+    "to": "से",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "उदा., केराटिन ट्रीटमेंट",
@@ -379,7 +391,19 @@
     "image": "तस्वीर",
     "skin": "त्वचा",
     "view": "देखें",
-    "all": "सभी"
+    "all": "सभी",
+    "params": {
+      "Acne": "मुहाँसे",
+      "Oiliness": "तैलीयपन",
+      "Redness": "लालिमा",
+      "Wrinkles": "झुर्रियाँ",
+      "Pores": "रोमछिद्र",
+      "Pigmentation": "पिगमेंटेशन",
+      "SkinTexture": "त्वचा की बनावट",
+      "DarkCircles": "आँखों के नीचे काले घेरे",
+      "Hydration": "नमी",
+      "Comedone": "कॉमेडोन"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "डैशबोर्ड का कोई डेटा उपलब्ध नहीं है",
@@ -406,11 +430,15 @@
     "shareOfSessions": "सेशन का {pct} · {count}",
     "sessionsCount": "{count} सेशन",
     "avgPerHour": "औसतन {avg} प्रति घंटा ({pct})",
-    "sessionsInParens": "({count} सेशन)"
+    "sessionsInParens": "({count} सेशन)",
+    "eachSalonLocalTime": "हर सैलून का स्थानीय समय",
+    "localTime": "स्थानीय समय",
+    "ist": "भारतीय मानक समय"
   },
   "trendChart": {
     "n30DayProjected": "(30-दिन का अनुमान)",
-    "actualValue": "(वास्तविक: {value})"
+    "actualValue": "(वास्तविक: {value})",
+    "noDataYet": "अभी कोई डेटा नहीं"
   },
   "customHairstylesManager": {
     "uploading": "अपलोड हो रहा है",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {# हेयरस्टाइल जोड़ें} other {# हेयरस्टाइल जोड़ें}}",
     "removePhotoN": "फ़ोटो {n} हटाएँ",
     "confirmDelete": "“{name}” हटाएँ? यह अब मिरर पर नहीं दिखेगी।",
-    "uploadFailed": "{count, plural, one {# फ़ोटो अपलोड नहीं हो सकी। इसे हटाएँ या फिर से कोशिश करें।} other {# फ़ोटो अपलोड नहीं हो सकीं। इन्हें हटाएँ या फिर से कोशिश करें।}}"
+    "uploadFailed": "{count, plural, one {# फ़ोटो अपलोड नहीं हो सकी। इसे हटाएँ या फिर से कोशिश करें।} other {# फ़ोटो अपलोड नहीं हो सकीं। इन्हें हटाएँ या फिर से कोशिश करें।}}",
+    "promptExampleFemale": "उदाहरण: उनके बालों को कंधों तक की लेयर्ड शेग कट दें और पर्दे जैसी फ्रिंज रखें।",
+    "promptExampleMale": "उदाहरण: उन्हें क्लासिक साइड पार्ट के साथ मिड स्किन फेड दें।"
   },
   "loadingState": {
-    "retry": "फिर से कोशिश करें"
+    "retry": "फिर से कोशिश करें",
+    "somethingWentWrong": "कुछ गड़बड़ हुई",
+    "loading": "लोड हो रहा है..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "अवधि",
     "from": "से",
-    "to": "तक"
+    "to": "तक",
+    "presets": {
+      "today": "आज",
+      "week": "पिछले 7 दिन",
+      "month": "इस महीने",
+      "last_month": "पिछले महीने",
+      "overall": "कुल",
+      "custom": "कस्टम"
+    },
+    "describe": {
+      "overall": "कुल (अब तक)",
+      "today": "आज",
+      "week": "पिछले 7 दिन",
+      "month": "इस महीने ({month})",
+      "last_month": "पिछले कैलेंडर महीने ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# दिन} other {# दिन}})",
+      "customEmpty": "कस्टम तारीख सीमा"
+    }
   },
   "downloadReportButton": {
-    "generating": "तैयार हो रही है…"
+    "generating": "तैयार हो रही है…",
+    "downloadReport": "रिपोर्ट डाउनलोड करें"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "उत्सवों, त्योहारों या मौसमी थीम के लिए अपने मिरर कियोस्क का होमपेज कस्टमाइज़ करें। स्वागत संदेश, डूडल आर्ट और रंग योजना बदलें।",
@@ -485,7 +535,11 @@
     "background": "बैकग्राउंड",
     "saving": "सेव हो रहा है...",
     "default": "डिफ़ॉल्ट",
-    "remove": "हटाएँ"
+    "remove": "हटाएँ",
+    "savedCustomization": "होमपेज का कस्टमाइज़ेशन सेव हो गया!",
+    "doodleUpdated": "डूडल इमेज अपडेट हो गई!",
+    "doodleRemoved": "डूडल इमेज हटा दी गई!",
+    "resetDone": "डिफ़ॉल्ट सेटिंग्स पर रीसेट हो गया!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "बंद होने पर, मिरर कियोस्क कैटलॉग, सुझावों, कार्ट और रिपोर्ट में उत्पादों की कीमतें छिपा देता है।",
@@ -511,7 +565,7 @@
     "uploadVideo": "वीडियो अपलोड करें",
     "removeVideo": "वीडियो हटाएँ",
     "saving": "सेव हो रहा है...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} मेगाबाइट / {total} मेगाबाइट"
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "हर पैरामीटर का औसत स्कोर",
@@ -534,7 +588,8 @@
     "servicesByUsage": "उपयोग के अनुसार सेवाएँ",
     "serviceTrends": "सेवाओं के रुझान",
     "uniqueCustomers": "हर सेवा के अलग-अलग ग्राहक · {range}",
-    "everyTryOn": "हर सेवा के सभी ट्राय-ऑन और विश्लेषण · {range}"
+    "everyTryOn": "हर सेवा के सभी ट्राय-ऑन और विश्लेषण · {range}",
+    "lastMonths": "{count, plural, one {पिछला # महीना} other {पिछले # महीने}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "अलग-अलग ग्राहकों की गिनती मिरर सेशन के आधार पर होती है (हर ग्राहक की फ़ोटो पर एक)। परामर्श में उन सेशन के सभी ट्राय-ऑन, त्वचा या बालों के विश्लेषण शामिल हैं।",
@@ -587,7 +642,8 @@
     "repeatUsers": "दोबारा आने वाले उपयोगकर्ता",
     "topBlush": "सबसे लोकप्रिय ब्लश",
     "newUsers": "नए उपयोगकर्ता",
-    "sinceHistory": "{since} से · सैलून का पूरा इतिहास · मौजूदा महीने का अनुमान 30 दिनों की गति के आधार पर"
+    "sinceHistory": "{since} से · सैलून का पूरा इतिहास · मौजूदा महीने का अनुमान 30 दिनों की गति के आधार पर",
+    "avgPerCustomer": "औसत {value} / ग्राहक"
   },
   "themeProvider": {
     "toggleTheme": "थीम बदलें"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "पासवर्ड नहीं बदला जा सका: {message}",
     "youCanAddUpToTpl": "आप एक बार में {MAX_FILES} हेयरस्टाइल जोड़ सकते हैं",
     "addedTpl": "{count, plural, one {# हेयरस्टाइल जोड़ी गई} other {# हेयरस्टाइल जोड़ी गईं}}"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "उत्पाद सफलतापूर्वक बनाया गया",
+    "failed": "विफल",
+    "failedToChangePassword": "पासवर्ड बदल नहीं सके",
+    "failedToFetchHairResults": "बालों के नतीजे नहीं मिल सके",
+    "failedToFetchMirrorApiResults": "मिरर API के नतीजे नहीं मिल सके",
+    "failedToFetchMirrorResults": "मिरर के नतीजे नहीं मिल सके",
+    "failedToFetchSalonDashboard": "सैलून डैशबोर्ड नहीं मिल सका",
+    "failedToFetchSalonData": "सैलून का डेटा नहीं मिल सका",
+    "failedToFetchSalonSessions": "सैलून के सेशन नहीं मिल सके",
+    "failedToFetchSessions": "सेशन नहीं मिल सके",
+    "failedToFetchSkinResults": "त्वचा के नतीजे नहीं मिल सके",
+    "failedToGenerateReport": "रिपोर्ट नहीं बन सकी",
+    "failedToGenerateReportToken": "रिपोर्ट टोकन नहीं बन सका",
+    "failedToGetUploadUrl": "अपलोड URL नहीं मिल सका",
+    "failedToLoadDashboard": "डैशबोर्ड लोड नहीं हो सका",
+    "failedToLoadStylists": "स्टाइलिस्ट लोड नहीं हो सके",
+    "failedToRemoveDoodleImage": "डूडल इमेज नहीं हटाई जा सकी",
+    "failedToRemoveStylist": "स्टाइलिस्ट नहीं हटाया जा सका",
+    "failedToReset": "रीसेट नहीं हो सका",
+    "failedToSaveCustomization": "कस्टमाइज़ेशन सेव नहीं हो सका",
+    "failedToSaveDoodleImage": "डूडल इमेज सेव नहीं हो सकी",
+    "failedToSaveHairstyles": "हेयरस्टाइल सेव नहीं हो सके",
+    "failedToSavePricingSetting": "कीमत की सेटिंग सेव नहीं हो सकी",
+    "failedToSaveScreensaverVideo": "स्क्रीनसेवर वीडियो सेव नहीं हो सका",
+    "failedToSaveStylistSetting": "स्टाइलिस्ट की सेटिंग सेव नहीं हो सकी",
+    "failedToUpdateHairstyle": "हेयरस्टाइल अपडेट नहीं हो सका",
+    "failedToUpdateHomepageCustomization": "होमपेज कस्टमाइज़ेशन अपडेट नहीं हो सका",
+    "failedToUpdatePricingSetting": "कीमत की सेटिंग अपडेट नहीं हो सकी",
+    "failedToUpdateSalonData": "सैलून का डेटा अपडेट नहीं हो सका",
+    "failedToUpdateScreensaverVideo": "स्क्रीनसेवर वीडियो अपडेट नहीं हो सका",
+    "failedToUpdateStylistSetting": "स्टाइलिस्ट की सेटिंग अपडेट नहीं हो सकी",
+    "failedToUploadDoodleImage": "डूडल इमेज अपलोड नहीं हो सकी",
+    "fetchedCategoriesSuccessfully": "कैटेगरी सफलतापूर्वक लोड हुईं",
+    "imageUploadFailed": "इमेज अपलोड नहीं हो सकी",
+    "imageUploadedSuccessfully": "इमेज सफलतापूर्वक अपलोड हुई",
+    "invalidEmailOrPassword": "ईमेल या पासवर्ड गलत है",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "फ़ाइल का प्रकार मान्य नहीं है। केवल jpg, png और jpeg फ़ाइलें स्वीकार हैं।",
+    "invalidFileTypeOnlyMp4AndWebmAre": "फ़ाइल का प्रकार मान्य नहीं है। केवल mp4 और webm फ़ाइलें स्वीकार हैं।",
+    "productDeletedSuccessfully": "प्रोडक्ट सफलतापूर्वक हटाया गया",
+    "somethingWentWrong": "कुछ गड़बड़ हो गई",
+    "somethingWentWrongX": "कुछ गड़बड़ हो गई।",
+    "stylistRemoved": "स्टाइलिस्ट हटाया गया",
+    "success": "सफल",
+    "uploadFailed": "अपलोड नहीं हो सका",
+    "uploadTimedOutWhileProcessingOnTheServer": "सर्वर पर प्रोसेसिंग के दौरान अपलोड का समय समाप्त हो गया। छोटा वीडियो आज़माएँ या फिर से कोशिश करें।",
+    "videoMustBe200mbOrSmaller": "वीडियो 200MB या उससे छोटा होना चाहिए।",
+    "videoUploadFailed": "वीडियो अपलोड नहीं हो सका",
+    "videoUploadedSuccessfully": "वीडियो सफलतापूर्वक अपलोड हुआ",
+    "generic": "कुछ गड़बड़ हो गई। कृपया फिर से कोशिश करें।",
+    "failedToAddStylist": "स्टाइलिस्ट नहीं जोड़ा जा सका",
+    "failedToRenameStylist": "स्टाइलिस्ट का नाम नहीं बदला जा सका"
+  },
+  "serviceLabels": {
+    "hairstyle": "हेयरस्टाइल",
+    "haircolor": "हेयर कलर",
+    "beard": "दाढ़ी",
+    "makeup": "मेकअप ट्राय-ऑन",
+    "bridal": "ब्राइडल मेकअप",
+    "clothing": "कपड़े",
+    "vto": "VTO",
+    "skin": "त्वचा विश्लेषण",
+    "hair": "बालों का विश्लेषण",
+    "total": "कुल"
+  },
+  "vtoResult": {
+    "hairstyle": "हेयरस्टाइल",
+    "haircolor": "हेयर कलर",
+    "beard": "दाढ़ी",
+    "makeup": "मेकअप",
+    "bridal": "ब्राइडल",
+    "clothing": "कपड़े",
+    "lipstick": "लिपस्टिक",
+    "blush": "ब्लश",
+    "eyeshadow": "आईशैडो"
+  },
+  "metrics": {
+    "acne": "मुंहासे",
+    "oiliness": "तैलीयपन",
+    "redness": "लालिमा",
+    "wrinkles": "झुर्रियाँ",
+    "pores": "रोमछिद्र",
+    "pigmentation": "पिग्मेंटेशन",
+    "skin_texture": "त्वचा की बनावट",
+    "dark_circles": "आँखों के नीचे काले घेरे",
+    "hydration": "नमी",
+    "comedone": "कॉमेडोन",
+    "hair_density": "बालों का घनत्व",
+    "scalp_redness": "सिर की त्वचा की लालिमा",
+    "hair_thinning": "बालों का पतला होना",
+    "hair_texture": "बालों की बनावट",
+    "shaft_thickness": "बालों के रेशे की मोटाई",
+    "scalp_texture": "सिर की त्वचा की बनावट",
+    "dandruff": "रूसी",
+    "hair_thickness": "बालों की मोटाई",
+    "scalp_health": "सिर की त्वचा का स्वास्थ्य",
+    "frizz": "बालों का फुलाव",
+    "split_ends": "दोमुंहे बाल",
+    "hair_fall": "बालों का झड़ना",
+    "hair_damage": "बालों की क्षति",
+    "shine": "चमक",
+    "volume": "बालों का घनापन"
   }
 }

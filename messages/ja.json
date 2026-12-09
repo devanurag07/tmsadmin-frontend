@@ -26,7 +26,10 @@
     "inactive": "無効",
     "delete": "削除",
     "search": "検索",
-    "language": "言語"
+    "language": "言語",
+    "notAvailable": "該当なし",
+    "close": "閉じる",
+    "notifications": "通知"
   },
   "login": {
     "title": "サロンにログイン",
@@ -151,7 +154,9 @@
     "data": "データ",
     "week": "週",
     "ms": "ms",
-    "breakdownByPeriod": "APIリクエストの全期間別内訳（{range, select, daily {日別} weekly {週別} monthly {月別} other {{range}}}）"
+    "breakdownByPeriod": "APIリクエストの全期間別内訳（{range, select, daily {日別} weekly {週別} monthly {月別} other {{range}}}）",
+    "requests": "リクエスト数",
+    "weekN": "第{n}週"
   },
   "data": {
     "noResultsForThisSessionYet": "このセッションの結果はまだありません。",
@@ -270,7 +275,9 @@
     "price": "価格",
     "brand": "ブランド",
     "name": "名前",
-    "id": "ID"
+    "id": "識別番号",
+    "image": "画像",
+    "description": "説明"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "TryMyStyleサロンの商品を並べ替え、絞り込み、在庫管理できます。",
@@ -336,7 +343,12 @@
     "retry": "再試行",
     "value": "値",
     "ready": "準備完了",
-    "to": "〜"
+    "to": "〜",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "例：ケラチントリートメント",
@@ -379,7 +391,19 @@
     "image": "画像",
     "skin": "肌",
     "view": "表示",
-    "all": "すべて"
+    "all": "すべて",
+    "params": {
+      "Acne": "ニキビ",
+      "Oiliness": "皮脂",
+      "Redness": "赤み",
+      "Wrinkles": "シワ",
+      "Pores": "毛穴",
+      "Pigmentation": "色素沈着",
+      "SkinTexture": "肌のキメ",
+      "DarkCircles": "目の下のクマ",
+      "Hydration": "水分量",
+      "Comedone": "コメド"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "ダッシュボードデータはありません",
@@ -406,11 +430,15 @@
     "shareOfSessions": "セッションの{pct} · {count}",
     "sessionsCount": "{count}件のセッション",
     "avgPerHour": "1時間あたり平均{avg}件（{pct}）",
-    "sessionsInParens": "（{count}件のセッション）"
+    "sessionsInParens": "（{count}件のセッション）",
+    "eachSalonLocalTime": "各サロンの現地時間",
+    "localTime": "現地時間",
+    "ist": "インド標準時"
   },
   "trendChart": {
     "n30DayProjected": "（30日間の予測）",
-    "actualValue": "（実績：{value}）"
+    "actualValue": "（実績：{value}）",
+    "noDataYet": "まだデータがありません"
   },
   "customHairstylesManager": {
     "uploading": "アップロード中",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {ヘアスタイルを#件追加} other {ヘアスタイルを#件追加}}",
     "removePhotoN": "写真{n}を削除",
     "confirmDelete": "「{name}」を削除しますか？鏡に表示されなくなります。",
-    "uploadFailed": "{count, plural, one {写真が#枚アップロードできませんでした。削除するか、もう一度お試しください。} other {写真が#枚アップロードできませんでした。削除するか、もう一度お試しください。}}"
+    "uploadFailed": "{count, plural, one {写真が#枚アップロードできませんでした。削除するか、もう一度お試しください。} other {写真が#枚アップロードできませんでした。削除するか、もう一度お試しください。}}",
+    "promptExampleFemale": "例：肩までのレイヤードシャグに、カーテンバングを合わせてください。",
+    "promptExampleMale": "例：ミッドスキンフェードに、クラシックなサイドパートを合わせてください。"
   },
   "loadingState": {
-    "retry": "再試行"
+    "retry": "再試行",
+    "somethingWentWrong": "問題が発生しました",
+    "loading": "読み込み中..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "期間",
     "from": "開始日",
-    "to": "終了日"
+    "to": "終了日",
+    "presets": {
+      "today": "今日",
+      "week": "過去7日間",
+      "month": "今月",
+      "last_month": "先月",
+      "overall": "全期間",
+      "custom": "カスタム"
+    },
+    "describe": {
+      "overall": "全期間",
+      "today": "今日",
+      "week": "過去7日間",
+      "month": "今月（{month}）",
+      "last_month": "先月（{month}）",
+      "custom": "{start} – {end}（{days, plural, one {#日} other {#日}}）",
+      "customEmpty": "カスタム期間"
+    }
   },
   "downloadReportButton": {
-    "generating": "生成中…"
+    "generating": "生成中…",
+    "downloadReport": "レポートをダウンロード"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "お祝い、祭り、季節のテーマに合わせて、ミラーキオスクのホーム画面をカスタマイズできます。ウェルカムテキスト、ドゥードルアート、配色を変更できます。",
@@ -485,7 +535,11 @@
     "background": "背景",
     "saving": "保存中...",
     "default": "初期設定",
-    "remove": "削除"
+    "remove": "削除",
+    "savedCustomization": "ホームページのカスタマイズを保存しました！",
+    "doodleUpdated": "ドゥードゥル画像を更新しました！",
+    "doodleRemoved": "ドゥードゥル画像を削除しました！",
+    "resetDone": "デフォルトに戻しました！"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "オフにすると、ミラーキオスクの商品一覧、おすすめ、カート、レポートで商品価格が非表示になります。",
@@ -511,7 +565,7 @@
     "uploadVideo": "動画をアップロード",
     "removeVideo": "動画を削除",
     "saving": "保存中...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "読み込み済み {loaded} MB / 合計 {total} MB"
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "項目ごとの平均スコア",
@@ -534,7 +588,8 @@
     "servicesByUsage": "利用数別サービス",
     "serviceTrends": "サービスの推移",
     "uniqueCustomers": "サービスごとのユニーク顧客数 · {range}",
-    "everyTryOn": "サービスごとの試用・分析回数 · {range}"
+    "everyTryOn": "サービスごとの試用・分析回数 · {range}",
+    "lastMonths": "{count, plural, one {過去 # か月} other {過去 # か月}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "ユニーク顧客数はミラーセッション数（顧客写真1枚につき1回）です。カウンセリング数は、各セッションでの試用、肌分析、髪分析の合計です。",
@@ -587,7 +642,8 @@
     "repeatUsers": "リピーター",
     "topBlush": "人気のチーク",
     "newUsers": "新規ユーザー",
-    "sinceHistory": "{since}以降 · サロン全期間 · 今月は30日換算の予測"
+    "sinceHistory": "{since}以降 · サロン全期間 · 今月は30日換算の予測",
+    "avgPerCustomer": "顧客あたり平均 {value}"
   },
   "themeProvider": {
     "toggleTheme": "テーマを切り替え"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "パスワードの変更に失敗しました: {message}",
     "youCanAddUpToTpl": "一度に追加できるヘアスタイルは{MAX_FILES}件までです",
     "addedTpl": "{count, plural, one {ヘアスタイルを#件追加しました} other {ヘアスタイルを#件追加しました}}"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "商品を作成しました",
+    "failed": "失敗しました",
+    "failedToChangePassword": "パスワードを変更できませんでした",
+    "failedToFetchHairResults": "ヘアの分析結果を取得できませんでした",
+    "failedToFetchMirrorApiResults": "ミラーAPIの結果を取得できませんでした",
+    "failedToFetchMirrorResults": "ミラーの結果を取得できませんでした",
+    "failedToFetchSalonDashboard": "サロンのダッシュボードを取得できませんでした",
+    "failedToFetchSalonData": "サロンのデータを取得できませんでした",
+    "failedToFetchSalonSessions": "サロンのセッションを取得できませんでした",
+    "failedToFetchSessions": "セッションを取得できませんでした",
+    "failedToFetchSkinResults": "肌の分析結果を取得できませんでした",
+    "failedToGenerateReport": "レポートを作成できませんでした",
+    "failedToGenerateReportToken": "レポートトークンを作成できませんでした",
+    "failedToGetUploadUrl": "アップロードURLを取得できませんでした",
+    "failedToLoadDashboard": "ダッシュボードを読み込めませんでした",
+    "failedToLoadStylists": "スタイリストを読み込めませんでした",
+    "failedToRemoveDoodleImage": "ドゥードゥル画像を削除できませんでした",
+    "failedToRemoveStylist": "スタイリストを削除できませんでした",
+    "failedToReset": "リセットに失敗しました",
+    "failedToSaveCustomization": "カスタマイズの保存に失敗しました",
+    "failedToSaveDoodleImage": "落書き画像の保存に失敗しました",
+    "failedToSaveHairstyles": "ヘアスタイルの保存に失敗しました",
+    "failedToSavePricingSetting": "料金設定の保存に失敗しました",
+    "failedToSaveScreensaverVideo": "スクリーンセーバー動画の保存に失敗しました",
+    "failedToSaveStylistSetting": "スタイリスト設定の保存に失敗しました",
+    "failedToUpdateHairstyle": "ヘアスタイルの更新に失敗しました",
+    "failedToUpdateHomepageCustomization": "ホーム画面のカスタマイズ更新に失敗しました",
+    "failedToUpdatePricingSetting": "料金設定の更新に失敗しました",
+    "failedToUpdateSalonData": "サロン情報の更新に失敗しました",
+    "failedToUpdateScreensaverVideo": "スクリーンセーバー動画の更新に失敗しました",
+    "failedToUpdateStylistSetting": "スタイリスト設定の更新に失敗しました",
+    "failedToUploadDoodleImage": "落書き画像のアップロードに失敗しました",
+    "fetchedCategoriesSuccessfully": "カテゴリーを取得しました",
+    "imageUploadFailed": "画像のアップロードに失敗しました",
+    "imageUploadedSuccessfully": "画像をアップロードしました",
+    "invalidEmailOrPassword": "メールアドレスまたはパスワードが正しくありません",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "無効なファイル形式です。jpg、png、jpegのみ使用できます。",
+    "invalidFileTypeOnlyMp4AndWebmAre": "無効なファイル形式です。mp4とwebmのみ使用できます。",
+    "productDeletedSuccessfully": "商品を削除しました",
+    "somethingWentWrong": "問題が発生しました",
+    "somethingWentWrongX": "問題が発生しました。",
+    "stylistRemoved": "スタイリストを削除しました",
+    "success": "成功しました",
+    "uploadFailed": "アップロードに失敗しました",
+    "uploadTimedOutWhileProcessingOnTheServer": "サーバーでの処理中にアップロードがタイムアウトしました。動画を短くするか、もう一度お試しください。",
+    "videoMustBe200mbOrSmaller": "動画は200MB以下にしてください。",
+    "videoUploadFailed": "動画のアップロードに失敗しました",
+    "videoUploadedSuccessfully": "動画をアップロードしました",
+    "generic": "問題が発生しました。もう一度お試しください。",
+    "failedToAddStylist": "スタイリストの追加に失敗しました",
+    "failedToRenameStylist": "スタイリスト名の変更に失敗しました"
+  },
+  "serviceLabels": {
+    "hairstyle": "ヘアスタイル",
+    "haircolor": "ヘアカラー",
+    "beard": "ひげ",
+    "makeup": "メイク試着",
+    "bridal": "ブライダルメイク",
+    "clothing": "ファッション",
+    "vto": "VTO",
+    "skin": "肌分析",
+    "hair": "髪分析",
+    "total": "合計"
+  },
+  "vtoResult": {
+    "hairstyle": "ヘアスタイル",
+    "haircolor": "ヘアカラー",
+    "beard": "ひげ",
+    "makeup": "メイク",
+    "bridal": "ブライダル",
+    "clothing": "ファッション",
+    "lipstick": "口紅",
+    "blush": "チーク",
+    "eyeshadow": "アイシャドウ"
+  },
+  "metrics": {
+    "acne": "ニキビ",
+    "oiliness": "皮脂",
+    "redness": "赤み",
+    "wrinkles": "シワ",
+    "pores": "毛穴",
+    "pigmentation": "色素沈着",
+    "skin_texture": "肌のキメ",
+    "dark_circles": "目の下のクマ",
+    "hydration": "うるおい",
+    "comedone": "面皰",
+    "hair_density": "毛髪密度",
+    "scalp_redness": "頭皮の赤み",
+    "hair_thinning": "薄毛",
+    "hair_texture": "髪質",
+    "shaft_thickness": "毛幹の太さ",
+    "scalp_texture": "頭皮の状態",
+    "dandruff": "フケ",
+    "hair_thickness": "髪の太さ",
+    "scalp_health": "頭皮の健康",
+    "frizz": "髪の広がり",
+    "split_ends": "枝毛",
+    "hair_fall": "抜け毛",
+    "hair_damage": "髪のダメージ",
+    "shine": "ツヤ",
+    "volume": "ボリューム"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useState, useRef } from "react";
 import { Loader2, Palette, Type, ImageIcon, Trash2 } from "lucide-react";
 import { Label } from "@/components/ui/label";
@@ -36,6 +37,7 @@ export function HomepageCustomizationSection({
   disabled,
 }: HomepageCustomizationSectionProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +61,7 @@ export function HomepageCustomizationSection({
         theme_accent_color: localAccentColor,
       });
       if (!response.success) {
-        setError(response.message || "Failed to save customization");
+        setError(apiMessage(response.message, "toasts.failedToSaveCustomization"));
         return;
       }
       onChange({
@@ -68,7 +70,7 @@ export function HomepageCustomizationSection({
         theme_bg_color: localBgColor,
         theme_accent_color: localAccentColor,
       });
-      setSuccess("Homepage customization saved!");
+      setSuccess(t("homepageCustomizationSection.savedCustomization"));
       setTimeout(() => setSuccess(null), 3000);
     } catch {
       setError(t("toasts.failedToSaveCustomization"));
@@ -83,7 +85,7 @@ export function HomepageCustomizationSection({
     try {
       const uploadResult = await upload_logo_image(file);
       if (!uploadResult.success || !uploadResult.data) {
-        setError(uploadResult.message || "Failed to upload doodle image");
+        setError(apiMessage(uploadResult.message, "toasts.failedToUploadDoodleImage"));
         return;
       }
       const imageUrl = encodeURI(uploadResult.data);
@@ -91,11 +93,11 @@ export function HomepageCustomizationSection({
         homepage_doodle_image: imageUrl,
       });
       if (!response.success) {
-        setError(response.message || "Failed to save doodle image");
+        setError(apiMessage(response.message, "apiMessages.failedToSaveDoodleImage"));
         return;
       }
       onChange({ homepage_doodle_image: imageUrl });
-      setSuccess("Doodle image updated!");
+      setSuccess(t("homepageCustomizationSection.doodleUpdated"));
       setTimeout(() => setSuccess(null), 3000);
     } catch {
       setError(t("toasts.failedToUploadDoodleImage"));
@@ -112,11 +114,11 @@ export function HomepageCustomizationSection({
         homepage_doodle_image: "",
       });
       if (!response.success) {
-        setError(response.message || "Failed to remove doodle image");
+        setError(apiMessage(response.message, "toasts.failedToRemoveDoodleImage"));
         return;
       }
       onChange({ homepage_doodle_image: "" });
-      setSuccess("Doodle image removed!");
+      setSuccess(t("homepageCustomizationSection.doodleRemoved"));
       setTimeout(() => setSuccess(null), 3000);
     } catch {
       setError(t("toasts.failedToRemoveDoodleImage"));
@@ -136,7 +138,7 @@ export function HomepageCustomizationSection({
         homepage_welcome_text: "",
       });
       if (!response.success) {
-        setError(response.message || "Failed to reset");
+        setError(apiMessage(response.message, "toasts.failedToReset"));
         return;
       }
       setLocalWelcomeText("");
@@ -149,7 +151,7 @@ export function HomepageCustomizationSection({
         theme_bg_color: "",
         theme_accent_color: "",
       });
-      setSuccess("Reset to defaults!");
+      setSuccess(t("homepageCustomizationSection.resetDone"));
       setTimeout(() => setSuccess(null), 3000);
     } catch {
       setError(t("toasts.failedToReset"));

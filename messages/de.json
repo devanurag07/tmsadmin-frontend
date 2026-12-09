@@ -26,7 +26,10 @@
     "inactive": "Inaktiv",
     "delete": "Löschen",
     "search": "Suchen",
-    "language": "Sprache"
+    "language": "Sprache",
+    "notAvailable": "k. A.",
+    "close": "Schließen",
+    "notifications": "Benachrichtigungen"
   },
   "login": {
     "title": "Bei Ihrem Salon anmelden",
@@ -113,13 +116,13 @@
     "create": "Dienstleistung erstellen",
     "newCategory": "Neue Kategorie erstellen",
     "newSubCategory": "Neue Unterkategorie erstellen",
-    "optional": "Optional",
+    "optional": "Freiwillig",
     "deleteConfirm": "Diese Dienstleistung löschen? Dies kann nicht rückgängig gemacht werden.",
     "hair": "Haare",
     "skin": "Haut",
     "male": "Männlich",
     "female": "Weiblich",
-    "unisex": "Unisex"
+    "unisex": "Für alle"
   },
   "hairstyles": {
     "title": "Individuelle Frisuren",
@@ -144,14 +147,16 @@
     "refresh": "Aktualisieren",
     "failed": "Fehlgeschlagen",
     "weekly": "Wöchentlich",
-    "trend": "Trend",
+    "trend": "Verlauf",
     "daily": "Täglich",
     "month": "Monat",
     "date": "Datum",
     "data": "Daten",
     "week": "Woche",
     "ms": "ms",
-    "breakdownByPeriod": "Vollständige Aufschlüsselung der API-Anfragen nach Zeitraum ({range, select, daily {täglich} weekly {wöchentlich} monthly {monatlich} other {{range}}})"
+    "breakdownByPeriod": "Vollständige Aufschlüsselung der API-Anfragen nach Zeitraum ({range, select, daily {täglich} weekly {wöchentlich} monthly {monatlich} other {{range}}})",
+    "requests": "Anfragen",
+    "weekN": "Woche {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "Für diese Sitzung liegen noch keine Ergebnisse vor.",
@@ -192,7 +197,7 @@
     "topMetrics": "Wichtigste Messwerte",
     "clearDates": "Datumsangaben löschen",
     "fromDate": "Ab",
-    "parameter": "Parameter",
+    "parameter": "Merkmal",
     "dandruff": "Schuppen",
     "oiliness": "Fettigkeit",
     "captured": "Aufgenommen",
@@ -243,7 +248,7 @@
     "female": "Weiblich",
     "gender": "Geschlecht",
     "cancel": "Abbrechen",
-    "unisex": "Unisex",
+    "unisex": "Für alle",
     "price": "Preis",
     "brand": "Marke",
     "skin": "Haut",
@@ -270,7 +275,9 @@
     "price": "Preis",
     "brand": "Marke",
     "name": "Name",
-    "id": "ID"
+    "id": "Kennung",
+    "image": "Bild",
+    "description": "Beschreibung"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "Verwalten Sie Ihre TryMyStyle-Salonprodukte mit Sortierung, Filtern und Bestandsverwaltung.",
@@ -310,7 +317,7 @@
     "female": "Weiblich",
     "gender": "Geschlecht",
     "cancel": "Abbrechen",
-    "unisex": "Unisex",
+    "unisex": "Für alle",
     "price": "Preis",
     "brand": "Marke",
     "male": "Männlich"
@@ -328,7 +335,7 @@
     "allValues": "Alle Werte",
     "fromDate": "Ab Datum",
     "toDate": "Bis Datum",
-    "service": "Service",
+    "service": "Dienstleistung",
     "results": "Ergebnisse",
     "pending": "Ausstehend",
     "refresh": "Aktualisieren",
@@ -336,7 +343,12 @@
     "retry": "Erneut versuchen",
     "value": "Wert",
     "ready": "Bereit",
-    "to": "bis"
+    "to": "bis",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "z. B. Keratinbehandlung",
@@ -365,7 +377,7 @@
     "clearDates": "Datumsangaben zurücksetzen",
     "avgRedness": "Ø Rötung",
     "fromDate": "Ab Datum",
-    "parameter": "Parameter",
+    "parameter": "Merkmal",
     "captured": "Erfasst",
     "avgAcne": "Ø Akne",
     "records": "Einträge",
@@ -379,7 +391,19 @@
     "image": "Bild",
     "skin": "Haut",
     "view": "Ansehen",
-    "all": "Alle"
+    "all": "Alle",
+    "params": {
+      "Acne": "Akne",
+      "Oiliness": "Fettigkeit",
+      "Redness": "Rötungen",
+      "Wrinkles": "Falten",
+      "Pores": "Poren",
+      "Pigmentation": "Pigmentierung",
+      "SkinTexture": "Hautstruktur",
+      "DarkCircles": "Augenringe",
+      "Hydration": "Feuchtigkeit",
+      "Comedone": "Komedonen"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "Keine Dashboard-Daten verfügbar",
@@ -391,7 +415,7 @@
     "skinAnalysis": "Hautanalyse",
     "hairAnalysis": "Haaranalyse",
     "inactive": "Inaktiv",
-    "code": "· Code:",
+    "code": "· Kennung:",
     "active": "Aktiv"
   },
   "peakHoursChart": {
@@ -406,11 +430,15 @@
     "shareOfSessions": "{pct} der Sitzungen · {count}",
     "sessionsCount": "{count} Sitzungen",
     "avgPerHour": "Ø {avg} pro Stunde ({pct})",
-    "sessionsInParens": "({count} Sitzungen)"
+    "sessionsInParens": "({count} Sitzungen)",
+    "eachSalonLocalTime": "Ortszeit jedes Salons",
+    "localTime": "Ortszeit",
+    "ist": "Ist"
   },
   "trendChart": {
     "n30DayProjected": "(30-Tage-Prognose)",
-    "actualValue": "(tatsächlich: {value})"
+    "actualValue": "(tatsächlich: {value})",
+    "noDataYet": "Noch keine Daten"
   },
   "customHairstylesManager": {
     "uploading": "Wird hochgeladen",
@@ -424,7 +452,7 @@
     "setAllTo": "Alle festlegen auf",
     "nameAndPromptAreRequired": "Name und Prompt sind erforderlich",
     "addAPhotoANameAnd": "Fügen Sie für jede Frisur ein Foto, einen Namen und einen Prompt hinzu. Das Foto sehen Kund:innen im Spiegel; der Prompt erklärt der KI, wie sie das Haar stylen soll.",
-    "prompt": "Prompt",
+    "prompt": "Anweisung",
     "failed": "Fehlgeschlagen",
     "cancel": "Abbrechen",
     "editHairstyle": "Frisur bearbeiten",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {# Frisur hinzufügen} other {# Frisuren hinzufügen}}",
     "removePhotoN": "Foto {n} entfernen",
     "confirmDelete": "„{name}“ löschen? Die Frisur wird dann nicht mehr auf dem Spiegel angezeigt.",
-    "uploadFailed": "{count, plural, one {# Foto konnte nicht hochgeladen werden. Entferne es oder versuche es erneut.} other {# Fotos konnten nicht hochgeladen werden. Entferne sie oder versuche es erneut.}}"
+    "uploadFailed": "{count, plural, one {# Foto konnte nicht hochgeladen werden. Entferne es oder versuche es erneut.} other {# Fotos konnten nicht hochgeladen werden. Entferne sie oder versuche es erneut.}}",
+    "promptExampleFemale": "z. B. Stufenschnitt bis zu den Schultern mit Curtain Bangs",
+    "promptExampleMale": "z. B. klassischer Seitenscheitel mit Mid Skin Fade"
   },
   "loadingState": {
-    "retry": "Erneut versuchen"
+    "retry": "Erneut versuchen",
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "loading": "Wird geladen..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "Zeitraum",
     "from": "Von",
-    "to": "Bis"
+    "to": "Bis",
+    "presets": {
+      "today": "Heute",
+      "week": "Letzte 7 Tage",
+      "month": "Dieser Monat",
+      "last_month": "Letzter Monat",
+      "overall": "Gesamt",
+      "custom": "Benutzerdefiniert"
+    },
+    "describe": {
+      "overall": "Gesamt (gesamter Zeitraum)",
+      "today": "Heute",
+      "week": "Letzte 7 Tage",
+      "month": "Dieser Monat ({month})",
+      "last_month": "Letzter Kalendermonat ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# Tag} other {# Tage}})",
+      "customEmpty": "Benutzerdefinierter Zeitraum"
+    }
   },
   "downloadReportButton": {
-    "generating": "Wird erstellt …"
+    "generating": "Wird erstellt …",
+    "downloadReport": "Bericht herunterladen"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "Passe die Startseite deines Spiegel-Kiosks an Feiertage, Feste oder saisonale Themen an. Ändere Begrüßungstext, Kritzelei und Farbschema.",
@@ -485,7 +535,11 @@
     "background": "Hintergrund",
     "saving": "Wird gespeichert...",
     "default": "Standard",
-    "remove": "Entfernen"
+    "remove": "Entfernen",
+    "savedCustomization": "Anpassungen der Startseite gespeichert!",
+    "doodleUpdated": "Doodle-Bild aktualisiert!",
+    "doodleRemoved": "Doodle-Bild entfernt!",
+    "resetDone": "Auf Standardeinstellungen zurückgesetzt!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "Ist die Funktion deaktiviert, blendet der Spiegel-Kiosk Produktpreise im Katalog, in Empfehlungen, im Warenkorb und in Berichten aus.",
@@ -534,7 +588,8 @@
     "servicesByUsage": "Services nach Nutzung",
     "serviceTrends": "Service-Trends",
     "uniqueCustomers": "Eindeutige Kund:innen pro Service · {range}",
-    "everyTryOn": "Alle Anproben und Analysen pro Service · {range}"
+    "everyTryOn": "Alle Anproben und Analysen pro Service · {range}",
+    "lastMonths": "{count, plural, one {im letzten # Monat} other {in den letzten # Monaten}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "Eindeutige Kund:innen entsprechen Spiegel-Sitzungen (eine pro Kundenfoto). Als Beratungen zählen alle Anproben sowie Haut- und Haaranalysen in diesen Sitzungen.",
@@ -587,7 +642,8 @@
     "repeatUsers": "Wiederkehrende Nutzer",
     "topBlush": "Beliebtester Rouge",
     "newUsers": "Neue Nutzer",
-    "sinceHistory": "Seit {since} · gesamte Salondaten · aktueller Monat auf 30 Tage hochgerechnet"
+    "sinceHistory": "Seit {since} · gesamte Salondaten · aktueller Monat auf 30 Tage hochgerechnet",
+    "avgPerCustomer": "Ø {value} pro Kund:in"
   },
   "themeProvider": {
     "toggleTheme": "Design wechseln"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "Passwort konnte nicht geändert werden: {message}",
     "youCanAddUpToTpl": "Du kannst bis zu {MAX_FILES} Frisuren auf einmal hinzufügen",
     "addedTpl": "{count, plural, one {# Frisur} other {# Frisuren}} hinzugefügt"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "Produkt erfolgreich erstellt",
+    "failed": "Fehlgeschlagen",
+    "failedToChangePassword": "Passwort konnte nicht geändert werden",
+    "failedToFetchHairResults": "Haardaten konnten nicht abgerufen werden",
+    "failedToFetchMirrorApiResults": "Spiegeldaten der API konnten nicht abgerufen werden",
+    "failedToFetchMirrorResults": "Spiegeldaten konnten nicht abgerufen werden",
+    "failedToFetchSalonDashboard": "Salon-Dashboard konnte nicht abgerufen werden",
+    "failedToFetchSalonData": "Salondaten konnten nicht abgerufen werden",
+    "failedToFetchSalonSessions": "Sitzungen des Salons konnten nicht abgerufen werden",
+    "failedToFetchSessions": "Sitzungen konnten nicht abgerufen werden",
+    "failedToFetchSkinResults": "Hautdaten konnten nicht abgerufen werden",
+    "failedToGenerateReport": "Bericht konnte nicht erstellt werden",
+    "failedToGenerateReportToken": "Berichtstoken konnte nicht erstellt werden",
+    "failedToGetUploadUrl": "Upload-URL konnte nicht abgerufen werden",
+    "failedToLoadDashboard": "Dashboard konnte nicht geladen werden",
+    "failedToLoadStylists": "Stylisten konnten nicht geladen werden",
+    "failedToRemoveDoodleImage": "Doodle-Bild konnte nicht entfernt werden",
+    "failedToRemoveStylist": "Stylist konnte nicht entfernt werden",
+    "failedToReset": "Zurücksetzen fehlgeschlagen",
+    "failedToSaveCustomization": "Anpassung konnte nicht gespeichert werden",
+    "failedToSaveDoodleImage": "Zeichnung konnte nicht gespeichert werden",
+    "failedToSaveHairstyles": "Frisuren konnten nicht gespeichert werden",
+    "failedToSavePricingSetting": "Preiseinstellung konnte nicht gespeichert werden",
+    "failedToSaveScreensaverVideo": "Bildschirmschonervideo konnte nicht gespeichert werden",
+    "failedToSaveStylistSetting": "Stylisten-Einstellung konnte nicht gespeichert werden",
+    "failedToUpdateHairstyle": "Frisur konnte nicht aktualisiert werden",
+    "failedToUpdateHomepageCustomization": "Anpassung der Startseite konnte nicht aktualisiert werden",
+    "failedToUpdatePricingSetting": "Preiseinstellung konnte nicht aktualisiert werden",
+    "failedToUpdateSalonData": "Salondaten konnten nicht aktualisiert werden",
+    "failedToUpdateScreensaverVideo": "Bildschirmschonervideo konnte nicht aktualisiert werden",
+    "failedToUpdateStylistSetting": "Stylisten-Einstellung konnte nicht aktualisiert werden",
+    "failedToUploadDoodleImage": "Zeichnung konnte nicht hochgeladen werden",
+    "fetchedCategoriesSuccessfully": "Kategorien erfolgreich geladen",
+    "imageUploadFailed": "Bild-Upload fehlgeschlagen",
+    "imageUploadedSuccessfully": "Bild erfolgreich hochgeladen",
+    "invalidEmailOrPassword": "Ungültige E-Mail-Adresse oder ungültiges Passwort",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "Ungültiger Dateityp. Nur jpg, png und jpeg sind zulässig.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "Ungültiger Dateityp. Nur mp4 und webm sind zulässig.",
+    "productDeletedSuccessfully": "Produkt erfolgreich gelöscht",
+    "somethingWentWrong": "Etwas ist schiefgelaufen",
+    "somethingWentWrongX": "Etwas ist schiefgelaufen.",
+    "stylistRemoved": "Stylist entfernt",
+    "success": "Erfolgreich",
+    "uploadFailed": "Upload fehlgeschlagen",
+    "uploadTimedOutWhileProcessingOnTheServer": "Zeitüberschreitung beim Verarbeiten des Uploads auf dem Server. Versuche es mit einem kürzeren Video oder erneut.",
+    "videoMustBe200mbOrSmaller": "Das Video darf höchstens 200 MB groß sein.",
+    "videoUploadFailed": "Video-Upload fehlgeschlagen",
+    "videoUploadedSuccessfully": "Video erfolgreich hochgeladen",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+    "failedToAddStylist": "Stylist konnte nicht hinzugefügt werden",
+    "failedToRenameStylist": "Stylist konnte nicht umbenannt werden"
+  },
+  "serviceLabels": {
+    "hairstyle": "Frisur",
+    "haircolor": "Haarfarbe",
+    "beard": "Bart",
+    "makeup": "Make-up ausprobieren",
+    "bridal": "Braut-Make-up",
+    "clothing": "Kleidung",
+    "vto": "VTO",
+    "skin": "Hautanalyse",
+    "hair": "Haaranalyse",
+    "total": "Gesamt"
+  },
+  "vtoResult": {
+    "hairstyle": "Frisur",
+    "haircolor": "Haarfarbe",
+    "beard": "Bart",
+    "makeup": "Make-up",
+    "bridal": "Braut-Make-up",
+    "clothing": "Kleidung",
+    "lipstick": "Lippenstift",
+    "blush": "Rouge",
+    "eyeshadow": "Lidschatten"
+  },
+  "metrics": {
+    "acne": "Akne",
+    "oiliness": "Fettigkeit",
+    "redness": "Rötungen",
+    "wrinkles": "Falten",
+    "pores": "Poren",
+    "pigmentation": "Pigmentierung",
+    "skin_texture": "Hautstruktur",
+    "dark_circles": "Augenringe",
+    "hydration": "Feuchtigkeitsversorgung",
+    "comedone": "Komedonen",
+    "hair_density": "Haardichte",
+    "scalp_redness": "Rötungen der Kopfhaut",
+    "hair_thinning": "Lichter werdendes Haar",
+    "hair_texture": "Haarstruktur",
+    "shaft_thickness": "Haarschaftdicke",
+    "scalp_texture": "Kopfhautstruktur",
+    "dandruff": "Schuppen",
+    "hair_thickness": "Haarstärke",
+    "scalp_health": "Kopfhautgesundheit",
+    "frizz": "Krauses Haar",
+    "split_ends": "Spliss",
+    "hair_fall": "Haarausfall",
+    "hair_damage": "Haarschäden",
+    "shine": "Glanz",
+    "volume": "Volumen"
   }
 }

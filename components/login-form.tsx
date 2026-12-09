@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { useState } from "react";
 import { login } from "@/lib/api/login/login_api";
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 
 export function LoginForm({
   className,
@@ -17,6 +18,7 @@ export function LoginForm({
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const t = useTranslations();
+  const apiMessage = useApiMessage();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -30,7 +32,7 @@ export function LoginForm({
         window.location.href = "/";
       }
     } else {
-      setError(response.message);
+      setError(apiMessage(response.message));
     }
   };
 

@@ -1,6 +1,12 @@
 "use client"
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+
+function LocalDate({ value }: { value: unknown }) {
+  const locale = useLocale();
+  const d = new Date(value as string);
+  return <div>{Number.isNaN(d.getTime()) ? String(value ?? "") : d.toLocaleDateString(locale)}</div>;
+}
 import { ColumnDef } from "@tanstack/react-table"
 import { ArrowUpDown, MoreHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -149,7 +155,7 @@ export const getProductColumns = ({
         },
         {
             accessorKey: "image",
-            header: "Image",
+            header: () => t("productsColumns.image"),
             cell: ({ row }) => {
                 const image = row.getValue("image") as string;
                 if (image) {
@@ -211,7 +217,7 @@ export const getProductColumns = ({
         },
         {
             accessorKey: "description",
-            header: "Description",
+            header: () => t("productsColumns.description"),
             cell: ({ row }) => (
                 <div className="max-w-[200px] truncate">
                     {row.getValue("description")}
@@ -306,8 +312,7 @@ export const getProductColumns = ({
                 )
             },
             cell: ({ row }) => {
-                const date = new Date(row.getValue("created_at"))
-                return <div>{date.toLocaleDateString()}</div>
+                return <LocalDate value={row.getValue("created_at")} />
             },
             enableSorting: true,
         },

@@ -26,7 +26,10 @@
     "inactive": "Inactive",
     "delete": "Delete",
     "search": "Search",
-    "language": "Language"
+    "language": "Language",
+    "notAvailable": "N/A",
+    "close": "Close",
+    "notifications": "Notifications"
   },
   "login": {
     "title": "Login To Your Salon",
@@ -151,7 +154,9 @@
     "data": "Data",
     "week": "Week",
     "ms": "ms",
-    "breakdownByPeriod": "Complete breakdown of API requests by {range, select, daily {daily} weekly {weekly} monthly {monthly} other {{range}}} period"
+    "breakdownByPeriod": "Complete breakdown of API requests by {range, select, daily {daily} weekly {weekly} monthly {monthly} other {{range}}} period",
+    "requests": "Requests",
+    "weekN": "Week {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "No results for this session yet.",
@@ -270,7 +275,9 @@
     "price": "Price",
     "brand": "Brand",
     "name": "Name",
-    "id": "ID"
+    "id": "ID",
+    "image": "Image",
+    "description": "Description"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "Manage your TryMyStyle salon products with sorting, filters, and inventory control.",
@@ -336,7 +343,12 @@
     "retry": "Retry",
     "value": "Value",
     "ready": "Ready",
-    "to": "to"
+    "to": "to",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "e.g. Keratin Treatment",
@@ -379,7 +391,19 @@
     "image": "Image",
     "skin": "Skin",
     "view": "View",
-    "all": "All"
+    "all": "All",
+    "params": {
+      "Acne": "Acne",
+      "Oiliness": "Oiliness",
+      "Redness": "Redness",
+      "Wrinkles": "Wrinkles",
+      "Pores": "Pores",
+      "Pigmentation": "Pigmentation",
+      "SkinTexture": "Skin Texture",
+      "DarkCircles": "Dark Circles",
+      "Hydration": "Hydration",
+      "Comedone": "Comedone"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "No dashboard data available",
@@ -406,11 +430,15 @@
     "shareOfSessions": "{pct} of sessions · {count}",
     "sessionsCount": "{count} sessions",
     "avgPerHour": "avg {avg} per hour ({pct})",
-    "sessionsInParens": "({count} sessions)"
+    "sessionsInParens": "({count} sessions)",
+    "eachSalonLocalTime": "each salon's local time",
+    "localTime": "local time",
+    "ist": "IST"
   },
   "trendChart": {
     "n30DayProjected": "(30-day projected)",
-    "actualValue": "(actual: {value})"
+    "actualValue": "(actual: {value})",
+    "noDataYet": "No data yet"
   },
   "customHairstylesManager": {
     "uploading": "Uploading",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {Add # hairstyle} other {Add # hairstyles}}",
     "removePhotoN": "Remove photo {n}",
     "confirmDelete": "Delete “{name}”? It will no longer show on the mirror.",
-    "uploadFailed": "{count, plural, one {# photo failed to upload. Remove it or try again.} other {# photos failed to upload. Remove them or try again.}}"
+    "uploadFailed": "{count, plural, one {# photo failed to upload. Remove it or try again.} other {# photos failed to upload. Remove them or try again.}}",
+    "promptExampleFemale": "e.g. Give her a shoulder-length layered shag with curtain bangs.",
+    "promptExampleMale": "e.g. Give him a classic side part with a mid skin fade."
   },
   "loadingState": {
-    "retry": "Retry"
+    "retry": "Retry",
+    "somethingWentWrong": "Something went wrong",
+    "loading": "Loading..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "Period",
     "from": "From",
-    "to": "To"
+    "to": "To",
+    "presets": {
+      "today": "Today",
+      "week": "Last 7 days",
+      "month": "This month",
+      "last_month": "Last month",
+      "overall": "Overall",
+      "custom": "Custom"
+    },
+    "describe": {
+      "overall": "Overall (all time)",
+      "today": "Today",
+      "week": "Last 7 days",
+      "month": "This month ({month})",
+      "last_month": "Last calendar month ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# day} other {# days}})",
+      "customEmpty": "Custom date range"
+    }
   },
   "downloadReportButton": {
-    "generating": "Generating…"
+    "generating": "Generating…",
+    "downloadReport": "Download Report"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "Customize your mirror kiosk homepage for celebrations, festivals, or seasonal themes. Change the welcome text, doodle art, and color scheme.",
@@ -485,7 +535,11 @@
     "background": "Background",
     "saving": "Saving...",
     "default": "Default",
-    "remove": "Remove"
+    "remove": "Remove",
+    "savedCustomization": "Homepage customization saved!",
+    "doodleUpdated": "Doodle image updated!",
+    "doodleRemoved": "Doodle image removed!",
+    "resetDone": "Reset to defaults!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "When off, the mirror kiosk hides product prices in the catalog, recommendations, cart, and reports.",
@@ -534,7 +588,8 @@
     "servicesByUsage": "Services by Usage",
     "serviceTrends": "Service Trends",
     "uniqueCustomers": "Unique customers per service · {range}",
-    "everyTryOn": "Every try-on and analysis per service · {range}"
+    "everyTryOn": "Every try-on and analysis per service · {range}",
+    "lastMonths": "{count, plural, one {last # month} other {last # months}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "Unique customers are mirror sessions (one per customer photo). Consultations are every try-on, skin or hair analysis in those sessions.",
@@ -587,7 +642,8 @@
     "repeatUsers": "Repeat users",
     "topBlush": "Top Blush",
     "newUsers": "New users",
-    "sinceHistory": "Since {since} · full salon history · current month projected to a 30-day pace"
+    "sinceHistory": "Since {since} · full salon history · current month projected to a 30-day pace",
+    "avgPerCustomer": "avg {value} / customer"
   },
   "themeProvider": {
     "toggleTheme": "Toggle theme"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "Failed to change password: {message}",
     "youCanAddUpToTpl": "You can add up to {MAX_FILES} hairstyles at once",
     "addedTpl": "{count, plural, one {# hairstyle} other {# hairstyles}} added"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "Created Product Successfully",
+    "failed": "Failed",
+    "failedToChangePassword": "Failed to change password",
+    "failedToFetchHairResults": "Failed to fetch hair results",
+    "failedToFetchMirrorApiResults": "Failed to fetch mirror API results",
+    "failedToFetchMirrorResults": "Failed to fetch mirror results",
+    "failedToFetchSalonDashboard": "Failed to fetch salon dashboard",
+    "failedToFetchSalonData": "Failed to fetch salon data",
+    "failedToFetchSalonSessions": "Failed to fetch salon sessions",
+    "failedToFetchSessions": "Failed to fetch sessions",
+    "failedToFetchSkinResults": "Failed to fetch skin results",
+    "failedToGenerateReport": "Failed to generate report",
+    "failedToGenerateReportToken": "Failed to generate report token",
+    "failedToGetUploadUrl": "Failed to get upload URL",
+    "failedToLoadDashboard": "Failed to load dashboard",
+    "failedToLoadStylists": "Failed to load stylists",
+    "failedToRemoveDoodleImage": "Failed to remove doodle image",
+    "failedToRemoveStylist": "Failed to remove stylist",
+    "failedToReset": "Failed to reset",
+    "failedToSaveCustomization": "Failed to save customization",
+    "failedToSaveDoodleImage": "Failed to save doodle image",
+    "failedToSaveHairstyles": "Failed to save hairstyles",
+    "failedToSavePricingSetting": "Failed to save pricing setting",
+    "failedToSaveScreensaverVideo": "Failed to save screensaver video",
+    "failedToSaveStylistSetting": "Failed to save stylist setting",
+    "failedToUpdateHairstyle": "Failed to update hairstyle",
+    "failedToUpdateHomepageCustomization": "Failed to update homepage customization",
+    "failedToUpdatePricingSetting": "Failed to update pricing setting",
+    "failedToUpdateSalonData": "Failed to update salon data",
+    "failedToUpdateScreensaverVideo": "Failed to update screensaver video",
+    "failedToUpdateStylistSetting": "Failed to update stylist setting",
+    "failedToUploadDoodleImage": "Failed to upload doodle image",
+    "fetchedCategoriesSuccessfully": "Fetched Categories Successfully",
+    "imageUploadFailed": "Image upload failed",
+    "imageUploadedSuccessfully": "Image uploaded successfully",
+    "invalidEmailOrPassword": "Invalid email or password",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "Invalid file type. Only jpg, png, and jpeg are allowed.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "Invalid file type. Only mp4 and webm are allowed.",
+    "productDeletedSuccessfully": "Product Deleted Successfully",
+    "somethingWentWrong": "Something went wrong",
+    "somethingWentWrongX": "Something went wrong.",
+    "stylistRemoved": "Stylist removed",
+    "success": "Success",
+    "uploadFailed": "Upload failed",
+    "uploadTimedOutWhileProcessingOnTheServer": "Upload timed out while processing on the server. Try a shorter video or try again.",
+    "videoMustBe200mbOrSmaller": "Video must be 200MB or smaller.",
+    "videoUploadFailed": "Video upload failed",
+    "videoUploadedSuccessfully": "Video uploaded successfully",
+    "generic": "Something went wrong. Please try again.",
+    "failedToAddStylist": "Failed to add stylist",
+    "failedToRenameStylist": "Failed to rename stylist"
+  },
+  "serviceLabels": {
+    "hairstyle": "Hairstyle",
+    "haircolor": "Haircolor",
+    "beard": "Beard",
+    "makeup": "Makeup Try-On",
+    "bridal": "Bridal Makeup",
+    "clothing": "Clothing",
+    "vto": "VTO",
+    "skin": "Skin Analysis",
+    "hair": "Hair Analysis",
+    "total": "Total"
+  },
+  "vtoResult": {
+    "hairstyle": "Hairstyle",
+    "haircolor": "Haircolour",
+    "beard": "Beard",
+    "makeup": "Makeup",
+    "bridal": "Bridal",
+    "clothing": "Clothing",
+    "lipstick": "Lipstick",
+    "blush": "Blush",
+    "eyeshadow": "Eye Shadow"
+  },
+  "metrics": {
+    "acne": "Acne",
+    "oiliness": "Oiliness",
+    "redness": "Redness",
+    "wrinkles": "Wrinkles",
+    "pores": "Pores",
+    "pigmentation": "Pigmentation",
+    "skin_texture": "Skin texture",
+    "dark_circles": "Dark circles",
+    "hydration": "Hydration",
+    "comedone": "Comedones",
+    "hair_density": "Hair density",
+    "scalp_redness": "Scalp redness",
+    "hair_thinning": "Hair thinning",
+    "hair_texture": "Hair texture",
+    "shaft_thickness": "Shaft thickness",
+    "scalp_texture": "Scalp texture",
+    "dandruff": "Dandruff",
+    "hair_thickness": "Hair thickness",
+    "scalp_health": "Scalp health",
+    "frizz": "Frizz",
+    "split_ends": "Split ends",
+    "hair_fall": "Hair fall",
+    "hair_damage": "Hair damage",
+    "shine": "Shine",
+    "volume": "Volume"
   }
 }

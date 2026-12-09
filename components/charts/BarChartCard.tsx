@@ -1,4 +1,5 @@
 "use client";
+import { useTranslations } from "next-intl";
 
 import type { ReactNode } from "react";
 import {
@@ -47,8 +48,9 @@ export function BarChartCard({
   color = "#6366f1",
   height = 280,
   actions,
-  emptyMessage = "No data yet",
+  emptyMessage,
 }: BarChartCardProps) {
+  const t = useTranslations();
   const xTicks = niceXTicks(Math.max(0, ...data.map((d) => d.count)));
   const xMax = xTicks[xTicks.length - 1] ?? 1;
   const plotHeight = Math.max(data.length * ROW_HEIGHT, ROW_HEIGHT);
@@ -69,7 +71,7 @@ export function BarChartCard({
           style={{ height }}
           className="flex flex-col items-center justify-center text-center"
         >
-          <p className="text-sm font-medium text-muted-foreground">{emptyMessage}</p>
+          <p className="text-sm font-medium text-muted-foreground">{emptyMessage ?? t("trendChart.noDataYet")}</p>
         </div>
       ) : (
         <div style={{ height }} className="flex min-h-0 w-full flex-col">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useEffect, useState } from "react";
 import { Check, Loader2, Pencil, Plus, Trash2, UserRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ interface StylistsSectionProps {
  */
 export function StylistsSection({ value, onChange, disabled }: StylistsSectionProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [stylists, setStylists] = useState<Stylist[]>([]);
   const [loading, setLoading] = useState(true);
   const [savingToggle, setSavingToggle] = useState(false);
@@ -42,13 +44,13 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
     fetchStylists().then((res) => {
       if (cancelled) return;
       if (res.success) setStylists(res.data);
-      else setError(res.message);
+      else setError(apiMessage(res.message));
       setLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [apiMessage]);
 
   const handleToggle = async (enabled: boolean) => {
     setSavingToggle(true);
@@ -56,7 +58,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
     try {
       const response = await updateSalonShowStylists(enabled);
       if (!response.success) {
-        setError(response.message || "Failed to save stylist setting");
+        setError(apiMessage(response.message, "apiMessages.failedToSaveStylistSetting"));
         return;
       }
       onChange(enabled);
@@ -73,7 +75,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
     const res = await createStylist(name);
     setBusyId(null);
     if (!res.success || !res.data) {
-      setError(res.message);
+      setError(apiMessage(res.message));
       return;
     }
     const added = res.data;
@@ -91,7 +93,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
     const res = await renameStylist(id, name);
     setBusyId(null);
     if (!res.success || !res.data) {
-      setError(res.message);
+      setError(apiMessage(res.message));
       return;
     }
     const renamed = res.data;
@@ -109,7 +111,7 @@ export function StylistsSection({ value, onChange, disabled }: StylistsSectionPr
     const res = await deleteStylist(id);
     setBusyId(null);
     if (!res.success) {
-      setError(res.message);
+      setError(apiMessage(res.message));
       return;
     }
     setStylists((prev) => prev.filter((s) => s.id !== id));

@@ -26,7 +26,10 @@
     "inactive": "செயலற்றது",
     "delete": "நீக்கு",
     "search": "தேடு",
-    "language": "மொழி"
+    "language": "மொழி",
+    "notAvailable": "கிடைக்கவில்லை",
+    "close": "மூடு",
+    "notifications": "அறிவிப்புகள்"
   },
   "login": {
     "title": "உங்கள் அழகு நிலையத்தில் உள்நுழையவும்",
@@ -151,7 +154,9 @@
     "data": "தரவு",
     "week": "வாரம்",
     "ms": "மி.வி.",
-    "breakdownByPeriod": "{range, select, daily {தினசரி} weekly {வாராந்திர} monthly {மாதாந்திர} other {{range}}} காலப்பகுதிக்கான API கோரிக்கைகளின் முழுமையான விவரம்"
+    "breakdownByPeriod": "{range, select, daily {தினசரி} weekly {வாராந்திர} monthly {மாதாந்திர} other {{range}}} காலப்பகுதிக்கான API கோரிக்கைகளின் முழுமையான விவரம்",
+    "requests": "கோரிக்கைகள்",
+    "weekN": "வாரம் {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "இந்த அமர்வுக்கான முடிவுகள் இன்னும் இல்லை.",
@@ -270,7 +275,9 @@
     "price": "விலை",
     "brand": "பிராண்ட்",
     "name": "பெயர்",
-    "id": "ID"
+    "id": "அடையாள எண்",
+    "image": "படம்",
+    "description": "விளக்கம்"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "வரிசைப்படுத்துதல், வடிகட்டிகள் மற்றும் இருப்புக் கட்டுப்பாடு மூலம் உங்கள் TryMyStyle சலூன் தயாரிப்புகளை நிர்வகிக்கவும்.",
@@ -336,7 +343,12 @@
     "retry": "மீண்டும் முயற்சி",
     "value": "மதிப்பு",
     "ready": "தயார்",
-    "to": "வரை"
+    "to": "வரை",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "எ.கா. கெரட்டின் சிகிச்சை",
@@ -379,7 +391,19 @@
     "image": "படம்",
     "skin": "சருமம்",
     "view": "காண்க",
-    "all": "அனைத்தும்"
+    "all": "அனைத்தும்",
+    "params": {
+      "Acne": "முகப்பரு",
+      "Oiliness": "எண்ணெய்ப்பசை",
+      "Redness": "சிவத்தல்",
+      "Wrinkles": "சுருக்கங்கள்",
+      "Pores": "துளைகள்",
+      "Pigmentation": "நிறமிப் புள்ளிகள்",
+      "SkinTexture": "தோல் அமைப்பு",
+      "DarkCircles": "கருவளையங்கள்",
+      "Hydration": "ஈரப்பதம்",
+      "Comedone": "முட்கரு"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "டாஷ்போர்டு தரவு எதுவும் இல்லை",
@@ -406,11 +430,15 @@
     "shareOfSessions": "அமர்வுகளில் {pct} · {count}",
     "sessionsCount": "{count} அமர்வுகள்",
     "avgPerHour": "ஒரு மணிநேரத்திற்குச் சராசரி {avg} ({pct})",
-    "sessionsInParens": "({count} அமர்வுகள்)"
+    "sessionsInParens": "({count} அமர்வுகள்)",
+    "eachSalonLocalTime": "ஒவ்வொரு சலூனின் உள்ளூர் நேரம்",
+    "localTime": "உள்ளூர் நேரம்",
+    "ist": "இந்திய நேரம்"
   },
   "trendChart": {
     "n30DayProjected": "(30 நாள் கணிப்பு)",
-    "actualValue": "(உண்மையானது: {value})"
+    "actualValue": "(உண்மையானது: {value})",
+    "noDataYet": "இன்னும் தரவு இல்லை"
   },
   "customHairstylesManager": {
     "uploading": "பதிவேற்றப்படுகிறது",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {# சிகை அலங்காரத்தைச் சேர்} other {# சிகை அலங்காரங்களைச் சேர்}}",
     "removePhotoN": "புகைப்படம் {n}-ஐ நீக்கு",
     "confirmDelete": "“{name}”-ஐ நீக்கவா? இனி அது கண்ணாடியில் காட்டப்படாது.",
-    "uploadFailed": "{count, plural, one {# புகைப்படத்தைப் பதிவேற்ற முடியவில்லை. அதை நீக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.} other {# புகைப்படங்களைப் பதிவேற்ற முடியவில்லை. அவற்றை நீக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.}}"
+    "uploadFailed": "{count, plural, one {# புகைப்படத்தைப் பதிவேற்ற முடியவில்லை. அதை நீக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.} other {# புகைப்படங்களைப் பதிவேற்ற முடியவில்லை. அவற்றை நீக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.}}",
+    "promptExampleFemale": "எ.கா. தோளளவு அடுக்கான ஷாக் ஹேர்கட் மற்றும் திரைபோன்ற முன்முடி அமைக்கவும்.",
+    "promptExampleMale": "எ.கா. கிளாசிக் பக்கவாட்டுப் பிரிவுடன், நடுத்தர உயரத்தில் சருமம் தெரியும்படி ஃபேட் ஹேர்கட் அமைக்கவும்."
   },
   "loadingState": {
-    "retry": "மீண்டும் முயற்சி"
+    "retry": "மீண்டும் முயற்சி",
+    "somethingWentWrong": "ஏதோ தவறு ஏற்பட்டது",
+    "loading": "ஏற்றுகிறது..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "காலம்",
     "from": "தொடக்கம்",
-    "to": "முடிவு"
+    "to": "முடிவு",
+    "presets": {
+      "today": "இன்று",
+      "week": "கடந்த 7 நாட்கள்",
+      "month": "இந்த மாதம்",
+      "last_month": "கடந்த மாதம்",
+      "overall": "மொத்தம்",
+      "custom": "தனிப்பயன்"
+    },
+    "describe": {
+      "overall": "மொத்தம் (எல்லா காலமும்)",
+      "today": "இன்று",
+      "week": "கடந்த 7 நாட்கள்",
+      "month": "இந்த மாதம் ({month})",
+      "last_month": "கடந்த காலண்டர் மாதம் ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# நாள்} other {# நாட்கள்}})",
+      "customEmpty": "தனிப்பயன் தேதி வரம்பு"
+    }
   },
   "downloadReportButton": {
-    "generating": "உருவாக்கப்படுகிறது…"
+    "generating": "உருவாக்கப்படுகிறது…",
+    "downloadReport": "அறிக்கையைப் பதிவிறக்கு"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "கொண்டாட்டங்கள், பண்டிகைகள் அல்லது பருவகாலத் தீம்களுக்காக உங்கள் கண்ணாடி கியாஸ்கின் முகப்புப் பக்கத்தைத் தனிப்பயனாக்குங்கள். வரவேற்புச் செய்தி, டூடுல் கலை மற்றும் வண்ணத் திட்டத்தை மாற்றுங்கள்.",
@@ -485,7 +535,11 @@
     "background": "பின்னணி",
     "saving": "சேமிக்கப்படுகிறது...",
     "default": "இயல்புநிலை",
-    "remove": "அகற்று"
+    "remove": "அகற்று",
+    "savedCustomization": "முகப்புப் பக்கத் தனிப்பயனாக்கம் சேமிக்கப்பட்டது!",
+    "doodleUpdated": "டூடுல் படம் புதுப்பிக்கப்பட்டது!",
+    "doodleRemoved": "டூடுல் படம் அகற்றப்பட்டது!",
+    "resetDone": "இயல்புநிலைக்கு மீட்டமைக்கப்பட்டது!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "முடக்கப்பட்டால், கண்ணாடி கியோஸ்கின் பட்டியல், பரிந்துரைகள், வண்டி மற்றும் அறிக்கைகளில் தயாரிப்பு விலைகள் மறைக்கப்படும்.",
@@ -511,7 +565,7 @@
     "uploadVideo": "வீடியோவைப் பதிவேற்றவும்",
     "removeVideo": "வீடியோவை அகற்றவும்",
     "saving": "சேமிக்கப்படுகிறது...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} மெ.பை. / {total} மெ.பை."
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "ஒவ்வொரு அளவுருவுக்குமான சராசரி மதிப்பெண்",
@@ -534,7 +588,8 @@
     "servicesByUsage": "பயன்பாட்டின்படி சேவைகள்",
     "serviceTrends": "சேவைப் போக்குகள்",
     "uniqueCustomers": "ஒவ்வொரு சேவைக்குமான தனித்துவ வாடிக்கையாளர்கள் · {range}",
-    "everyTryOn": "ஒவ்வொரு சேவைக்குமான ஒவ்வொரு அணியும் முயற்சியும் பகுப்பாய்வும் · {range}"
+    "everyTryOn": "ஒவ்வொரு சேவைக்குமான ஒவ்வொரு அணியும் முயற்சியும் பகுப்பாய்வும் · {range}",
+    "lastMonths": "{count, plural, one {கடந்த # மாதம்} other {கடந்த # மாதங்கள்}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "தனித்துவ வாடிக்கையாளர்கள் என்பது கண்ணாடி அமர்வுகளைக் குறிக்கும் (ஒவ்வொரு வாடிக்கையாளர் புகைப்படத்திற்கும் ஒன்று). ஆலோசனைகள் என்பது அந்த அமர்வுகளில் நடக்கும் ஒவ்வொரு அணியும் முயற்சி, சரும அல்லது முடிப் பகுப்பாய்வையும் குறிக்கும்.",
@@ -587,7 +642,8 @@
     "repeatUsers": "மீண்டும் பயன்படுத்தியவர்கள்",
     "topBlush": "சிறந்த கன்னச் சாயங்கள்",
     "newUsers": "புதிய பயனர்கள்",
-    "sinceHistory": "{since} முதல் · சலூனின் முழு வரலாறு · நடப்பு மாதத்தின் கணிப்பு 30 நாள் வேகத்தின் அடிப்படையில்"
+    "sinceHistory": "{since} முதல் · சலூனின் முழு வரலாறு · நடப்பு மாதத்தின் கணிப்பு 30 நாள் வேகத்தின் அடிப்படையில்",
+    "avgPerCustomer": "சராசரி {value} / வாடிக்கையாளர்"
   },
   "themeProvider": {
     "toggleTheme": "தீமையை மாற்று"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "கடவுச்சொல்லை மாற்ற முடியவில்லை: {message}",
     "youCanAddUpToTpl": "ஒரே நேரத்தில் {MAX_FILES} சிகை அலங்காரங்கள் வரை சேர்க்கலாம்",
     "addedTpl": "{count, plural, one {# சிகை அலங்காரம்} other {# சிகை அலங்காரங்கள்}} சேர்க்கப்பட்டன"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "தயாரிப்பு வெற்றிகரமாக உருவாக்கப்பட்டது",
+    "failed": "தோல்வியடைந்தது",
+    "failedToChangePassword": "கடவுச்சொல்லை மாற்ற முடியவில்லை",
+    "failedToFetchHairResults": "முடி தொடர்பான முடிவுகளைப் பெற முடியவில்லை",
+    "failedToFetchMirrorApiResults": "கண்ணாடி API முடிவுகளைப் பெற முடியவில்லை",
+    "failedToFetchMirrorResults": "கண்ணாடி முடிவுகளைப் பெற முடியவில்லை",
+    "failedToFetchSalonDashboard": "சலூன் டாஷ்போர்டைப் பெற முடியவில்லை",
+    "failedToFetchSalonData": "சலூன் தரவைப் பெற முடியவில்லை",
+    "failedToFetchSalonSessions": "சலூன் அமர்வுகளைப் பெற முடியவில்லை",
+    "failedToFetchSessions": "அமர்வுகளைப் பெற முடியவில்லை",
+    "failedToFetchSkinResults": "சரும முடிவுகளைப் பெற முடியவில்லை",
+    "failedToGenerateReport": "அறிக்கையை உருவாக்க முடியவில்லை",
+    "failedToGenerateReportToken": "அறிக்கை டோக்கனை உருவாக்க முடியவில்லை",
+    "failedToGetUploadUrl": "பதிவேற்ற URL-ஐப் பெற முடியவில்லை",
+    "failedToLoadDashboard": "டாஷ்போர்டை ஏற்ற முடியவில்லை",
+    "failedToLoadStylists": "ஸ்டைலிஸ்டுகளை ஏற்ற முடியவில்லை",
+    "failedToRemoveDoodleImage": "டூடுல் படத்தை அகற்ற முடியவில்லை",
+    "failedToRemoveStylist": "ஸ்டைலிஸ்டை அகற்ற முடியவில்லை",
+    "failedToReset": "மீட்டமைக்க முடியவில்லை",
+    "failedToSaveCustomization": "தனிப்பயனாக்கத்தைச் சேமிக்க முடியவில்லை",
+    "failedToSaveDoodleImage": "டூடில் படத்தைச் சேமிக்க முடியவில்லை",
+    "failedToSaveHairstyles": "சிகை அலங்காரங்களைச் சேமிக்க முடியவில்லை",
+    "failedToSavePricingSetting": "விலை அமைப்பைச் சேமிக்க முடியவில்லை",
+    "failedToSaveScreensaverVideo": "ஸ்கிரீன் சேவர் வீடியோவைச் சேமிக்க முடியவில்லை",
+    "failedToSaveStylistSetting": "ஸ்டைலிஸ்ட் அமைப்பைச் சேமிக்க முடியவில்லை",
+    "failedToUpdateHairstyle": "சிகை அலங்காரத்தைப் புதுப்பிக்க முடியவில்லை",
+    "failedToUpdateHomepageCustomization": "முகப்புப் பக்கத் தனிப்பயனாக்கத்தைப் புதுப்பிக்க முடியவில்லை",
+    "failedToUpdatePricingSetting": "விலை அமைப்பைப் புதுப்பிக்க முடியவில்லை",
+    "failedToUpdateSalonData": "சலூன் தரவைப் புதுப்பிக்க முடியவில்லை",
+    "failedToUpdateScreensaverVideo": "ஸ்கிரீன் சேவர் வீடியோவைப் புதுப்பிக்க முடியவில்லை",
+    "failedToUpdateStylistSetting": "ஸ்டைலிஸ்ட் அமைப்பைப் புதுப்பிக்க முடியவில்லை",
+    "failedToUploadDoodleImage": "டூடில் படத்தைப் பதிவேற்ற முடியவில்லை",
+    "fetchedCategoriesSuccessfully": "வகைகள் வெற்றிகரமாகப் பெறப்பட்டன",
+    "imageUploadFailed": "படத்தைப் பதிவேற்ற முடியவில்லை",
+    "imageUploadedSuccessfully": "படம் வெற்றிகரமாகப் பதிவேற்றப்பட்டது",
+    "invalidEmailOrPassword": "மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "தவறான கோப்பு வகை. jpg, png, jpeg ஆகியவை மட்டுமே அனுமதிக்கப்படும்.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "தவறான கோப்பு வகை. mp4, webm ஆகியவை மட்டுமே அனுமதிக்கப்படும்.",
+    "productDeletedSuccessfully": "தயாரிப்பு வெற்றிகரமாக நீக்கப்பட்டது",
+    "somethingWentWrong": "ஏதோ தவறு ஏற்பட்டது",
+    "somethingWentWrongX": "ஏதோ தவறு ஏற்பட்டது.",
+    "stylistRemoved": "ஸ்டைலிஸ்ட் நீக்கப்பட்டார்",
+    "success": "வெற்றி",
+    "uploadFailed": "பதிவேற்றம் தோல்வியடைந்தது",
+    "uploadTimedOutWhileProcessingOnTheServer": "சர்வரில் செயலாக்கும்போது பதிவேற்ற நேரம் முடிந்துவிட்டது. சிறிய வீடியோவை முயற்சிக்கவும் அல்லது மீண்டும் முயற்சிக்கவும்.",
+    "videoMustBe200mbOrSmaller": "வீடியோ 200MB அல்லது அதற்கும் குறைவாக இருக்க வேண்டும்.",
+    "videoUploadFailed": "வீடியோ பதிவேற்றம் தோல்வியடைந்தது",
+    "videoUploadedSuccessfully": "வீடியோ வெற்றிகரமாகப் பதிவேற்றப்பட்டது",
+    "generic": "ஏதோ தவறு ஏற்பட்டது. மீண்டும் முயற்சிக்கவும்.",
+    "failedToAddStylist": "ஸ்டைலிஸ்ட்டைச் சேர்க்க முடியவில்லை",
+    "failedToRenameStylist": "ஸ்டைலிஸ்ட்டின் பெயரை மாற்ற முடியவில்லை"
+  },
+  "serviceLabels": {
+    "hairstyle": "சிகை அலங்காரம்",
+    "haircolor": "முடி நிறம்",
+    "beard": "தாடி",
+    "makeup": "மேக்கப் அணிந்து பார்க்க",
+    "bridal": "மணப்பெண் ஒப்பனை",
+    "clothing": "ஆடை",
+    "vto": "VTO",
+    "skin": "தோல் பகுப்பாய்வு",
+    "hair": "முடி பகுப்பாய்வு",
+    "total": "மொத்தம்"
+  },
+  "vtoResult": {
+    "hairstyle": "சிகை அலங்காரம்",
+    "haircolor": "முடி நிறம்",
+    "beard": "தாடி",
+    "makeup": "ஒப்பனை",
+    "bridal": "மணப்பெண்",
+    "clothing": "ஆடை",
+    "lipstick": "உதட்டுச்சாயம்",
+    "blush": "கன்னச்சாயம்",
+    "eyeshadow": "கண் நிழல்"
+  },
+  "metrics": {
+    "acne": "முகப்பரு",
+    "oiliness": "எண்ணெய்ப்பசை",
+    "redness": "சிவத்தல்",
+    "wrinkles": "சுருக்கங்கள்",
+    "pores": "துளைகள்",
+    "pigmentation": "நிறமாற்றம்",
+    "skin_texture": "சருமத்தின் தன்மை",
+    "dark_circles": "கருவளையங்கள்",
+    "hydration": "ஈரப்பதம்",
+    "comedone": "காமெடோன்கள்",
+    "hair_density": "முடி அடர்த்தி",
+    "scalp_redness": "உச்சந்தலை சிவத்தல்",
+    "hair_thinning": "முடி மெலிதல்",
+    "hair_texture": "முடியின் தன்மை",
+    "shaft_thickness": "முடித்தண்டின் தடிமன்",
+    "scalp_texture": "உச்சந்தலையின் தன்மை",
+    "dandruff": "பொடுகு",
+    "hair_thickness": "முடியின் தடிமன்",
+    "scalp_health": "உச்சந்தலையின் ஆரோக்கியம்",
+    "frizz": "முடி சுருட்டல்",
+    "split_ends": "முடி நுனிப் பிளவு",
+    "hair_fall": "முடி உதிர்வு",
+    "hair_damage": "முடிச் சேதம்",
+    "shine": "பளபளப்பு",
+    "volume": "கூந்தல் பருமன்"
   }
 }

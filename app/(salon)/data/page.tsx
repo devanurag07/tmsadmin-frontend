@@ -33,13 +33,14 @@ import {
 } from "lucide-react";
 import { getSalonSessions, SalonSession } from "@/lib/api/salon/sessions_api";
 import { vtoResultLabel } from "@/lib/analytics/vtoResultLabel";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 
-const formatDateTime = (dateString: string | null): string => {
+const formatDateTime = (dateString: string | null, locale?: string): string => {
   if (!dateString) return "-";
   const d = new Date(dateString);
   if (Number.isNaN(d.getTime())) return String(dateString);
-  return d.toLocaleString();
+  return d.toLocaleString(locale);
 };
 
 type SortOrder = "newest" | "oldest";
@@ -53,6 +54,8 @@ const DataPage = () => {
   const [fromDate, setFromDate] = useState<string>("");
   const [toDate, setToDate] = useState<string>("");
   const t = useTranslations();
+  const locale = useLocale();
+  const apiMessage = useApiMessage();
 
   const fetchSessions = async () => {
     try {
@@ -62,7 +65,7 @@ const DataPage = () => {
       if (res.success && res.data) {
         setSessions(res.data);
       } else {
-        setError(res.message || "Failed to fetch sessions");
+        setError(apiMessage(res.message, "toasts.failedToFetchSessions"));
       }
     } catch (e) {
       setError(t("toasts.failedToFetchSessions"));
@@ -104,7 +107,7 @@ const DataPage = () => {
       if (String(s.id).includes(q)) return true;
       if (s.results.some((r) => r.request_id.toLowerCase().includes(q)))
         return true;
-      if (s.results.some((r) => vtoResultLabel(r).toLowerCase().includes(q)))
+      if (s.results.some((r) => vtoResultLabel(r, t).toLowerCase().includes(q)))
         return true;
       return false;
     };
@@ -120,7 +123,7 @@ const DataPage = () => {
             new Date(b.created_at).getTime()) *
           dir
       );
-  }, [sessions, sortOrder, search, fromDate, toDate]);
+  }, [sessions, sortOrder, search, fromDate, toDate, t]);
 
   if (loading) {
     return (
@@ -281,7 +284,7 @@ const DataPage = () => {
                               </Badge>
                             </div>
                             <div className="mt-1 text-xs text-muted-foreground">
-                              {t("vto.started")} {formatDateTime(session.created_at)}
+                              {t("vto.started")} {formatDateTime(session.created_at, locale)}
                             </div>
                           </div>
 
@@ -320,7 +323,7 @@ const DataPage = () => {
                                       // eslint-disable-next-line @next/next/no-img-element
                                       <img
                                         src={result.output_url}
-                                        alt={vtoResultLabel(result)}
+                                        alt={vtoResultLabel(result, t)}
                                         className="w-full h-full object-cover"
                                       />
                                     ) : (
@@ -331,7 +334,7 @@ const DataPage = () => {
                                   <div className="flex-1 min-w-0 space-y-2">
                                     <div className="flex items-start justify-between gap-2">
                                       <div className="text-sm font-medium line-clamp-2">
-                                        {vtoResultLabel(result)}
+                                        {vtoResultLabel(result, t)}
                                       </div>
                                       <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
                                         <Star className="h-3.5 w-3.5 text-yellow-500" />
@@ -339,7 +342,7 @@ const DataPage = () => {
                                       </div>
                                     </div>
                                     <div className="text-xs text-muted-foreground">
-                                      {formatDateTime(result.created_at)}
+                                      {formatDateTime(result.created_at, locale)}
                                     </div>
                                   </div>
                                 </div>

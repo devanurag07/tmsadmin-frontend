@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useState } from "react";
 import { Loader2, Tag } from "lucide-react";
 import { Label } from "@/components/ui/label";
@@ -22,6 +23,7 @@ export function PricingToggleSection({
   disabled,
 }: PricingToggleSectionProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,7 +33,7 @@ export function PricingToggleSection({
     try {
       const response = await updateSalonShowPricing(enabled);
       if (!response.success) {
-        setError(response.message || "Failed to save pricing setting");
+        setError(apiMessage(response.message, "toasts.failedToSavePricingSetting"));
         return;
       }
       onChange(enabled);

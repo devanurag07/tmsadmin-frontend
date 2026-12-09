@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { AlertCircle, Check, ImagePlus, Loader2, Pencil, Plus, Trash2, Upload, X } from "lucide-react";
@@ -68,11 +69,6 @@ interface Draft {
 const ACCEPTED_TYPES = ["image/jpeg", "image/png", "image/jpg"];
 const MAX_FILES = 50;
 const PARALLEL_UPLOADS = 3;
-
-const PROMPT_EXAMPLE: Record<HairstyleGender, string> = {
-  female: "e.g. Give her a shoulder-length layered shag with curtain bangs.",
-  male: "e.g. Give him a classic side part with a mid skin fade.",
-};
 
 /** "wolf_cut-2.png" → "Wolf Cut 2" */
 function nameFromFile(file: File) {
@@ -347,6 +343,7 @@ function AddHairstylesDialog({
   onCreated: (created: CustomHairstyle[]) => void;
 }) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [drafts, setDrafts] = useState<Draft[]>([]);
   const [saving, setSaving] = useState(false);
   const [phase, setPhase] = useState<"uploading" | "saving" | null>(null);
@@ -436,7 +433,7 @@ function AddHairstylesDialog({
             updateDraft(key, { status: "uploaded", url });
           } catch (e) {
             failed++;
-            updateDraft(key, { status: "error", error: e instanceof Error ? e.message : "Upload failed" });
+            updateDraft(key, { status: "error", error: apiMessage(e instanceof Error ? e.message : null, "apiMessages.uploadFailed") });
           }
         }
       };
@@ -455,7 +452,7 @@ function AddHairstylesDialog({
       reset();
       onClose();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to save hairstyles");
+      toast.error(apiMessage(e instanceof Error ? e.message : null, "apiMessages.failedToSaveHairstyles"));
     } finally {
       setSaving(false);
       setPhase(null);
@@ -545,7 +542,7 @@ function AddHairstylesDialog({
                           <Textarea
                             id={`prompt-${d.key}`}
                             rows={2}
-                            placeholder={PROMPT_EXAMPLE[d.gender]}
+                            placeholder={d.gender === "male" ? t("customHairstylesManager.promptExampleMale") : t("customHairstylesManager.promptExampleFemale")}
                             value={d.prompt}
                             onChange={(e) => updateDraft(d.key, { prompt: e.target.value })}
                             disabled={saving}
@@ -620,6 +617,7 @@ function EditHairstyleDialog({
   upload: UploadImage;
 }) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [form, setForm] = useState<NewCustomHairstyle | null>(null);
   const [newImage, setNewImage] = useState<{ file: File; preview: string } | null>(null);
   const [saving, setSaving] = useState(false);
@@ -647,7 +645,7 @@ function EditHairstyleDialog({
       toast.success(t("toasts.hairstyleUpdated"));
       onClose();
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Failed to update hairstyle");
+      toast.error(apiMessage(e instanceof Error ? e.message : null, "toasts.failedToUpdateHairstyle"));
     } finally {
       setSaving(false);
     }
@@ -712,7 +710,7 @@ function EditHairstyleDialog({
                 <Textarea
                   id="edit-prompt"
                   rows={4}
-                  placeholder={PROMPT_EXAMPLE[form.gender]}
+                  placeholder={form.gender === "male" ? t("customHairstylesManager.promptExampleMale") : t("customHairstylesManager.promptExampleFemale")}
                   value={form.prompt}
                   onChange={(e) => setForm({ ...form, prompt: e.target.value })}
                   aria-invalid={promptMissing}

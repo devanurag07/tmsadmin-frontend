@@ -5,6 +5,7 @@
  *   node scripts/i18n-sync.mjs            # machine-translate missing keys and write them
  *   node scripts/i18n-sync.mjs --check    # exit 1 if any locale is missing keys (CI / lint)
  *   node scripts/i18n-sync.mjs --only hi,it
+ *   node scripts/i18n-sync.mjs --retranslate   # also redo values still identical to English
  *
  * Config (env): OPENAI_API_KEY (required to fill; read from .env.local, .env or ../../ADMIN---DJANGO/.env if unset), TRANSLATION_MODEL (default gpt-6-luna).
  * Locale list is read from the app's i18n config; messages dir is auto-detected
@@ -26,6 +27,7 @@ for (const f of [".env.local", ".env", "../../ADMIN---DJANGO/.env"]) {
 const root = process.cwd();
 const args = process.argv.slice(2);
 const CHECK = args.includes("--check");
+const RETRANSLATE = args.includes("--retranslate");
 const onlyArg = args[args.indexOf("--only") + 1];
 const ONLY = args.includes("--only") && onlyArg ? onlyArg.split(",") : null;
 const MODEL = process.env.TRANSLATION_MODEL || "gpt-6-luna";
@@ -70,13 +72,24 @@ function unflattenLike(source, flat, prefix = "") {
   return out;
 }
 
-async function translateBatch(entries, locale) {
+// Values still equal to English after a fill, other than placeholder/number/symbol-only strings.
+const untranslated = (v, enV) => v === enV && /\p{L}{2}/u.test(String(enV).replace(/\{[^}]*\}/g, "").replace(/\b(ms|min|px|AI|OK|VTO)\b/g, ""));
+
+async function translateBatch(entries, locale, strict = false) {
   const language = LANGUAGE_NAMES[locale] || locale;
   const prompt =
     `Translate the values of this JSON object from English into ${language} for the UI of a ` +
     `beauty salon / smart-mirror app. Return a JSON object with exactly the same keys. Keep ICU ` +
     `placeholders like {count} and {name}, ICU plural/select syntax, HTML tags, brand names, ` +
-    `numbers and emoji unchanged. Be concise and natural.\n\n` +
+    `numbers and emoji unchanged. Be concise and natural.` +
+    (strict
+      ? ` These values were previously left in English: every value MUST now be written in ${language}. ` +
+        `Do not keep English words or loanwords (e.g. "Home", "Report", "Taper Fade", "Makeup", "Email") when ` +
+        `${language} has its own word or a descriptive phrase; for hairstyle, fade, colour or technique names, ` +
+        `use the short term a ${language}-speaking stylist would say. Keep each value about as short as ` +
+        `the English (these are buttons and titles): at most one or two words longer, never a description.`
+      : "") +
+    `\n\n` +
     JSON.stringify(Object.fromEntries(entries), null, 1);
   const res = await fetch("https://api.openai.com/v1/responses", {
     method: "POST",
@@ -102,8 +115,18 @@ for (const locale of locales) {
   const file = path.join(dir, `${locale}.json`);
   const current = fs.existsSync(file) ? flatten(JSON.parse(fs.readFileSync(file, "utf8"))) : {};
   const missing = Object.entries(enFlat).filter(([k, v]) => typeof v === "string" && typeof current[k] !== "string");
+  const same = RETRANSLATE ? Object.entries(enFlat).filter(([k, v]) => typeof current[k] === "string" && untranslated(current[k], v)) : [];
   missingTotal += missing.length;
-  console.log(`${locale}: ${missing.length} missing of ${Object.keys(enFlat).length}`);
+  console.log(`${locale}: ${missing.length} missing of ${Object.keys(enFlat).length}` + (RETRANSLATE ? `, ${same.length} still in English` : ""));
+  if (!CHECK && same.length && process.env.OPENAI_API_KEY) {
+    for (let i = 0; i < same.length; i += BATCH) {
+      for (const [k, v] of await translateBatch(same.slice(i, i + BATCH), locale, true)) {
+        const tags = (x) => [...String(x).matchAll(/<\/?(\w+)>/g)].map((m) => m[0]).sort().join();
+        if (v && tags(v) === tags(enFlat[k])) current[k] = v;
+      }
+    }
+    if (!missing.length) fs.writeFileSync(file, JSON.stringify(unflattenLike(en, current), null, 2) + "\n");
+  }
   if (CHECK || missing.length === 0) continue;
   if (!process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY not found: set it in the shell, in this app\u0027s .env.local, or in ../../ADMIN---DJANGO/.env");
 

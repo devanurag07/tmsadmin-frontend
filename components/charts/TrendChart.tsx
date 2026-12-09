@@ -1,6 +1,8 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { localizeMonthLabel } from "@/lib/i18n/format-month";
+import { serviceLabel } from "@/lib/i18n/service-label";
 import {
   Area,
   AreaChart,
@@ -52,6 +54,7 @@ function TrendTooltip({
   label?: string;
 }) {
   const t = useTranslations();
+  const locale = useLocale();
   if (!active || !payload?.length) return null;
 
   const point = payload[0]?.payload;
@@ -60,7 +63,7 @@ function TrendTooltip({
   return (
     <div className="rounded-lg border bg-card shadow-sm p-2 text-xs">
       <p className="font-medium mb-1.5">
-        {label}
+        {localizeMonthLabel(label, locale)}
         {isProjected && (
           <span className="text-muted-foreground font-normal"> {t("trendChart.n30DayProjected")}</span>
         )}
@@ -75,10 +78,10 @@ function TrendTooltip({
               style={{ backgroundColor: entry.color }}
             />
             <span className="text-muted-foreground">{entry.name}:</span>
-            <span className="font-medium tabular-nums">{entry.value?.toLocaleString()}</span>
+            <span className="font-medium tabular-nums">{entry.value?.toLocaleString(locale)}</span>
             {isProjected && actualVal != null && (
               <span className="text-muted-foreground tabular-nums">
-                {t("trendChart.actualValue", { value: actualVal.toLocaleString() })}
+                {t("trendChart.actualValue", { value: actualVal.toLocaleString(locale) })}
               </span>
             )}
           </p>
@@ -98,6 +101,8 @@ export function TrendChart({
   chartKey,
   yDomain,
 }: TrendChartProps) {
+  const t = useTranslations();
+  const locale = useLocale();
   return (
     <div className="rounded-xl border bg-card p-6">
       <div className="mb-5">
@@ -124,6 +129,7 @@ export function TrendChart({
             <CartesianGrid strokeDasharray="3 3" className="stroke-muted/50" vertical={false} />
             <XAxis
               dataKey={xKey}
+              tickFormatter={(v) => localizeMonthLabel(v, locale)}
               tick={{ fontSize: 11 }}
               tickLine={false}
               axisLine={false}
@@ -144,7 +150,7 @@ export function TrendChart({
                 key={s.key}
                 type="monotone"
                 dataKey={s.key}
-                name={s.label ?? s.key}
+                name={serviceLabel(t, s.key, s.label)}
                 stroke={s.color}
                 strokeWidth={2}
                 fill={`url(#gradient-${s.key})`}

@@ -21,6 +21,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   getCurrentSalon,
@@ -119,6 +120,7 @@ const dummyProfileData: ProfileData = {
 
 const ProfilePage = () => {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const [profile, setProfile] = useState<ProfileData>(dummyProfileData);
   const [salonData, setSalonData] = useState<SalonData | null>(null);
   const [loadingSalonData, setLoadingSalonData] = useState(false);
@@ -209,7 +211,7 @@ const ProfilePage = () => {
         alert(t("toasts.salonInformationUpdatedSuccessfully"));
       } else {
         console.error("Failed to update salon:", response.message);
-        alert(t("toasts.updateSalonFailed", { message: response.message ?? "" }));
+        alert(t("toasts.updateSalonFailed", { message: apiMessage(response.message) }));
       }
     } catch (error) {
       console.error("Failed to update salon data:", error);
@@ -254,7 +256,7 @@ const ProfilePage = () => {
         setIsEditingSecurity(false);
         alert(t("toasts.passwordChangedSuccessfully"));
       } else {
-        alert(t("toasts.changePasswordFailed", { message: response.message ?? "" }));
+        alert(t("toasts.changePasswordFailed", { message: apiMessage(response.message) }));
       }
     } catch (error) {
       console.error("Failed to change password:", error);

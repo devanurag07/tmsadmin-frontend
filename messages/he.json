@@ -26,7 +26,10 @@
     "inactive": "לא פעיל",
     "delete": "מחיקה",
     "search": "חיפוש",
-    "language": "שפה"
+    "language": "שפה",
+    "notAvailable": "לא זמין",
+    "close": "סגירה",
+    "notifications": "התראות"
   },
   "login": {
     "title": "התחברות לסלון שלך",
@@ -151,7 +154,9 @@
     "data": "נתונים",
     "week": "שבוע",
     "ms": "ms",
-    "breakdownByPeriod": "פילוח מלא של בקשות API לפי תקופה {range, select, daily {יומית} weekly {שבועית} monthly {חודשית} other {{range}}}"
+    "breakdownByPeriod": "פילוח מלא של בקשות API לפי תקופה {range, select, daily {יומית} weekly {שבועית} monthly {חודשית} other {{range}}}",
+    "requests": "בקשות",
+    "weekN": "שבוע {n}"
   },
   "data": {
     "noResultsForThisSessionYet": "עדיין אין תוצאות עבור הפגישה הזו.",
@@ -270,7 +275,9 @@
     "price": "מחיר",
     "brand": "מותג",
     "name": "שם",
-    "id": "מזהה"
+    "id": "מזהה",
+    "image": "תמונה",
+    "description": "תיאור"
   },
   "products": {
     "manageYourTrymystyleSalonProductsWith": "נהלו את מוצרי הסלון של TryMyStyle באמצעות מיון, מסננים ובקרת מלאי.",
@@ -336,7 +343,12 @@
     "retry": "נסה שוב",
     "value": "ערך",
     "ready": "מוכן",
-    "to": "עד"
+    "to": "עד",
+    "presets": {
+      "1W": "1W",
+      "1M": "1M",
+      "3M": "3M"
+    }
   },
   "serviceFormDialog": {
     "eGKeratinTreatment": "למשל, טיפול קרטין",
@@ -379,7 +391,19 @@
     "image": "תמונה",
     "skin": "עור",
     "view": "הצגה",
-    "all": "הכול"
+    "all": "הכול",
+    "params": {
+      "Acne": "אקנה",
+      "Oiliness": "שומניות",
+      "Redness": "אדמומיות",
+      "Wrinkles": "קמטים",
+      "Pores": "נקבוביות",
+      "Pigmentation": "פיגמנטציה",
+      "SkinTexture": "מרקם העור",
+      "DarkCircles": "עיגולים כהים",
+      "Hydration": "לחות",
+      "Comedone": "קומדונים"
+    }
   },
   "usage": {
     "noDashboardDataAvailable": "אין נתוני לוח מחוונים זמינים",
@@ -406,11 +430,15 @@
     "shareOfSessions": "{pct} מהמפגשים · {count}",
     "sessionsCount": "{count} מפגשים",
     "avgPerHour": "ממוצע של {avg} לשעה ({pct})",
-    "sessionsInParens": "({count} מפגשים)"
+    "sessionsInParens": "({count} מפגשים)",
+    "eachSalonLocalTime": "לפי השעה המקומית של כל סלון",
+    "localTime": "שעה מקומית",
+    "ist": "IST"
   },
   "trendChart": {
     "n30DayProjected": "(תחזית ל-30 יום)",
-    "actualValue": "(בפועל: {value})"
+    "actualValue": "(בפועל: {value})",
+    "noDataYet": "עדיין אין נתונים"
   },
   "customHairstylesManager": {
     "uploading": "מעלה",
@@ -447,10 +475,14 @@
     "addCount": "{count, plural, one {הוספת תסרוקת אחת} other {הוספת # תסרוקות}}",
     "removePhotoN": "הסרת תמונה {n}",
     "confirmDelete": "למחוק את „{name}”? היא לא תוצג יותר במראה.",
-    "uploadFailed": "{count, plural, one {העלאת תמונה אחת נכשלה. הסירו אותה או נסו שוב.} other {העלאת # תמונות נכשלה. הסירו אותן או נסו שוב.}}"
+    "uploadFailed": "{count, plural, one {העלאת תמונה אחת נכשלה. הסירו אותה או נסו שוב.} other {העלאת # תמונות נכשלה. הסירו אותן או נסו שוב.}}",
+    "promptExampleFemale": "למשל: צרו עבורה תספורת שאג מדורגת עד הכתפיים עם פוני וילון.",
+    "promptExampleMale": "למשל: צרו עבורו שביל צד קלאסי עם דירוג עור בינוני."
   },
   "loadingState": {
-    "retry": "ניסיון חוזר"
+    "retry": "ניסיון חוזר",
+    "somethingWentWrong": "משהו השתבש",
+    "loading": "טוען..."
   },
   "loginForm": {
     "aure01": "AURE01"
@@ -458,10 +490,28 @@
   "dashboardFilters": {
     "period": "תקופה",
     "from": "מתאריך",
-    "to": "עד תאריך"
+    "to": "עד תאריך",
+    "presets": {
+      "today": "היום",
+      "week": "7 הימים האחרונים",
+      "month": "החודש",
+      "last_month": "החודש שעבר",
+      "overall": "הכול",
+      "custom": "מותאם אישית"
+    },
+    "describe": {
+      "overall": "הכול (כל התקופה)",
+      "today": "היום",
+      "week": "7 הימים האחרונים",
+      "month": "החודש ({month})",
+      "last_month": "החודש הקלנדרי הקודם ({month})",
+      "custom": "{start} – {end} ({days, plural, one {# יום} other {# ימים}})",
+      "customEmpty": "טווח תאריכים מותאם אישית"
+    }
   },
   "downloadReportButton": {
-    "generating": "יוצר…"
+    "generating": "יוצר…",
+    "downloadReport": "הורדת דוח"
   },
   "homepageCustomizationSection": {
     "customizeYourMirrorKioskHomepageFor": "התאימו אישית את דף הבית של עמדת המראה לחגיגות, לפסטיבלים או לעונות השנה. שנו את הודעת הפתיחה, את האיור ואת ערכת הצבעים.",
@@ -485,7 +535,11 @@
     "background": "רקע",
     "saving": "שומר...",
     "default": "ברירת מחדל",
-    "remove": "הסרה"
+    "remove": "הסרה",
+    "savedCustomization": "ההתאמה האישית של דף הבית נשמרה!",
+    "doodleUpdated": "תמונת השרבוט עודכנה!",
+    "doodleRemoved": "תמונת השרבוט הוסרה!",
+    "resetDone": "ההגדרות אופסו לברירת המחדל!"
   },
   "pricingToggleSection": {
     "whenOffTheMirrorKioskHides": "כשהאפשרות כבויה, עמדת המראה מסתירה את מחירי המוצרים בקטלוג, בהמלצות, בעגלה ובדוחות.",
@@ -511,7 +565,7 @@
     "uploadVideo": "העלאת סרטון",
     "removeVideo": "הסרת סרטון",
     "saving": "שומר...",
-    "progressMb": "{loaded} MB / {total} MB"
+    "progressMb": "{loaded} מ״ב / {total} מ״ב"
   },
   "serviceAnalysisSection": {
     "averageScorePerParameter": "ציון ממוצע לכל פרמטר",
@@ -534,7 +588,8 @@
     "servicesByUsage": "שירותים לפי שימוש",
     "serviceTrends": "מגמות שירות",
     "uniqueCustomers": "לקוחות ייחודיים לכל שירות · {range}",
-    "everyTryOn": "כל התנסות וירטואלית וניתוח לפי שירות · {range}"
+    "everyTryOn": "כל התנסות וירטואלית וניתוח לפי שירות · {range}",
+    "lastMonths": "{count, plural, one {בחודש האחרון} other {ב־# החודשים האחרונים}}"
   },
   "stylistConsultationsTable": {
     "uniqueCustomersAreMirrorSessionsOne": "לקוחות ייחודיים הם מפגשי מראה (מפגש אחד לכל תמונת לקוח). ייעוצים כוללים כל התנסות וירטואלית, ניתוח עור או ניתוח שיער במפגשים האלה.",
@@ -587,7 +642,8 @@
     "repeatUsers": "משתמשים חוזרים",
     "topBlush": "הסמקים הפופולריים ביותר",
     "newUsers": "משתמשים חדשים",
-    "sinceHistory": "מאז {since} · כל ההיסטוריה של הסלון · נתוני החודש הנוכחי מוצגים בקצב של 30 יום"
+    "sinceHistory": "מאז {since} · כל ההיסטוריה של הסלון · נתוני החודש הנוכחי מוצגים בקצב של 30 יום",
+    "avgPerCustomer": "ממוצע {value} / לקוחה"
   },
   "themeProvider": {
     "toggleTheme": "החלפת ערכת נושא"
@@ -653,5 +709,108 @@
     "changePasswordFailed": "שינוי הסיסמה נכשל: {message}",
     "youCanAddUpToTpl": "ניתן להוסיף עד {MAX_FILES} תסרוקות בבת אחת",
     "addedTpl": "{count, plural, one {# תסרוקת} other {# תסרוקות}} נוספו"
+  },
+  "apiMessages": {
+    "createdProductSuccessfully": "המוצר נוצר בהצלחה",
+    "failed": "הפעולה נכשלה",
+    "failedToChangePassword": "שינוי הסיסמה נכשל",
+    "failedToFetchHairResults": "טעינת תוצאות השיער נכשלה",
+    "failedToFetchMirrorApiResults": "טעינת תוצאות ה־API של המראה נכשלה",
+    "failedToFetchMirrorResults": "טעינת תוצאות המראה נכשלה",
+    "failedToFetchSalonDashboard": "טעינת לוח הבקרה של הסלון נכשלה",
+    "failedToFetchSalonData": "טעינת נתוני הסלון נכשלה",
+    "failedToFetchSalonSessions": "טעינת הפגישות של הסלון נכשלה",
+    "failedToFetchSessions": "טעינת הפגישות נכשלה",
+    "failedToFetchSkinResults": "טעינת תוצאות העור נכשלה",
+    "failedToGenerateReport": "יצירת הדוח נכשלה",
+    "failedToGenerateReportToken": "יצירת אסימון הדוח נכשלה",
+    "failedToGetUploadUrl": "קבלת כתובת ההעלאה נכשלה",
+    "failedToLoadDashboard": "טעינת לוח הבקרה נכשלה",
+    "failedToLoadStylists": "טעינת אנשי הצוות נכשלה",
+    "failedToRemoveDoodleImage": "הסרת תמונת השרבוט נכשלה",
+    "failedToRemoveStylist": "הסרת איש הצוות נכשלה",
+    "failedToReset": "האיפוס נכשל",
+    "failedToSaveCustomization": "שמירת ההתאמה האישית נכשלה",
+    "failedToSaveDoodleImage": "שמירת התמונה נכשלה",
+    "failedToSaveHairstyles": "שמירת התסרוקות נכשלה",
+    "failedToSavePricingSetting": "שמירת הגדרת התמחור נכשלה",
+    "failedToSaveScreensaverVideo": "שמירת סרטון שומר המסך נכשלה",
+    "failedToSaveStylistSetting": "שמירת הגדרת הסטייליסט/ית נכשלה",
+    "failedToUpdateHairstyle": "עדכון התסרוקת נכשל",
+    "failedToUpdateHomepageCustomization": "עדכון ההתאמה האישית של דף הבית נכשל",
+    "failedToUpdatePricingSetting": "עדכון הגדרת התמחור נכשל",
+    "failedToUpdateSalonData": "עדכון נתוני הסלון נכשל",
+    "failedToUpdateScreensaverVideo": "עדכון סרטון שומר המסך נכשל",
+    "failedToUpdateStylistSetting": "עדכון הגדרת הסטייליסט/ית נכשל",
+    "failedToUploadDoodleImage": "העלאת התמונה נכשלה",
+    "fetchedCategoriesSuccessfully": "הקטגוריות נטענו בהצלחה",
+    "imageUploadFailed": "העלאת התמונה נכשלה",
+    "imageUploadedSuccessfully": "התמונה הועלתה בהצלחה",
+    "invalidEmailOrPassword": "כתובת אימייל או סיסמה שגויה",
+    "invalidFileTypeOnlyJpgPngAndJpeg": "סוג הקובץ אינו תקין. ניתן להעלות קובצי jpg, png או jpeg בלבד.",
+    "invalidFileTypeOnlyMp4AndWebmAre": "סוג הקובץ אינו תקין. ניתן להעלות קובצי mp4 או webm בלבד.",
+    "productDeletedSuccessfully": "המוצר נמחק בהצלחה",
+    "somethingWentWrong": "משהו השתבש",
+    "somethingWentWrongX": "משהו השתבש.",
+    "stylistRemoved": "הסטייליסט/ית הוסר/ה",
+    "success": "הפעולה הצליחה",
+    "uploadFailed": "ההעלאה נכשלה",
+    "uploadTimedOutWhileProcessingOnTheServer": "ההעלאה נכשלה עקב חריגה מזמן הטיפול בשרת. נסו סרטון קצר יותר או נסו שוב.",
+    "videoMustBe200mbOrSmaller": "גודל הסרטון חייב להיות 200MB לכל היותר.",
+    "videoUploadFailed": "העלאת הסרטון נכשלה",
+    "videoUploadedSuccessfully": "הסרטון הועלה בהצלחה",
+    "generic": "משהו השתבש. נסו שוב.",
+    "failedToAddStylist": "הוספת הסטייליסט/ית נכשלה",
+    "failedToRenameStylist": "שינוי שם הסטייליסט/ית נכשל"
+  },
+  "serviceLabels": {
+    "hairstyle": "תסרוקת",
+    "haircolor": "צבע שיער",
+    "beard": "זקן",
+    "makeup": "התנסות באיפור",
+    "bridal": "איפור כלות",
+    "clothing": "ביגוד",
+    "vto": "VTO",
+    "skin": "ניתוח עור",
+    "hair": "ניתוח שיער",
+    "total": "סה״כ"
+  },
+  "vtoResult": {
+    "hairstyle": "תסרוקת",
+    "haircolor": "צבע שיער",
+    "beard": "זקן",
+    "makeup": "איפור",
+    "bridal": "כלות",
+    "clothing": "ביגוד",
+    "lipstick": "שפתון",
+    "blush": "סומק",
+    "eyeshadow": "צללית"
+  },
+  "metrics": {
+    "acne": "אקנה",
+    "oiliness": "שומניות",
+    "redness": "אדמומיות",
+    "wrinkles": "קמטים",
+    "pores": "נקבוביות",
+    "pigmentation": "פיגמנטציה",
+    "skin_texture": "מרקם העור",
+    "dark_circles": "עיגולים כהים",
+    "hydration": "לחות",
+    "comedone": "קומדונים",
+    "hair_density": "צפיפות השיער",
+    "scalp_redness": "אדמומיות בקרקפת",
+    "hair_thinning": "דלילות השיער",
+    "hair_texture": "מרקם השיער",
+    "shaft_thickness": "עובי סיב השערה",
+    "scalp_texture": "מרקם הקרקפת",
+    "dandruff": "קשקשים",
+    "hair_thickness": "עובי השיער",
+    "scalp_health": "בריאות הקרקפת",
+    "frizz": "שיער מקורזל",
+    "split_ends": "קצוות מפוצלים",
+    "hair_fall": "נשירת שיער",
+    "hair_damage": "נזק לשיער",
+    "shine": "ברק",
+    "volume": "נפח"
   }
 }

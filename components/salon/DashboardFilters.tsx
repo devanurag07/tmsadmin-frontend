@@ -55,7 +55,7 @@ export function DashboardFilters({
             <SelectContent>
               {DATE_RANGE_OPTIONS.map((opt) => (
                 <SelectItem key={opt.value} value={opt.value}>
-                  {opt.label}
+                  {t(`dashboardFilters.presets.${opt.value}`)}
                 </SelectItem>
               ))}
             </SelectContent>

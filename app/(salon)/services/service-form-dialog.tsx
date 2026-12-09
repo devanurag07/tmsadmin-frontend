@@ -45,6 +45,7 @@ import {
 } from "@/lib/api/services/services_api";
 import { upload_product_image } from "@/lib/api/products/upload_image";
 import { useTranslations } from "next-intl";
+import { useApiMessage } from "@/lib/i18n/use-api-message";
 
 const CREATE = "__create__";
 
@@ -94,6 +95,7 @@ export function ServiceFormDialog({
   onSaved,
 }: ServiceFormDialogProps) {
   const t = useTranslations();
+  const apiMessage = useApiMessage();
   const isEdit = Boolean(service);
   const [saving, setSaving] = useState(false);
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
@@ -129,7 +131,7 @@ export function ServiceFormDialog({
     if (fileInputRef.current) fileInputRef.current.value = "";
 
     if (!result.success || !result.data) {
-      toast.error(result.message || "Image upload failed");
+      toast.error(apiMessage(result.message, "apiMessages.imageUploadFailed"));
       return;
     }
     form.setValue("image", encodeURI(result.data));

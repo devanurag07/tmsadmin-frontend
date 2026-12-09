@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { serviceLabel } from "@/lib/i18n/service-label";
 import { useMemo, useState } from "react";
 import {
   CartesianGrid,
@@ -155,10 +156,10 @@ export function PeakHoursChart({
 
   const timezoneNote =
     peakHours.timezones.length > 1
-      ? "each salon's local time"
+      ? t("peakHoursChart.eachSalonLocalTime")
       : peakHours.timezones[0] === "Asia/Kolkata"
-        ? "IST"
-        : (peakHours.timezones[0] ?? "local time");
+        ? t("peakHoursChart.ist")
+        : (peakHours.timezones[0] ?? t("peakHoursChart.localTime"));
 
   return (
     <div className="rounded-xl border bg-card p-6">
@@ -274,7 +275,7 @@ export function PeakHoursChart({
                       key={svc}
                       type="monotone"
                       dataKey={PCT_PREFIX + svc}
-                      name={SERVICE_SERIES[svc]?.label ?? svc}
+                      name={serviceLabel(t, svc, SERVICE_SERIES[svc]?.label)}
                       stroke={SERVICE_SERIES[svc]?.color ?? "#94a3b8"}
                       strokeWidth={1.5}
                       strokeDasharray="4 3"
