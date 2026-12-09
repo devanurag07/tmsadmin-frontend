@@ -69,9 +69,15 @@ export function vtoResultValue(r: MirrorApiResult, t?: Translate): string {
  * "Haircolour - Ash Blonde". Falls back to just the service when there is no name.
  * Pass next-intl's `t` to get the service and makeup type in the current language.
  */
-export function vtoResultLabel(r: MirrorApiResult, t?: Translate): string {
+export function vtoResultLabel(
+  r: MirrorApiResult,
+  t?: Translate,
+  /** Display translator for the catalogue name (see useTranslatedTexts). */
+  tr?: (text: string) => string
+): string {
   const kind = vtoResultService(r);
   const service = t ? t(`vtoResult.${kind}` as never) : VTO_RESULT_SERVICE_LABELS[kind];
-  const value = vtoResultValue(r, t);
+  const raw = vtoResultValue(r, t);
+  const value = raw && tr ? tr(raw) : raw;
   return value ? `${service} - ${value}` : service;
 }

@@ -24,6 +24,7 @@ import {
   vtoResultService,
   vtoResultValue,
 } from "@/lib/analytics/vtoResultLabel";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 import { Activity, CheckCircle, Clock } from "lucide-react";
 
 type SortOrder = "newest" | "oldest";
@@ -146,6 +147,9 @@ export default function ResultsPage() {
       return (at - bt) * dir;
     });
   }, [dateFilteredResults, sortOrder, service, serviceValue, t]);
+
+  // Style / colour / garment names are catalogue data: translate what is shown, filter on the source.
+  const tr = useTranslatedTexts(dateFilteredResults.map((r) => vtoResultValue(r, t)));
 
   if (loading) {
     return (
@@ -271,7 +275,7 @@ export default function ResultsPage() {
               </SelectItem>
               {valueOptions.map(([v, count]) => (
                 <SelectItem key={v} value={v}>
-                  {v} ({count})
+                  {tr(v)} ({count})
                 </SelectItem>
               ))}
             </SelectContent>
@@ -309,7 +313,7 @@ export default function ResultsPage() {
       ) : (
         <div className="grid gap-4 grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
           {filteredAndSortedResults.map((result) => {
-            const label = vtoResultLabel(result, t);
+            const label = vtoResultLabel(result, t, tr);
             return (
               <div
                 key={result.id}

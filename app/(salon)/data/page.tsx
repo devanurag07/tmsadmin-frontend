@@ -32,7 +32,8 @@ import {
   Users,
 } from "lucide-react";
 import { getSalonSessions, SalonSession } from "@/lib/api/salon/sessions_api";
-import { vtoResultLabel } from "@/lib/analytics/vtoResultLabel";
+import { vtoResultLabel, vtoResultValue } from "@/lib/analytics/vtoResultLabel";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 import { useLocale, useTranslations } from "next-intl";
 import { useApiMessage } from "@/lib/i18n/use-api-message";
 
@@ -88,6 +89,9 @@ const DataPage = () => {
     );
     return { customers, imagesProcessed };
   }, [sessions]);
+
+  // Catalogue names in result labels: translated for display (search still matches the source).
+  const tr = useTranslatedTexts(sessions.flatMap((s) => s.results.map((r) => vtoResultValue(r, t))));
 
   const filteredSessions = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -323,7 +327,7 @@ const DataPage = () => {
                                       // eslint-disable-next-line @next/next/no-img-element
                                       <img
                                         src={result.output_url}
-                                        alt={vtoResultLabel(result, t)}
+                                        alt={vtoResultLabel(result, t, tr)}
                                         className="w-full h-full object-cover"
                                       />
                                     ) : (
@@ -334,7 +338,7 @@ const DataPage = () => {
                                   <div className="flex-1 min-w-0 space-y-2">
                                     <div className="flex items-start justify-between gap-2">
                                       <div className="text-sm font-medium line-clamp-2">
-                                        {vtoResultLabel(result, t)}
+                                        {vtoResultLabel(result, t, tr)}
                                       </div>
                                       <div className="flex items-center gap-1 text-xs text-muted-foreground shrink-0">
                                         <Star className="h-3.5 w-3.5 text-yellow-500" />

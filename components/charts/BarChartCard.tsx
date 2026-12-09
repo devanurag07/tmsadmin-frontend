@@ -1,5 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 
 import type { ReactNode } from "react";
 import {
@@ -51,6 +52,8 @@ export function BarChartCard({
   emptyMessage,
 }: BarChartCardProps) {
   const t = useTranslations();
+  // Names are catalogue data from the API (styles, colours, shades): translated for display only.
+  const tr = useTranslatedTexts(data.map((d) => d.name));
   const xTicks = niceXTicks(Math.max(0, ...data.map((d) => d.count)));
   const xMax = xTicks[xTicks.length - 1] ?? 1;
   const plotHeight = Math.max(data.length * ROW_HEIGHT, ROW_HEIGHT);
@@ -83,9 +86,9 @@ export function BarChartCard({
                     key={row.name}
                     className="flex items-center whitespace-nowrap text-left text-[11px] leading-tight text-foreground"
                     style={{ height: ROW_HEIGHT }}
-                    title={row.name}
+                    title={tr(row.name)}
                   >
-                    {row.name}
+                    {tr(row.name)}
                   </li>
                 ))}
               </ul>
@@ -127,6 +130,7 @@ export function BarChartCard({
                         fontSize: 12,
                       }}
                       cursor={{ fill: "hsl(var(--muted))", opacity: 0.4 }}
+                      labelFormatter={(label) => tr(String(label))}
                     />
                     <Bar
                       dataKey="count"
@@ -148,7 +152,7 @@ export function BarChartCard({
                 aria-hidden
               >
                 <span className="invisible block whitespace-nowrap text-[11px] leading-tight">
-                  {data.reduce((a, b) => (a.length >= b.name.length ? a : b.name), "")}
+                  {data.map((d) => tr(d.name)).reduce((a, b) => (a.length >= b.length ? a : b), "")}
                 </span>
               </div>
               <div className="relative h-5 min-w-0 flex-1">
