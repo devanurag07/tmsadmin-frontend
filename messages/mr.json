@@ -812,5 +812,9 @@
     "hair_damage": "केसांचे नुकसान",
     "shine": "चमक",
     "volume": "केसांचा घनदाटपणा"
+  },
+  "meta": {
+    "title": "TryMyStyle प्रशासक",
+    "description": "TryMyStyle सलून प्रशासन डॅशबोर्ड"
   }
 }

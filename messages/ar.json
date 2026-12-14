@@ -812,5 +812,9 @@
     "hair_damage": "تلف الشعر",
     "shine": "اللمعان",
     "volume": "كثافة الشعر"
+  },
+  "meta": {
+    "title": "إدارة TryMyStyle",
+    "description": "لوحة إدارة صالون TryMyStyle"
   }
 }

@@ -39,6 +39,7 @@ import Image from "next/image";
 import { upload_logo_image } from "@/lib/api/products/upload_image";
 import { ScreensaverVideoSection } from "@/components/salon/ScreensaverVideoSection";
 import { PricingToggleSection } from "@/components/salon/PricingToggleSection";
+import { PhoneCountrySection } from "@/components/salon/PhoneCountrySection";
 import { StylistsSection } from "@/components/salon/StylistsSection";
 import { HomepageCustomizationSection } from "@/components/salon/HomepageCustomizationSection";
 
@@ -397,6 +398,19 @@ const ProfilePage = () => {
         onChange={(enabled) =>
           setSalonData((prev) =>
             prev ? { ...prev, show_pricing: enabled } : prev
+          )
+        }
+        disabled={loadingSalonData || !salonData}
+      />
+
+      <PhoneCountrySection
+        value={salonData?.phone_country ?? ""}
+        effective={salonData?.effective_phone_country}
+        onChange={(saved) =>
+          setSalonData((prev) =>
+            prev
+              ? { ...prev, phone_country: saved.phone_country, effective_phone_country: saved.effective_phone_country }
+              : prev
           )
         }
         disabled={loadingSalonData || !salonData}

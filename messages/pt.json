@@ -812,5 +812,9 @@
     "hair_damage": "Danos ao cabelo",
     "shine": "Brilho",
     "volume": "Volume"
+  },
+  "meta": {
+    "title": "Administração do TryMyStyle",
+    "description": "Painel de administração do salão TryMyStyle"
   }
 }

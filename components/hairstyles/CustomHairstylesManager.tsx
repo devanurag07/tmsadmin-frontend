@@ -262,7 +262,7 @@ export function CustomHairstylesManager({ api, upload }: { api: CustomHairstyles
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={h.image} alt={h.name} className={cn("h-full w-full object-cover object-top", !h.is_active && "opacity-40")} />
                 <Badge variant="secondary" className="absolute left-2 top-2 capitalize">
-                  {h.gender}
+                  {t.has(`services.${h.gender}` as never) ? t(`services.${h.gender}` as never) : h.gender}
                 </Badge>
                 {!h.is_active && (
                   <Badge variant="outline" className="absolute right-2 top-2 bg-background">

@@ -812,5 +812,9 @@
     "hair_damage": "头发受损",
     "shine": "光泽度",
     "volume": "蓬松度"
+  },
+  "meta": {
+    "title": "TryMyStyle 管理后台",
+    "description": "TryMyStyle 美容沙龙管理面板"
   }
 }

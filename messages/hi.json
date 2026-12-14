@@ -812,5 +812,9 @@
     "hair_damage": "बालों की क्षति",
     "shine": "चमक",
     "volume": "बालों का घनापन"
+  },
+  "meta": {
+    "title": "TryMyStyle एडमिन",
+    "description": "TryMyStyle सैलून प्रबंधन डैशबोर्ड"
   }
 }

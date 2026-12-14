@@ -812,5 +812,9 @@
     "hair_damage": "முடிச் சேதம்",
     "shine": "பளபளப்பு",
     "volume": "கூந்தல் பருமன்"
+  },
+  "meta": {
+    "title": "TryMyStyle நிர்வாகம்",
+    "description": "TryMyStyle சலூன் நிர்வாகக் கட்டுப்பாட்டுப் பலகை"
   }
 }

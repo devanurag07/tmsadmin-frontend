@@ -812,5 +812,9 @@
     "hair_damage": "Φθορά μαλλιών",
     "shine": "Λάμψη",
     "volume": "Όγκος"
+  },
+  "meta": {
+    "title": "Διαχείριση TryMyStyle",
+    "description": "Πίνακας διαχείρισης του ινστιτούτου ομορφιάς TryMyStyle"
   }
 }

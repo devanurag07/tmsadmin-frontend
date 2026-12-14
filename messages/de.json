@@ -812,5 +812,9 @@
     "hair_damage": "Haarschäden",
     "shine": "Glanz",
     "volume": "Volumen"
+  },
+  "meta": {
+    "title": "TryMyStyle Admin",
+    "description": "TryMyStyle Salon-Verwaltungsdashboard"
   }
 }

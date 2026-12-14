@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,7 @@ export function DownloadReportButton({
   label,
 }: DownloadReportButtonProps) {
   const t = useTranslations();
+  const locale = useLocale();
   const apiMessage = useApiMessage();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -57,7 +58,7 @@ export function DownloadReportButton({
 
       const { id, token } = res.data;
       const url =
-        kind === "skin" ? skinReportPdfUrl(id, token) : hairReportPdfUrl(id, token);
+        kind === "skin" ? skinReportPdfUrl(id, token, locale) : hairReportPdfUrl(id, token, locale);
       triggerDownload(url, kind === "skin" ? "skin-report.pdf" : "hair-report.pdf");
 
       // Puppeteer PDF generation on FLUX commonly takes 15–40s; keep the

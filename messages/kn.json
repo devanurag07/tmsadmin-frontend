@@ -812,5 +812,9 @@
     "hair_damage": "ಕೂದಲಿನ ಹಾನಿ",
     "shine": "ಹೊಳಪು",
     "volume": "ಕೂದಲಿನ ಭರಿತತೆ"
+  },
+  "meta": {
+    "title": "TryMyStyle ನಿರ್ವಹಣೆ",
+    "description": "TryMyStyle ಸಲೂನ್ ನಿರ್ವಹಣಾ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್"
   }
 }

@@ -812,5 +812,9 @@
     "hair_damage": "נזק לשיער",
     "shine": "ברק",
     "volume": "נפח"
+  },
+  "meta": {
+    "title": "TryMyStyle ניהול",
+    "description": "לוח ניהול הסלון של TryMyStyle"
   }
 }

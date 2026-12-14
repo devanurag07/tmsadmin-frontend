@@ -29,12 +29,15 @@ function resolveFluxReportAppUrl(): string {
 
 export const FLUX_REPORT_APP_URL = resolveFluxReportAppUrl();
 
-export function skinReportPdfUrl(resultId: number, token: string): string {
-  return `${resolveFluxReportAppUrl()}/api/report/${resultId}/pdf?token=${encodeURIComponent(token)}`;
+/** `lang` renders the PDF in that language (the report app falls back to English if unsupported). */
+export function skinReportPdfUrl(resultId: number, token: string, lang?: string): string {
+  const langParam = lang ? `&lang=${encodeURIComponent(lang)}` : "";
+  return `${resolveFluxReportAppUrl()}/api/report/${resultId}/pdf?token=${encodeURIComponent(token)}${langParam}`;
 }
 
-export function hairReportPdfUrl(resultId: number, token: string): string {
-  return `${resolveFluxReportAppUrl()}/api/hair-report/${resultId}/pdf?token=${encodeURIComponent(token)}`;
+export function hairReportPdfUrl(resultId: number, token: string, lang?: string): string {
+  const langParam = lang ? `&lang=${encodeURIComponent(lang)}` : "";
+  return `${resolveFluxReportAppUrl()}/api/hair-report/${resultId}/pdf?token=${encodeURIComponent(token)}${langParam}`;
 }
 
 /** Trigger a same-tab-free download via a hidden anchor, matching the

@@ -8,6 +8,7 @@
     "hairstyles": "Custom Hairstyles",
     "skinAnalysis": "Skin Analysis",
     "hairAnalysis": "Hair Analysis",
+    "colorHarmony": "Colour Harmony",
     "profile": "Profile"
   },
   "shell": {
@@ -812,5 +813,64 @@
     "hair_damage": "Hair damage",
     "shine": "Shine",
     "volume": "Volume"
+  },
+  "meta": {
+    "title": "TryMyStyle Admin",
+    "description": "TryMyStyle Salon Administration Dashboard"
+  },
+  "phoneCountrySection": {
+    "title": "Customer phone country",
+    "description": "Country code customers see first when they enter their phone number to download a report from the QR code. They can still pick another.",
+    "automatic": "Automatic: {country}",
+    "saveFailed": "Could not save. Please try again."
+  },
+  "colorHarmony": {
+    "title": "Colour Harmony",
+    "subtitle": "Armocromia (seasonal colour analysis) results from the smart mirror",
+    "notEnabled": "Colour harmony is not enabled for this salon. Contact TryMyStyle to turn it on.",
+    "failedToLoad": "Failed to load colour harmony results",
+    "loading": "Loading…",
+    "totalAnalyses": "Total analyses",
+    "inSelectedPeriod": "In the selected period",
+    "topSeason": "Most common season",
+    "topUndertone": "Most common undertone",
+    "nCustomers": "{count, plural, one {# customer} other {# customers}}",
+    "womenMen": "Women / Men",
+    "customers": "Customers",
+    "seasonBreakdown": "Seasons",
+    "filters": "Filters",
+    "search": "Search",
+    "searchPlaceholder": "Name, e-mail, phone, season…",
+    "season": "Season",
+    "allSeasons": "All seasons",
+    "fromDate": "From date",
+    "toDate": "To date",
+    "results": "Results",
+    "resultsDescription": "Latest colour harmony analyses, newest first",
+    "noResults": "No results match your filters",
+    "anonymous": "Anonymous customer",
+    "viewDetails": "View details",
+    "details": "Colour harmony details",
+    "close": "Close",
+    "undertone": "Undertone",
+    "contrast": "Contrast",
+    "eyeColour": "Eye colour",
+    "hairColour": "Natural hair colour",
+    "gender": "Gender",
+    "woman": "Woman",
+    "man": "Man",
+    "palette": "Recommended palette",
+    "combinations": "Outfit combinations",
+    "hairColourRecs": "Recommended hair colours",
+    "makeupRecs": "Recommended make-up",
+    "lip": "Lips",
+    "eye": "Eyes",
+    "blush": "Blush",
+    "undertones": {
+      "warm": "Warm",
+      "cool": "Cool",
+      "neutral": "Neutral",
+      "olive": "Olive"
+    }
   }
 }

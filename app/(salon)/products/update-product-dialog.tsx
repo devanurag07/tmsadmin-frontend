@@ -1,6 +1,7 @@
 "use client"
 
 import { useTranslations } from "next-intl";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 import { useApiMessage } from "@/lib/i18n/use-api-message";
 import { Dispatch, SetStateAction, useEffect, useState } from "react"
 import { useForm } from "react-hook-form"
@@ -67,6 +68,8 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
   const apiMessage = useApiMessage();
     const [loading, setLoading] = useState(false)
     const [categories, setCategories] = useState<ProductCategory[]>();
+    // Platform catalogue names: translated for display, the form still saves ids.
+    const tr = useTranslatedTexts((categories ?? []).flatMap((c) => [c.name, ...c.sub_categories.map((s) => s.name)]));
     const [selectedCategory, setSelectedCategory] = useState<ProductCategory>();
     const [imageFile, setImageFile] = useState<File | null>(null);
     const [imagePreview, setImagePreview] = useState<string | null>(product?.image || null);
@@ -356,7 +359,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                             </FormControl>
                                             <SelectContent>
                                                 {categories?.map((category) => {
-                                                    return <SelectItem value={category.id.toString()} key={category.id}>{category.name}</SelectItem>
+                                                    return <SelectItem value={category.id.toString()} key={category.id}>{tr(category.name)}</SelectItem>
                                                 })}
                                             </SelectContent>
                                         </Select>
@@ -380,7 +383,7 @@ export function UpdateProductDialog({ open, setOpen, onProductUpdated, product }
                                         </FormControl>
                                         <SelectContent>
                                             {selectedCategory?.sub_categories.map((category) => {
-                                                return <SelectItem value={category.id.toString()} key={category.id}>{category.name}</SelectItem>
+                                                return <SelectItem value={category.id.toString()} key={category.id}>{tr(category.name)}</SelectItem>
                                             })}
                                         </SelectContent>
                                     </Select>

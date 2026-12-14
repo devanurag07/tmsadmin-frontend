@@ -176,7 +176,7 @@ const SkinAnalysisPage = () => {
   // AI analysis text comes from the API in English: translated for display (search uses the source).
   const tr = useTranslatedTexts([
     ...filtered.flatMap((r) => (r.result?.skin_analysis ?? []).map((m) => m.analysis)),
-    ...(selected?.result?.skin_analysis ?? []).map((m) => m.analysis),
+    ...(selected?.result?.skin_analysis ?? []).flatMap((m) => [m.analysis, m.suggestions]),
   ]);
 
   const metricAverage = (name: ParamKey): string => {
@@ -595,7 +595,7 @@ const SkinAnalysisPage = () => {
                         </div>
                         <div className="text-sm">{tr(m.analysis)}</div>
                         <div className="text-xs text-muted-foreground mt-1">
-                          {m.suggestions}
+                          {tr(m.suggestions)}
                         </div>
                       </div>
                     );

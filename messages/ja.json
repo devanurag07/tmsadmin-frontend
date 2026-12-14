@@ -812,5 +812,9 @@
     "hair_damage": "髪のダメージ",
     "shine": "ツヤ",
     "volume": "ボリューム"
+  },
+  "meta": {
+    "title": "TryMyStyle 管理画面",
+    "description": "TryMyStyle サロン管理ダッシュボード"
   }
 }

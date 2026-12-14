@@ -11,12 +11,16 @@ export interface SalonData {
     logo_image: string;
     screensaver_video?: string;
     show_pricing?: boolean;
+    phone_country?: string;
+    effective_phone_country?: string;
     show_hairstylists?: boolean;
     homepage_welcome_text?: string;
     homepage_doodle_image?: string;
     theme_primary_color?: string;
     theme_bg_color?: string;
     theme_accent_color?: string;
+    // Service flags (superadmin only)
+    color_harmony_enabled?: boolean;
 }
 
 // Update salon data interface
@@ -265,4 +269,19 @@ export const updateSalonShowStylists = async (
         message: "Failed to update stylist setting",
         data: null,
     };
+};
+
+/** Country the QR report form's phone field opens on. "" = automatic (salon state/city, else India). */
+export const updateSalonPhoneCountry = async (
+    phoneCountry: string
+): Promise<ApiResponse<SalonData | null>> => {
+    try {
+        const response = await api.post("/salon/current", { phone_country: phoneCountry });
+        if (response.status === 200) {
+            return { success: true, status: response.status, message: response.data.message, data: response.data.data };
+        }
+    } catch (error) {
+        console.log(error);
+    }
+    return { success: false, status: 400, message: "Failed to update phone country", data: null };
 };

@@ -2,7 +2,8 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { X, Activity, Camera, FileImage, Users, User, Scissors, ShoppingCart, Menu, Sparkles, Wand2 } from "lucide-react";
+import { X, Activity, Camera, FileImage, Users, User, Scissors, ShoppingCart, Menu, Sparkles, Wand2, Palette } from "lucide-react";
+import { getCurrentSalon } from "@/lib/api/salon/salon_api";
 import logoWhite from "@/assets/logo/logo_white.webp";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
@@ -19,6 +20,8 @@ const navigation: { key: TranslationKey; href: string; icon: typeof Activity }[]
   { key: "nav.hairstyles", href: "/hairstyles", icon: Wand2 },
   { key: "nav.skinAnalysis", href: "/skin-analysis", icon: Users },
   { key: "nav.hairAnalysis", href: "/hair-analysis", icon: Scissors },
+  // Shown only when superadmin enabled Colour harmony for the salon (see `colorHarmony` below).
+  { key: "nav.colorHarmony", href: "/color-harmony", icon: Palette },
   { key: "nav.profile", href: "/profile", icon: User },
 ];
 
@@ -42,6 +45,13 @@ export default function SalonLayout({
     }
     setAuthChecked(true);
   }, [router]);
+
+  // Colour harmony is a per-salon add-on (Salon.color_harmony_enabled, set by superadmin).
+  const [colorHarmony, setColorHarmony] = useState(false);
+  useEffect(() => {
+    if (!authChecked) return;
+    getCurrentSalon().then((res) => setColorHarmony(!!res.data?.color_harmony_enabled));
+  }, [authChecked]);
 
   if (!authChecked) return null;
 
@@ -84,7 +94,7 @@ export default function SalonLayout({
 
           {/* Navigation */}
           <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-            {navigation.map((item) => {
+            {navigation.filter((item) => colorHarmony || item.href !== "/color-harmony").map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link

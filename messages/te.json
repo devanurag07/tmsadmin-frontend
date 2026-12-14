@@ -812,5 +812,9 @@
     "hair_damage": "జుట్టు దెబ్బతినడం",
     "shine": "మెరుపు",
     "volume": "జుట్టు ఒత్తు"
+  },
+  "meta": {
+    "title": "TryMyStyle అడ్మిన్",
+    "description": "TryMyStyle సెలూన్ నిర్వహణ డాష్‌బోర్డ్"
   }
 }

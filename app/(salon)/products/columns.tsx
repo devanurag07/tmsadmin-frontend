@@ -239,7 +239,12 @@ export const getProductColumns = ({
                 )
             },
             cell: ({ row }) => (
-                <div className="capitalize">{row.getValue("gender")}</div>
+                <div className="capitalize">
+                    {(() => {
+                        const g = String(row.getValue("gender") ?? "").toLowerCase()
+                        return t.has(`services.${g}` as never) ? t(`services.${g}` as never) : String(row.getValue("gender") ?? "")
+                    })()}
+                </div>
             ),
             enableSorting: true,
         },

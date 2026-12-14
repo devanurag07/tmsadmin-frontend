@@ -8,6 +8,7 @@
     "hairstyles": "Acconciature personalizzate",
     "skinAnalysis": "Analisi della pelle",
     "hairAnalysis": "Analisi dei capelli",
+    "colorHarmony": "Armocromia",
     "profile": "Profilo"
   },
   "shell": {
@@ -812,5 +813,58 @@
     "hair_damage": "Danni ai capelli",
     "shine": "Lucentezza",
     "volume": "Volume"
+  },
+  "meta": {
+    "title": "Amministrazione TryMyStyle",
+    "description": "Dashboard di amministrazione del salone TryMyStyle"
+  },
+  "colorHarmony": {
+    "title": "Armocromia",
+    "subtitle": "Risultati dell'analisi armocromatica dello specchio smart",
+    "notEnabled": "L'armocromia non è attiva per questo salone. Contatta TryMyStyle per attivarla.",
+    "failedToLoad": "Impossibile caricare i risultati di armocromia",
+    "loading": "Caricamento…",
+    "totalAnalyses": "Analisi totali",
+    "inSelectedPeriod": "Nel periodo selezionato",
+    "topSeason": "Stagione più frequente",
+    "topUndertone": "Sottotono più frequente",
+    "nCustomers": "{count, plural, one {# cliente} other {# clienti}}",
+    "womenMen": "Donne / Uomini",
+    "customers": "Clienti",
+    "seasonBreakdown": "Stagioni",
+    "filters": "Filtri",
+    "search": "Cerca",
+    "searchPlaceholder": "Nome, e-mail, telefono, stagione…",
+    "season": "Stagione",
+    "allSeasons": "Tutte le stagioni",
+    "fromDate": "Dalla data",
+    "toDate": "Alla data",
+    "results": "Risultati",
+    "resultsDescription": "Ultime analisi di armocromia, dalla più recente",
+    "noResults": "Nessun risultato corrisponde ai filtri",
+    "anonymous": "Cliente anonimo",
+    "viewDetails": "Vedi dettagli",
+    "details": "Dettagli armocromia",
+    "close": "Chiudi",
+    "undertone": "Sottotono",
+    "contrast": "Contrasto",
+    "eyeColour": "Colore occhi",
+    "hairColour": "Colore naturale capelli",
+    "gender": "Genere",
+    "woman": "Donna",
+    "man": "Uomo",
+    "palette": "Palette consigliata",
+    "combinations": "Abbinamenti outfit",
+    "hairColourRecs": "Colori capelli consigliati",
+    "makeupRecs": "Make-up consigliato",
+    "lip": "Labbra",
+    "eye": "Occhi",
+    "blush": "Blush",
+    "undertones": {
+      "warm": "Caldo",
+      "cool": "Freddo",
+      "neutral": "Neutro",
+      "olive": "Olivastro"
+    }
   }
 }

@@ -45,6 +45,7 @@ import {
 } from "@/lib/api/services/services_api";
 import { upload_product_image } from "@/lib/api/products/upload_image";
 import { useTranslations } from "next-intl";
+import { useTranslatedTexts } from "@/lib/i18n/use-translated-texts";
 import { useApiMessage } from "@/lib/i18n/use-api-message";
 
 const CREATE = "__create__";
@@ -99,6 +100,8 @@ export function ServiceFormDialog({
   const isEdit = Boolean(service);
   const [saving, setSaving] = useState(false);
   const [categories, setCategories] = useState<ServiceCategory[]>([]);
+  // Platform catalogue names: translated for display, the form still saves ids.
+  const tr = useTranslatedTexts(categories.flatMap((c) => [c.name, ...c.sub_categories.map((s) => s.name)]));
   const [imageUploading, setImageUploading] = useState(false);
   const [imageUploadProgress, setImageUploadProgress] = useState(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -312,7 +315,7 @@ export function ServiceFormDialog({
                       <SelectContent>
                         {categories.map((c) => (
                           <SelectItem key={c.id} value={String(c.id)}>
-                            {c.name}
+                            {tr(c.name)}
                           </SelectItem>
                         ))}
                         <SelectItem value={CREATE}>
@@ -349,7 +352,7 @@ export function ServiceFormDialog({
                       <SelectContent>
                         {selectedCategory?.sub_categories.map((sub) => (
                           <SelectItem key={sub.id} value={String(sub.id)}>
-                            {sub.name}
+                            {tr(sub.name)}
                           </SelectItem>
                         ))}
                         <SelectItem value={CREATE}>
