@@ -11,8 +11,13 @@ export interface SkinMetric {
 export interface SkinResultRecord {
     id: number;
     image: string;
+    /** Microscopic close-ups; cheek_bridge_image holds the forehead shot. */
+    cheek_bridge_image?: string | null;
+    nose_image?: string | null;
+    side_cheek_image?: string | null;
     result: {
         skin_analysis: SkinMetric[];
+        close_up_images?: Record<string, string | null>;
     };
     created_at: string;
     salon: number;
@@ -122,3 +127,16 @@ export const exportSkinResults = async (): Promise<void> => {
 };
 
 
+
+/** Microscopic close-ups of a skin result, in capture order (forehead, nose, side cheek). */
+export const skinCloseUps = (r: SkinResultRecord): { key: string; url: string }[] => {
+    const fromResult = r.result?.close_up_images ?? {};
+    const candidates: [string, string | null | undefined][] = [
+        ["forehead", r.cheek_bridge_image ?? fromResult.forehead],
+        ["nose", r.nose_image ?? fromResult.nose],
+        ["side_cheek", r.side_cheek_image ?? fromResult.side_cheek],
+    ];
+    return candidates
+        .filter((c): c is [string, string] => !!c[1])
+        .map(([key, url]) => ({ key, url }));
+};

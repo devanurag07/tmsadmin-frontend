@@ -38,6 +38,9 @@ export interface SalonSession {
     session_time: string | null; // seconds as string
     created_at: string;
     closed_at: string | null;
+    /** From the skin/hair report form of the same session, if the customer filled it. */
+    customer_name?: string | null;
+    customer_phone?: string | null;
 }
 
 export const getSalonSessions = async (): Promise<ApiResponse<SalonSession[] | null>> => {

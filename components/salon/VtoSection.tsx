@@ -64,6 +64,19 @@ function TopBeardAndMakeup({ vto }: { vto: VtoAnalytics }) {
         emptyMessage={t("vtoSection.noEyeshadowTrialsYet")}
       />
       <BarChartCard
+        title={t("vtoSection.topEyeliner")}
+        description={t("vtoSection.rankedByColourMostTriedStyle")}
+        data={(byType?.eyeliner ?? []).map((h) => ({ name: h.name, count: h.count }))}
+        color="#334155"
+        emptyMessage={t("vtoSection.noEyelinerTrialsYet")}
+      />
+      <BarChartCard
+        title={t("vtoSection.topEyeLenses")}
+        data={chartRows(byType?.lenses)}
+        color="#0ea5e9"
+        emptyMessage={t("vtoSection.noEyeLensTrialsYet")}
+      />
+      <BarChartCard
         title={t("vtoSection.topBridalLooks")}
         data={chartRows(byType?.bridal)}
         color="#c026d3"

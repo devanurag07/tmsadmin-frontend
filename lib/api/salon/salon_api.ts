@@ -20,6 +20,8 @@ export interface SalonData {
     theme_bg_color?: string;
     theme_accent_color?: string;
     // Service flags (superadmin only)
+    skin_analysis_enabled?: boolean;
+    hair_analysis_enabled?: boolean;
     color_harmony_enabled?: boolean;
 }
 

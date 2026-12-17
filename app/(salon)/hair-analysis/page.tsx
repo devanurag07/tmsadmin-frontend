@@ -48,6 +48,10 @@ import {
 } from "@/lib/api/mirror/mirror_api";
 import { SalonAnalysisOverview } from "@/components/salon/SalonAnalysisOverview";
 import { DownloadReportButton } from "@/components/salon/DownloadReportButton";
+import { AnalysisImageStrip, MicroscopicImagesGrid } from "@/components/salon/AnalysisImageStrip";
+
+const hairCloseUps = (r: HairResultRecord) =>
+  (r.result?.microscopic_images ?? []).filter((m) => !!m?.url);
 
 type ParamKey =
   | "hair_density"
@@ -414,15 +418,8 @@ const HairAnalysisPage = () => {
                 {filtered.map((r) => (
                   <Card key={r.id}>
                     <CardContent className="space-y-4 p-4">
-                      <div className="flex gap-3">
-                        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-md bg-muted">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={r.image}
-                            alt=""
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
+                      <div className="flex flex-wrap gap-3">
+                        <AnalysisImageStrip image={r.image} closeUps={hairCloseUps(r)} alt="" />
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="truncate font-medium leading-snug">
                             {r.name || t("common.notAvailable")}
@@ -489,7 +486,7 @@ const HairAnalysisPage = () => {
                 <Table className="min-w-[680px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[200px]">{t("hairAnalysis.image")}</TableHead>
+                      <TableHead className="w-[240px]">{t("hairAnalysis.image")}</TableHead>
                       <TableHead>{t("hairAnalysis.customerInfo")}</TableHead>
                       <TableHead>{t("hairAnalysis.topMetrics")}</TableHead>
                       <TableHead className="text-right">{t("hairAnalysis.actions")}</TableHead>
@@ -499,14 +496,11 @@ const HairAnalysisPage = () => {
                     {filtered.map((r) => (
                       <TableRow key={r.id}>
                         <TableCell>
-                          <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-md bg-muted">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={r.image}
-                              alt={t("hairAnalysis.hair")}
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
+                          <AnalysisImageStrip
+                            image={r.image}
+                            closeUps={hairCloseUps(r)}
+                            alt={t("hairAnalysis.hair")}
+                          />
                           <div className="mt-2 text-xs text-muted-foreground">
                             {new Date(r.created_at).toLocaleString(locale)}
                           </div>
@@ -610,6 +604,7 @@ const HairAnalysisPage = () => {
                 <div className="mt-3 text-xs text-muted-foreground">
                   {t("hairAnalysis.captured")} {new Date(selected.created_at).toLocaleString(locale)}
                 </div>
+                <MicroscopicImagesGrid closeUps={hairCloseUps(selected)} />
                 {selected.result?.weekly_routine && (
                   <div className="mt-4">
                     <h3 className="font-semibold mb-2">{t("hairAnalysis.weeklyRoutine")}</h3>

@@ -20,10 +20,22 @@ const navigation: { key: TranslationKey; href: string; icon: typeof Activity }[]
   { key: "nav.hairstyles", href: "/hairstyles", icon: Wand2 },
   { key: "nav.skinAnalysis", href: "/skin-analysis", icon: Users },
   { key: "nav.hairAnalysis", href: "/hair-analysis", icon: Scissors },
-  // Shown only when superadmin enabled Colour harmony for the salon (see `colorHarmony` below).
+  // Gated items (see GATED) show only when superadmin enabled the service for the salon.
   { key: "nav.colorHarmony", href: "/color-harmony", icon: Palette },
   { key: "nav.profile", href: "/profile", icon: User },
 ];
+
+type ServiceFlags = { skin: boolean; hair: boolean; colorHarmony: boolean };
+
+/** Pages that depend on a service the superadmin can switch off for the salon.
+ * Products and services only feed skin/hair analysis recommendations. */
+const GATED: Record<string, (f: ServiceFlags) => boolean> = {
+  "/skin-analysis": (f) => f.skin,
+  "/hair-analysis": (f) => f.hair,
+  "/products": (f) => f.skin || f.hair,
+  "/services": (f) => f.skin || f.hair,
+  "/color-harmony": (f) => f.colorHarmony,
+};
 
 export default function SalonLayout({
   children,
@@ -46,12 +58,29 @@ export default function SalonLayout({
     setAuthChecked(true);
   }, [router]);
 
-  // Colour harmony is a per-salon add-on (Salon.color_harmony_enabled, set by superadmin).
-  const [colorHarmony, setColorHarmony] = useState(false);
+  // Per-salon service flags, set by superadmin. Gated pages stay hidden until they load.
+  const [flags, setFlags] = useState<ServiceFlags | null>(null);
   useEffect(() => {
     if (!authChecked) return;
-    getCurrentSalon().then((res) => setColorHarmony(!!res.data?.color_harmony_enabled));
+    getCurrentSalon().then((res) => {
+      const salon = res.data;
+      setFlags({
+        skin: salon?.skin_analysis_enabled ?? true,
+        hair: salon?.hair_analysis_enabled ?? true,
+        colorHarmony: !!salon?.color_harmony_enabled,
+      });
+    });
   }, [authChecked]);
+
+  const isAllowed = (href: string) => {
+    const gate = GATED[href];
+    return !gate || (flags !== null && gate(flags));
+  };
+
+  // Opening a disabled page by URL goes back to the dashboard.
+  useEffect(() => {
+    if (flags && GATED[pathname] && !GATED[pathname](flags)) router.replace("/usage");
+  }, [flags, pathname, router]);
 
   if (!authChecked) return null;
 
@@ -94,7 +123,7 @@ export default function SalonLayout({
 
           {/* Navigation */}
           <nav className="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-            {navigation.filter((item) => colorHarmony || item.href !== "/color-harmony").map((item) => {
+            {navigation.filter((item) => isAllowed(item.href)).map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link

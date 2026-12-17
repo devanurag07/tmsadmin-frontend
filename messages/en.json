@@ -81,7 +81,7 @@
     "imagesHint": "Try-on images generated",
     "sessions": "Customers",
     "sessionsDesc": "Filter, search, and expand a customer to view their results",
-    "searchPlaceholder": "Search customer #, style…",
+    "searchPlaceholder": "Search customer name, phone, #, style…",
     "newest": "Newest first",
     "oldest": "Oldest first",
     "clear": "Clear",
@@ -644,7 +644,12 @@
     "topBlush": "Top Blush",
     "newUsers": "New users",
     "sinceHistory": "Since {since} · full salon history · current month projected to a 30-day pace",
-    "avgPerCustomer": "avg {value} / customer"
+    "avgPerCustomer": "avg {value} / customer",
+    "topEyeliner": "Top Eyeliner",
+    "topEyeLenses": "Top Eye Lenses",
+    "rankedByColourMostTriedStyle": "Ranked by colour · most-tried style shown",
+    "noEyelinerTrialsYet": "No eyeliner trials yet",
+    "noEyeLensTrialsYet": "No eye lens trials yet"
   },
   "themeProvider": {
     "toggleTheme": "Toggle theme"
@@ -871,6 +876,19 @@
       "cool": "Cool",
       "neutral": "Neutral",
       "olive": "Olive"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "Microscopic images",
+    "noMicroscopicImages": "No microscopic images were saved for this analysis.",
+    "regions": {
+      "forehead": "Forehead",
+      "nose": "Nose",
+      "sideCheek": "Side Cheek",
+      "frontal": "Frontal",
+      "occipital": "Occipital",
+      "parietal": "Parietal",
+      "temporal": "Temporal"
     }
   }
 }

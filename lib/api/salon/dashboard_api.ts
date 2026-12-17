@@ -75,6 +75,9 @@ export interface VtoAnalytics {
     lipstick: NameCount[];
     blush: NameCount[];
     eyeshadow: NameCount[];
+    /** Ranked by shade; name reads "Shade · most-tried style". */
+    eyeliner?: NameCount[];
+    lenses?: NameCount[];
     combo: NameCount[];
     bridal: NameCount[];
   };

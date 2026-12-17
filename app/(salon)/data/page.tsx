@@ -109,6 +109,8 @@ const DataPage = () => {
     const matchesQuery = (s: SalonSession) => {
       if (!q) return true;
       if (String(s.id).includes(q)) return true;
+      if (s.customer_name?.toLowerCase().includes(q)) return true;
+      if (s.customer_phone?.replace(/\s+/g, "").includes(q.replace(/\s+/g, ""))) return true;
       if (s.results.some((r) => r.request_id.toLowerCase().includes(q)))
         return true;
       if (s.results.some((r) => vtoResultLabel(r, t).toLowerCase().includes(q)))
@@ -281,8 +283,14 @@ const DataPage = () => {
                           <div className="min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
                               <span className="font-semibold">
-                                {t("vto.customer")} #{session.id}
+                                {session.customer_name?.trim() ||
+                                  `${t("vto.customer")} #${session.id}`}
                               </span>
+                              {session.customer_phone && (
+                                <span className="text-sm text-muted-foreground">
+                                  {session.customer_phone}
+                                </span>
+                              )}
                               <Badge variant="secondary">
                                 {session.results.length} {t("vto.results")}
                               </Badge>

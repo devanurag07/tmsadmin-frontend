@@ -34,6 +34,8 @@ export interface HairResultRecord {
     result: {
         hair_attributes: HairAttribute[];
         weekly_routine: string[];
+        /** Scalp close-ups (frontal, occipital, parietal, temporal); absent on older results. */
+        microscopic_images?: { key: string; label?: string; url: string }[];
     };
     created_at: string;
     salon: number;

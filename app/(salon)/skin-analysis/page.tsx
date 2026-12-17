@@ -45,7 +45,9 @@ import {
   getSkinResults,
   SkinMetric,
   SkinResultRecord,
+  skinCloseUps,
 } from "@/lib/api/skin/skin_results_api";
+import { AnalysisImageStrip, MicroscopicImagesGrid } from "@/components/salon/AnalysisImageStrip";
 import { SalonAnalysisOverview } from "@/components/salon/SalonAnalysisOverview";
 import { DownloadReportButton } from "@/components/salon/DownloadReportButton";
 
@@ -404,15 +406,8 @@ const SkinAnalysisPage = () => {
                 {filtered.map((r) => (
                   <Card key={r.id}>
                     <CardContent className="space-y-4 p-4">
-                      <div className="flex gap-3">
-                        <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-md bg-muted">
-                          {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img
-                            src={r.image}
-                            alt=""
-                            className="h-full w-full object-cover"
-                          />
-                        </div>
+                      <div className="flex flex-wrap gap-3">
+                        <AnalysisImageStrip image={r.image} closeUps={skinCloseUps(r)} alt="" />
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                             {t("skinAnalysis.captured")}
@@ -471,7 +466,7 @@ const SkinAnalysisPage = () => {
                 <Table className="min-w-[640px]">
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[200px]">{t("skinAnalysis.image")}</TableHead>
+                      <TableHead className="w-[240px]">{t("skinAnalysis.image")}</TableHead>
                       <TableHead>{t("skinAnalysis.topMetrics")}</TableHead>
                       <TableHead className="text-right">{t("skinAnalysis.actions")}</TableHead>
                     </TableRow>
@@ -480,14 +475,11 @@ const SkinAnalysisPage = () => {
                     {filtered.map((r) => (
                       <TableRow key={r.id}>
                         <TableCell>
-                          <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-md bg-muted">
-                            {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img
-                              src={r.image}
-                              alt={t("skinAnalysis.skin")}
-                              className="h-full w-full object-cover"
-                            />
-                          </div>
+                          <AnalysisImageStrip
+                            image={r.image}
+                            closeUps={skinCloseUps(r)}
+                            alt={t("skinAnalysis.skin")}
+                          />
                           <div className="mt-2 text-xs text-muted-foreground">
                             {new Date(r.created_at).toLocaleString(locale)}
                           </div>
@@ -573,6 +565,7 @@ const SkinAnalysisPage = () => {
                 <div className="mt-3 text-xs text-muted-foreground">
                   {t("skinAnalysis.captured")} {new Date(selected.created_at).toLocaleString(locale)}
                 </div>
+                <MicroscopicImagesGrid closeUps={skinCloseUps(selected)} />
               </div>
               <div>
                 <div className="space-y-3">
