@@ -77,7 +77,7 @@
     "subtitle": "Browse each customer's try-on results and ratings",
     "customers": "Number of Customers",
     "customersHint": "Customers with at least one try-on",
-    "images": "Number of Images Processed",
+    "images": "Try-ons",
     "imagesHint": "Try-on images generated",
     "sessions": "Customers",
     "sessionsDesc": "Filter, search, and expand a customer to view their results",
@@ -90,7 +90,25 @@
     "loading": "Loading customers…",
     "customer": "Customer",
     "results": "results",
-    "started": "Started"
+    "started": "Started",
+    "baseImage": "Base photo",
+    "perCustomer": "Try-ons per customer",
+    "perCustomerHint": "Average across customers",
+    "contacts": "Contacts captured",
+    "contactsHint": "Left a name or phone on a report",
+    "allServices": "All",
+    "nTryOns": "{count, plural, one {# try-on} other {# try-ons}}",
+    "showing": "Showing {shown} of {total} customers",
+    "showMore": "Show more",
+    "before": "Before",
+    "after": "After",
+    "previous": "Previous",
+    "next": "Next",
+    "firstTryOn": "1st try-on",
+    "notBasePhoto": "First try-on (not the base photo)",
+    "notBasePhotoHint": "Not the base photo: the customer's original photo wasn't saved for this session, so the first try-on is shown instead.",
+    "matchedContact": "Matched by time",
+    "matchedContactHint": "Taken from a skin or hair report filled in while this session was running. It wasn't linked to the session, so it is likely but not certain to be this customer."
   },
   "services": {
     "title": "Service Catalog",
@@ -168,7 +186,7 @@
   "hairAnalysis": {
     "searchFilterByParameterAndDate": "Search, filter by parameter and date, and sort",
     "resultsAndInsightsFromAiHair": "Results and insights from AI hair analysis",
-    "searchMetricsAnalysisSuggestions": "Search metrics, analysis, suggestions…",
+    "searchMetricsAnalysisSuggestions": "Search name, phone, metric, analysis…",
     "noResultsMatchYourFilters": "No results match your filters.",
     "latestHairAnalysisResults": "Latest hair analysis results",
     "loadingHairAnalysis": "Loading hair analysis…",
@@ -213,7 +231,9 @@
     "image": "Image",
     "view": "View",
     "hair": "Hair",
-    "all": "All"
+    "all": "All",
+    "unnamedCustomer": "Walk-in customer",
+    "overall": "Overall score"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -358,7 +378,7 @@
   "skinAnalysis": {
     "searchFilterByParameterAndDate": "Search, filter by parameter and date, and sort",
     "resultsAndInsightsFromAiSkin": "Results and insights from AI skin analysis",
-    "searchMetricsAnalysisSuggestions": "Search metrics, analysis, suggestions…",
+    "searchMetricsAnalysisSuggestions": "Search name, phone, metric, analysis…",
     "noResultsMatchYourFilters": "No results match your filters.",
     "latestSkinAnalysisResults": "Latest skin analysis results",
     "loadingSkinAnalysis": "Loading skin analysis…",
@@ -404,7 +424,9 @@
       "DarkCircles": "Dark Circles",
       "Hydration": "Hydration",
       "Comedone": "Comedone"
-    }
+    },
+    "unnamedCustomer": "Walk-in customer",
+    "overall": "Overall score"
   },
   "usage": {
     "noDashboardDataAvailable": "No dashboard data available",

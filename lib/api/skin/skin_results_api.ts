@@ -10,6 +10,9 @@ export interface SkinMetric {
 
 export interface SkinResultRecord {
     id: number;
+    /** Entered on the report form; null until the customer fills it. */
+    name?: string | null;
+    phone_number?: string | null;
     image: string;
     /** Microscopic close-ups; cheek_bridge_image holds the forehead shot. */
     cheek_bridge_image?: string | null;

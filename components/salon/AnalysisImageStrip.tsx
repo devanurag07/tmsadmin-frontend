@@ -42,14 +42,14 @@ export function AnalysisImageStrip({
   const regionLabel = useRegionLabel();
   return (
     <div className="flex items-center gap-2">
-      <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md bg-muted">
+      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-muted ring-1 ring-border">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={image} alt={alt} className="h-full w-full object-cover" />
       </div>
       {closeUps.length > 0 && (
         <>
           <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-          <div className="grid shrink-0 grid-cols-2 gap-1">
+          <div className="flex shrink-0 gap-1">
             {closeUps.map((c) => (
               <a
                 key={c.key}
@@ -57,7 +57,8 @@ export function AnalysisImageStrip({
                 target="_blank"
                 rel="noreferrer"
                 title={regionLabel(c.key)}
-                className="block h-11 w-11 overflow-hidden rounded bg-muted"
+                onClick={(e) => e.stopPropagation()}
+                className="block h-12 w-12 overflow-hidden rounded-md bg-muted ring-1 ring-border transition hover:ring-2 hover:ring-primary"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

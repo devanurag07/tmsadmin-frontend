@@ -14,14 +14,6 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
@@ -142,7 +134,9 @@ const HairAnalysisPage = () => {
     const result = records.filter((r) => {
       const hairAttributes = r?.result?.hair_attributes || [];
       const inText = term
-        ? hairAttributes.some(
+        ? (r.name ?? "").toLowerCase().includes(term) ||
+          (r.phone_number ?? "").includes(term) ||
+          hairAttributes.some(
           (m) =>
             m.attribute.toLowerCase().includes(term) ||
             m.analysis.toLowerCase().includes(term) ||
@@ -413,159 +407,99 @@ const HairAnalysisPage = () => {
               {t("hairAnalysis.noResultsMatchYourFilters")}
             </p>
           ) : (
-            <>
-              <div className="space-y-3 md:hidden">
-                {filtered.map((r) => (
-                  <Card key={r.id}>
-                    <CardContent className="space-y-4 p-4">
-                      <div className="flex flex-wrap gap-3">
-                        <AnalysisImageStrip image={r.image} closeUps={hairCloseUps(r)} alt="" />
-                        <div className="min-w-0 flex-1 space-y-1">
-                          <div className="truncate font-medium leading-snug">
-                            {r.name || t("common.notAvailable")}
-                          </div>
-                          <div className="truncate text-sm text-muted-foreground">
-                            {r.phone_number || t("common.notAvailable")}
-                          </div>
-                          <div className="text-xs text-muted-foreground">
-                            {new Date(r.created_at).toLocaleString(locale)}
-                          </div>
-                        </div>
+            <div className="divide-y rounded-lg border">
+              {filtered.map((r) => {
+                const metrics = r.result?.hair_attributes ?? [];
+                const overall = metrics.length
+                  ? Math.round(metrics.reduce((a, m) => a + m.score, 0) / metrics.length)
+                  : null;
+                return (
+                  <div
+                    key={r.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelected(r)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelected(r);
+                      }
+                    }}
+                    className="flex cursor-pointer flex-col gap-4 p-4 outline-none transition-colors hover:bg-muted/40 focus-visible:bg-muted/40 lg:flex-row lg:items-center"
+                  >
+                    <div className="shrink-0">
+                      <AnalysisImageStrip
+                        image={r.image}
+                        closeUps={hairCloseUps(r)}
+                        alt={t("hairAnalysis.hair")}
+                      />
+                    </div>
+
+                    <div className="min-w-0 flex-1 space-y-3">
+                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                        <span className="font-semibold">
+                          {r.name?.trim() || t("hairAnalysis.unnamedCustomer")}
+                        </span>
+                        {r.phone_number && (
+                          <span className="text-sm text-muted-foreground">{r.phone_number}</span>
+                        )}
+                        <span className="text-xs text-muted-foreground">
+                          {new Date(r.created_at).toLocaleString(locale)}
+                        </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        {(r.result?.hair_attributes || [])
-                          .slice(0, 4)
-                          .map((m: HairAttribute) => {
-                            const status = getParameterStatus(m.score);
-                            const Icon = status.icon;
-                            return (
-                              <div
-                                key={m.attribute}
-                                className="rounded-md border p-2"
-                              >
-                                <div className="flex items-center justify-between gap-1">
-                                  <span className="truncate text-[11px] font-medium leading-tight">
-                                    {formatAttributeName(m.attribute)}
-                                  </span>
-                                  <Icon
-                                    className={`h-3.5 w-3.5 shrink-0 ${status.color.replace(
-                                      "bg-",
-                                      "text-"
-                                    )}`}
-                                  />
-                                </div>
-                                <div className="font-mono text-xs">{m.score}</div>
-                                <div className="line-clamp-2 text-[11px] text-muted-foreground">
-                                  {tr(m.analysis)}
-                                </div>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3 xl:grid-cols-4">
+                        {metrics.map((m: HairAttribute) => {
+                          const status = getParameterStatus(m.score);
+                          return (
+                            <div key={m.attribute} className="min-w-0" title={tr(m.analysis)}>
+                              <div className="flex items-center justify-between gap-2 text-xs">
+                                <span className="truncate text-muted-foreground">
+                                  {formatAttributeName(m.attribute)}
+                                </span>
+                                <span className="font-semibold tabular-nums">{m.score}</span>
                               </div>
-                            );
-                          })}
-                      </div>
-                      <div className="flex flex-col gap-2 sm:flex-row">
-                        <Button
-                          variant="outline"
-                          size="lg"
-                          className="h-11 w-full touch-manipulation"
-                          onClick={() => setSelected(r)}
-                        >
-                          <Eye className="mr-2 h-4 w-4" /> {t("hairAnalysis.viewDetails")}
-                        </Button>
-                        <DownloadReportButton
-                          kind="hair"
-                          resultId={r.id}
-                          size="lg"
-                          className="w-full"
-                        />
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-              <div className="-mx-1 hidden max-w-[100vw] min-w-0 overflow-x-auto overscroll-x-contain px-1 pb-1 touch-pan-x md:block">
-                <Table className="min-w-[680px]">
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="w-[240px]">{t("hairAnalysis.image")}</TableHead>
-                      <TableHead>{t("hairAnalysis.customerInfo")}</TableHead>
-                      <TableHead>{t("hairAnalysis.topMetrics")}</TableHead>
-                      <TableHead className="text-right">{t("hairAnalysis.actions")}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filtered.map((r) => (
-                      <TableRow key={r.id}>
-                        <TableCell>
-                          <AnalysisImageStrip
-                            image={r.image}
-                            closeUps={hairCloseUps(r)}
-                            alt={t("hairAnalysis.hair")}
-                          />
-                          <div className="mt-2 text-xs text-muted-foreground">
-                            {new Date(r.created_at).toLocaleString(locale)}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="space-y-1">
-                            <div className="font-medium">{r.name || t("common.notAvailable")}</div>
-                            <div className="text-sm text-muted-foreground">
-                              {r.phone_number || t("common.notAvailable")}
+                              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
+                                <div
+                                  className={`h-full rounded-full ${status.color}`}
+                                  style={{ width: `${Math.max(0, Math.min(100, m.score))}%` }}
+                                />
+                              </div>
                             </div>
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          <div className="grid gap-2 md:grid-cols-2">
-                            {(r.result?.hair_attributes || [])
-                              .slice(0, 4)
-                              .map((m: HairAttribute) => {
-                                const status = getParameterStatus(m.score);
-                                const Icon = status.icon;
-                                return (
-                                  <div
-                                    key={m.attribute}
-                                    className="rounded-md border p-2"
-                                  >
-                                    <div className="flex items-center justify-between">
-                                      <div className="font-medium">
-                                        {formatAttributeName(m.attribute)}
-                                      </div>
-                                      <div className="flex items-center gap-1 text-sm">
-                                        <Icon
-                                          className={`h-3.5 w-3.5 ${status.color.replace(
-                                            "bg-",
-                                            "text-"
-                                          )}`}
-                                        />
-                                        {m.score}
-                                      </div>
-                                    </div>
-                                    <div className="line-clamp-2 text-xs text-muted-foreground">
-                                      {tr(m.analysis)}
-                                    </div>
-                                  </div>
-                                );
-                              })}
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex flex-col items-end gap-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="w-full sm:w-auto"
-                              onClick={() => setSelected(r)}
-                            >
-                              <Eye className="mr-2 h-4 w-4" /> {t("hairAnalysis.view")}
-                            </Button>
-                            <DownloadReportButton kind="hair" resultId={r.id} />
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div
+                      className="flex shrink-0 items-center gap-2 lg:flex-col lg:items-stretch"
+                      onClick={(e) => e.stopPropagation()}
+                      onKeyDown={(e) => e.stopPropagation()}
+                    >
+                      {overall !== null && (
+                        <div className="mr-auto flex items-center gap-2 lg:mr-0 lg:justify-center">
+                          <span
+                            className={`inline-flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white ${getParameterStatus(overall).color}`}
+                          >
+                            {overall}
+                          </span>
+                          <span className="text-xs text-muted-foreground lg:hidden">
+                            {t("hairAnalysis.overall")}
+                          </span>
+                        </div>
+                      )}
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setSelected(r)}
+                      >
+                        <Eye className="mr-2 h-4 w-4" /> {t("hairAnalysis.view")}
+                      </Button>
+                      <DownloadReportButton kind="hair" resultId={r.id} />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           )}
         </CardContent>
       </Card>

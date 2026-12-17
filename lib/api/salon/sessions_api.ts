@@ -41,6 +41,10 @@ export interface SalonSession {
     /** From the skin/hair report form of the same session, if the customer filled it. */
     customer_name?: string | null;
     customer_phone?: string | null;
+    /** "linked": report from this session; "matched": a report found by time (likely, not certain). */
+    customer_contact_source?: "linked" | "matched" | null;
+    /** Customer photo of the session (first try-on, else a skin/hair analysis photo). */
+    customer_image?: string | null;
 }
 
 export const getSalonSessions = async (): Promise<ApiResponse<SalonSession[] | null>> => {
