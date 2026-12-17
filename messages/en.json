@@ -104,11 +104,9 @@
     "after": "After",
     "previous": "Previous",
     "next": "Next",
-    "firstTryOn": "1st try-on",
-    "notBasePhoto": "First try-on (not the base photo)",
-    "notBasePhotoHint": "Not the base photo: the customer's original photo wasn't saved for this session, so the first try-on is shown instead.",
     "matchedContact": "Matched by time",
-    "matchedContactHint": "Taken from a skin or hair report filled in while this session was running. It wasn't linked to the session, so it is likely but not certain to be this customer."
+    "matchedContactHint": "Taken from a skin or hair report filled in while this session was running. It wasn't linked to the session, so it is likely but not certain to be this customer.",
+    "noBasePhoto": "No base photo saved for this session"
   },
   "services": {
     "title": "Service Catalog",

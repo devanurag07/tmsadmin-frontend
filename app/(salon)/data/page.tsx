@@ -85,16 +85,6 @@ const MAX_THUMBS = 5;
 const average = (values: number[]): number | null =>
   values.length ? values.reduce((a, b) => a + b, 0) / values.length : null;
 
-/** Base photo of the session; without one (older sessions), the first try-on
- * image, flagged so the UI can say it isn't the customer's original photo. */
-const baseImageOf = (s: SalonSession): { src: string | null; isFallback: boolean } => {
-  if (s.customer_image) return { src: s.customer_image, isFallback: false };
-  const first = [...s.results]
-    .filter((r) => r.output_url)
-    .sort((a, b) => new Date(a.created_at).getTime() - new Date(b.created_at).getTime())[0];
-  return { src: first?.output_url ?? null, isFallback: !!first };
-};
-
 const resultRating = (r: ApiResult) => average(r.ratings.map((x) => x.rating));
 
 /** Image that falls back to a placeholder icon when its URL fails to load. */
@@ -415,7 +405,6 @@ const DataPage = () => {
               ([, n]) => n > 0
             );
             const name = session.customer_name?.trim();
-            const baseImage = baseImageOf(session);
 
             return (
               <Card key={session.id} className="overflow-hidden">
@@ -427,24 +416,19 @@ const DataPage = () => {
                 >
                   <div className="flex min-w-0 flex-1 items-center gap-4">
                     <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-muted ring-2 ring-primary/30">
-                      {baseImage.src ? (
+                      {session.customer_image ? (
                         <SafeImg
-                          src={baseImage.src}
-                          alt={baseImage.isFallback ? t("vto.notBasePhoto") : t("vto.baseImage")}
+                          src={session.customer_image}
+                          alt={t("vto.baseImage")}
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center">
-                          <Users className="h-6 w-6 text-muted-foreground" />
-                        </div>
-                      )}
-                      {baseImage.isFallback && (
-                        <span
-                          className="absolute inset-x-0 bottom-0 bg-amber-500/90 py-0.5 text-center text-[9px] font-semibold leading-tight text-white"
-                          title={t("vto.notBasePhotoHint")}
+                        <div
+                          className="flex h-full w-full items-center justify-center"
+                          title={t("vto.noBasePhoto")}
                         >
-                          {t("vto.firstTryOn")}
-                        </span>
+                          <ImageIcon className="h-6 w-6 text-muted-foreground" />
+                        </div>
                       )}
                     </div>
                     <div className="min-w-0 space-y-1.5">
@@ -600,13 +584,9 @@ const DataPage = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  {
-                    label: baseImageOf(compare.session).isFallback ? t("vto.firstTryOn") : t("vto.before"),
-                    src: baseImageOf(compare.session).src,
-                    note: baseImageOf(compare.session).isFallback ? t("vto.notBasePhotoHint") : null,
-                  },
-                  { label: t("vto.after"), src: current.output_url, note: null },
-                ].map(({ label, src, note }) => (
+                  { label: t("vto.before"), src: compare.session.customer_image },
+                  { label: t("vto.after"), src: current.output_url },
+                ].map(({ label, src }) => (
                   <figure key={label} className="space-y-1.5">
                     <div className="aspect-[3/4] overflow-hidden rounded-lg bg-muted">
                       {src ? (
@@ -620,11 +600,6 @@ const DataPage = () => {
                     <figcaption className="text-center text-xs font-medium text-muted-foreground">
                       {label}
                     </figcaption>
-                    {note && (
-                      <p className="rounded-md bg-amber-50 px-2 py-1 text-center text-[11px] text-amber-800">
-                        {note}
-                      </p>
-                    )}
                   </figure>
                 ))}
               </div>
