@@ -8,6 +8,7 @@
     "hairstyles": "تسريحات مخصصة",
     "skinAnalysis": "تحليل البشرة",
     "hairAnalysis": "تحليل الشعر",
+    "colorHarmony": "الانسجام اللوني",
     "profile": "الملف الشخصي"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "جارٍ تحميل العملاء…",
     "customer": "عميل",
     "results": "نتائج",
-    "started": "البدء"
+    "started": "البدء",
+    "baseImage": "الصورة الأساسية",
+    "perCustomer": "عدد التجارب لكل عميل",
+    "perCustomerHint": "المتوسط بين العملاء",
+    "contacts": "بيانات التواصل المسجلة",
+    "contactsHint": "تركوا اسمًا أو رقم هاتف في تقرير",
+    "allServices": "الكل",
+    "nTryOns": "{count, plural, one {# تجربة افتراضية} other {# تجارب افتراضية}}",
+    "showing": "عرض {shown} من أصل {total} عميلًا",
+    "showMore": "عرض المزيد",
+    "before": "قبل",
+    "after": "بعد",
+    "previous": "السابق",
+    "next": "التالي",
+    "matchedContact": "مطابقة حسب الوقت",
+    "matchedContactHint": "مأخوذ من تقرير للبشرة أو الشعر أُكمل أثناء هذه الجلسة. لم يُربط التقرير بالجلسة، لذا يُرجّح أنه لهذا العميل، لكن ذلك غير مؤكد.",
+    "noBasePhoto": "لم تُحفظ صورة أساسية لهذه الجلسة"
   },
   "services": {
     "title": "كتالوج الخدمات",
@@ -212,7 +229,9 @@
     "image": "الصورة",
     "view": "عرض",
     "hair": "الشعر",
-    "all": "الكل"
+    "all": "الكل",
+    "unnamedCustomer": "عميل دون موعد",
+    "overall": "التقييم العام"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "الهالات السوداء",
       "Hydration": "ترطيب البشرة",
       "Comedone": "الزؤان"
-    }
+    },
+    "unnamedCustomer": "عميل دون موعد",
+    "overall": "التقييم العام"
   },
   "usage": {
     "noDashboardDataAvailable": "لا تتوفر بيانات للوحة المعلومات",
@@ -643,7 +664,12 @@
     "topBlush": "أحمر الخدود الأكثر شيوعًا",
     "newUsers": "المستخدمون الجدد",
     "sinceHistory": "منذ {since} · سجل الصالون بالكامل · تقدير الشهر الحالي محسوب على أساس 30 يومًا",
-    "avgPerCustomer": "متوسط {value} لكل عميل"
+    "avgPerCustomer": "متوسط {value} لكل عميل",
+    "topEyeliner": "أفضل محدد عيون",
+    "topEyeLenses": "أفضل عدسات للعين",
+    "rankedByColourMostTriedStyle": "الترتيب حسب اللون · النمط الأكثر تجربة",
+    "noEyelinerTrialsYet": "لا توجد تجارب لمحدد العيون بعد",
+    "noEyeLensTrialsYet": "لا توجد تجارب لعدسات العين بعد"
   },
   "themeProvider": {
     "toggleTheme": "تبديل المظهر"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "إدارة TryMyStyle",
     "description": "لوحة إدارة صالون TryMyStyle"
+  },
+  "phoneCountrySection": {
+    "title": "بلد رقم هاتف العميل",
+    "description": "رمز الدولة الذي يظهر للعملاء أولًا عند إدخال رقم هاتفهم لتنزيل تقرير من رمز QR. ويمكنهم اختيار دولة أخرى.",
+    "automatic": "تلقائي: {country}",
+    "saveFailed": "تعذّر الحفظ. يُرجى المحاولة مرة أخرى."
+  },
+  "colorHarmony": {
+    "title": "الانسجام اللوني",
+    "subtitle": "نتائج Armocromia (تحليل الألوان الموسمي) من المرآة الذكية",
+    "notEnabled": "الانسجام اللوني غير مفعّل لهذا الصالون. تواصل مع TryMyStyle لتفعيله.",
+    "failedToLoad": "تعذّر تحميل نتائج الانسجام اللوني",
+    "loading": "جارٍ التحميل…",
+    "totalAnalyses": "إجمالي التحليلات",
+    "inSelectedPeriod": "في الفترة المحددة",
+    "topSeason": "الموسم الأكثر شيوعًا",
+    "topUndertone": "الدرجة التحتية الأكثر شيوعًا",
+    "nCustomers": "{count, plural, one {# عميل} other {# عميل}}",
+    "womenMen": "النساء / الرجال",
+    "customers": "العملاء",
+    "seasonBreakdown": "المواسم",
+    "filters": "عوامل التصفية",
+    "search": "بحث",
+    "searchPlaceholder": "الاسم، البريد الإلكتروني، الهاتف، الموسم…",
+    "season": "الموسم",
+    "allSeasons": "كل المواسم",
+    "fromDate": "من تاريخ",
+    "toDate": "إلى تاريخ",
+    "results": "النتائج",
+    "resultsDescription": "أحدث تحليلات الانسجام اللوني، من الأحدث إلى الأقدم",
+    "noResults": "لا توجد نتائج تطابق عوامل التصفية",
+    "anonymous": "عميل مجهول",
+    "viewDetails": "عرض التفاصيل",
+    "details": "تفاصيل الانسجام اللوني",
+    "close": "إغلاق",
+    "undertone": "الدرجة التحتية",
+    "contrast": "التباين",
+    "eyeColour": "لون العين",
+    "hairColour": "لون الشعر الطبيعي",
+    "gender": "الجنس",
+    "woman": "امرأة",
+    "man": "رجل",
+    "palette": "لوحة الألوان الموصى بها",
+    "combinations": "تنسيقات الملابس",
+    "hairColourRecs": "ألوان الشعر الموصى بها",
+    "makeupRecs": "مستحضرات التجميل الموصى بها",
+    "lip": "الشفاه",
+    "eye": "العينان",
+    "blush": "أحمر الخدود",
+    "undertones": {
+      "warm": "دافئ",
+      "cool": "بارد",
+      "neutral": "محايد",
+      "olive": "زيتوني"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "صور مجهرية",
+    "noMicroscopicImages": "لم تُحفظ صور مجهرية لهذا التحليل.",
+    "regions": {
+      "forehead": "الجبهة",
+      "nose": "الأنف",
+      "sideCheek": "جانب الخد",
+      "frontal": "جبهي",
+      "occipital": "قذالي",
+      "parietal": "جداري",
+      "temporal": "صدغي"
+    }
+  },
+  "reportDownloads": {
+    "title": "تنزيلات التقارير",
+    "description": "العملاء الذين نزّلوا تقرير تحليل البشرة أو الشعر",
+    "skinAnalysis": "تحليل البشرة",
+    "hairAnalysis": "تحليل الشعر",
+    "downloaded": "تم التنزيل",
+    "notDownloaded": "لم يتم التنزيل",
+    "totalReports": "إجمالي التحليلات",
+    "noAnalyses": "لا توجد تحليلات خلال هذه الفترة"
   }
 }

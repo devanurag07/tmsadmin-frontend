@@ -8,6 +8,7 @@
     "hairstyles": "कस्टम हेअरस्टाइल",
     "skinAnalysis": "त्वचेचे विश्लेषण",
     "hairAnalysis": "केसांचे विश्लेषण",
+    "colorHarmony": "रंगसंगती",
     "profile": "प्रोफाइल"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "ग्राहकांची माहिती लोड होत आहे…",
     "customer": "ग्राहक",
     "results": "निकाल",
-    "started": "सुरू केले"
+    "started": "सुरू केले",
+    "baseImage": "मूळ फोटो",
+    "perCustomer": "प्रति ग्राहक ट्राय-ऑन",
+    "perCustomerHint": "सर्व ग्राहकांची सरासरी",
+    "contacts": "नोंदवलेले संपर्क",
+    "contactsHint": "अहवालावर नाव किंवा फोन नंबर दिला",
+    "allServices": "सर्व",
+    "nTryOns": "{count, plural, one {# ट्राय-ऑन} other {# ट्राय-ऑन}}",
+    "showing": "{total} पैकी {shown} ग्राहक दाखवत आहोत",
+    "showMore": "आणखी दाखवा",
+    "before": "आधी",
+    "after": "नंतर",
+    "previous": "मागील",
+    "next": "पुढील",
+    "matchedContact": "वेळेनुसार जुळवले",
+    "matchedContactHint": "हे सत्र सुरू असताना भरलेल्या त्वचा किंवा केसांच्या अहवालातून घेतले आहे. हा अहवाल सत्राशी जोडलेला नव्हता, त्यामुळे ही माहिती याच ग्राहकाची असण्याची शक्यता आहे; पण खात्री नाही.",
+    "noBasePhoto": "या सत्रासाठी मूळ फोटो जतन केलेला नाही"
   },
   "services": {
     "title": "सेवा सूची",
@@ -212,7 +229,9 @@
     "image": "प्रतिमा",
     "view": "पहा",
     "hair": "केस",
-    "all": "सर्व"
+    "all": "सर्व",
+    "unnamedCustomer": "थेट आलेले ग्राहक",
+    "overall": "एकूण गुण"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "डोळ्यांखालील काळी वर्तुळे",
       "Hydration": "त्वचेतील आर्द्रता",
       "Comedone": "कॉमेडोन"
-    }
+    },
+    "unnamedCustomer": "थेट आलेले ग्राहक",
+    "overall": "एकूण गुण"
   },
   "usage": {
     "noDashboardDataAvailable": "डॅशबोर्डचा डेटा उपलब्ध नाही",
@@ -643,7 +664,12 @@
     "topBlush": "लोकप्रिय ब्लश",
     "newUsers": "नवीन वापरकर्ते",
     "sinceHistory": "{since} पासून · सलूनचा संपूर्ण इतिहास · चालू महिन्याचा अंदाज 30 दिवसांच्या सरासरीप्रमाणे",
-    "avgPerCustomer": "सरासरी {value} / ग्राहक"
+    "avgPerCustomer": "सरासरी {value} / ग्राहक",
+    "topEyeliner": "लोकप्रिय आयलाइनर",
+    "topEyeLenses": "लोकप्रिय डोळ्यांच्या लेन्स",
+    "rankedByColourMostTriedStyle": "रंगानुसार क्रमवारी · सर्वाधिक वापरून पाहिलेली शैली दाखवली आहे",
+    "noEyelinerTrialsYet": "अजून आयलाइनर वापरून पाहिलेले नाहीत",
+    "noEyeLensTrialsYet": "अजून डोळ्यांच्या लेन्स वापरून पाहिलेल्या नाहीत"
   },
   "themeProvider": {
     "toggleTheme": "थीम बदला"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "TryMyStyle प्रशासक",
     "description": "TryMyStyle सलून प्रशासन डॅशबोर्ड"
+  },
+  "phoneCountrySection": {
+    "title": "ग्राहकाच्या फोनचा देश",
+    "description": "QR कोडवरून अहवाल डाउनलोड करण्यासाठी फोन नंबर टाकताना ग्राहकांना आधी दिसणारा देशाचा कोड. ग्राहक दुसरा देश निवडू शकतात.",
+    "automatic": "स्वयंचलित: {country}",
+    "saveFailed": "जतन करता आले नाही. कृपया पुन्हा प्रयत्न करा."
+  },
+  "colorHarmony": {
+    "title": "रंगसंगती",
+    "subtitle": "स्मार्ट मिररवरील Armocromia (ऋतूनुसार रंग विश्लेषण) निकाल",
+    "notEnabled": "या सलूनसाठी रंगसंगती सुरू केलेली नाही. ती सुरू करण्यासाठी TryMyStyle शी संपर्क साधा.",
+    "failedToLoad": "रंगसंगतीचे निकाल लोड करता आले नाहीत",
+    "loading": "लोड होत आहे…",
+    "totalAnalyses": "एकूण विश्लेषणे",
+    "inSelectedPeriod": "निवडलेल्या कालावधीत",
+    "topSeason": "सर्वाधिक आढळणारा ऋतू",
+    "topUndertone": "सर्वाधिक आढळणारा अंडरटोन",
+    "nCustomers": "{count, plural, one {# ग्राहक} other {# ग्राहक}}",
+    "womenMen": "महिला / पुरुष",
+    "customers": "ग्राहक",
+    "seasonBreakdown": "ऋतू",
+    "filters": "फिल्टर्स",
+    "search": "शोधा",
+    "searchPlaceholder": "नाव, ईमेल, फोन, ऋतू…",
+    "season": "ऋतू",
+    "allSeasons": "सर्व ऋतू",
+    "fromDate": "या तारखेपासून",
+    "toDate": "या तारखेपर्यंत",
+    "results": "निकाल",
+    "resultsDescription": "नुकत्याच केलेल्या रंगसंगती विश्लेषणांचा क्रम, नवीनतम आधी",
+    "noResults": "तुमच्या फिल्टर्सशी जुळणारे निकाल नाहीत",
+    "anonymous": "अनामिक ग्राहक",
+    "viewDetails": "तपशील पहा",
+    "details": "रंगसंगतीचा तपशील",
+    "close": "बंद करा",
+    "undertone": "अंडरटोन",
+    "contrast": "कॉन्ट्रास्ट",
+    "eyeColour": "डोळ्यांचा रंग",
+    "hairColour": "नैसर्गिक केसांचा रंग",
+    "gender": "लिंग",
+    "woman": "महिला",
+    "man": "पुरुष",
+    "palette": "शिफारस केलेली रंगछटा",
+    "combinations": "पोशाखांची संयोजने",
+    "hairColourRecs": "शिफारस केलेले केसांचे रंग",
+    "makeupRecs": "शिफारस केलेला मेकअप",
+    "lip": "ओठ",
+    "eye": "डोळे",
+    "blush": "ब्लश",
+    "undertones": {
+      "warm": "उबदार",
+      "cool": "थंड",
+      "neutral": "तटस्थ",
+      "olive": "ऑलिव्ह"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "सूक्ष्मदर्शकीय प्रतिमा",
+    "noMicroscopicImages": "या विश्लेषणासाठी कोणत्याही सूक्ष्मदर्शकीय प्रतिमा जतन केलेल्या नाहीत.",
+    "regions": {
+      "forehead": "कपाळ",
+      "nose": "नाक",
+      "sideCheek": "गालाची बाजू",
+      "frontal": "पुढील भाग",
+      "occipital": "पश्चकपाल भाग",
+      "parietal": "पार्श्विका भाग",
+      "temporal": "कनपटीचा भाग"
+    }
+  },
+  "reportDownloads": {
+    "title": "अहवाल डाउनलोड",
+    "description": "त्वचा किंवा केसांच्या विश्लेषणाचा अहवाल डाउनलोड केलेले ग्राहक",
+    "skinAnalysis": "त्वचेचे विश्लेषण",
+    "hairAnalysis": "केसांचे विश्लेषण",
+    "downloaded": "डाउनलोड केले",
+    "notDownloaded": "डाउनलोड केलेले नाही",
+    "totalReports": "एकूण विश्लेषणे",
+    "noAnalyses": "या कालावधीत कोणतीही विश्लेषणे नाहीत"
   }
 }

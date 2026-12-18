@@ -29,6 +29,11 @@ const PeakHoursChart = dynamic(
   { ssr: false, loading: () => <div className="rounded-xl border bg-card h-[420px] animate-pulse" /> }
 );
 
+const ReportDownloadsChart = dynamic(
+  () => import("@/components/charts/ReportDownloadsChart").then((m) => m.ReportDownloadsChart),
+  { ssr: false, loading: () => <div className="rounded-xl border bg-card h-[320px] animate-pulse" /> }
+);
+
 export default function UsagePage() {
   const t = useTranslations();
   const apiMessage = useApiMessage();
@@ -85,6 +90,10 @@ export default function UsagePage() {
 
       {data.peak_hours && (
         <PeakHoursChart peakHours={data.peak_hours} periodLabel={dateRangeDescription(filters, t, locale)} />
+      )}
+
+      {data.report_downloads && (
+        <ReportDownloadsChart data={data.report_downloads} periodLabel={dateRangeDescription(filters, t, locale)} />
       )}
 
       <Tabs defaultValue="vto" className="space-y-6">

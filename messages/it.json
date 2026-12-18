@@ -90,7 +90,23 @@
     "loading": "Caricamento clienti…",
     "customer": "Cliente",
     "results": "risultati",
-    "started": "Inizio"
+    "started": "Inizio",
+    "baseImage": "Foto di base",
+    "perCustomer": "Prove per cliente",
+    "perCustomerHint": "Media tra i clienti",
+    "contacts": "Contatti acquisiti",
+    "contactsHint": "Ha lasciato un nome o un numero di telefono in un report",
+    "allServices": "Tutti",
+    "nTryOns": "{count, plural, one {# prova} other {# prove}}",
+    "showing": "Visualizzazione di {shown} clienti su {total}",
+    "showMore": "Mostra altro",
+    "before": "Prima",
+    "after": "Dopo",
+    "previous": "Precedente",
+    "next": "Successivo",
+    "matchedContact": "Abbinato in base all'orario",
+    "matchedContactHint": "Ricavato da un report sulla pelle o sui capelli compilato durante questa sessione. Non è stato collegato alla sessione, quindi potrebbe appartenere a questo cliente, ma non è certo.",
+    "noBasePhoto": "Nessuna foto di base salvata per questa sessione"
   },
   "services": {
     "title": "Catalogo servizi",
@@ -213,7 +229,9 @@
     "image": "Immagine",
     "view": "Visualizza",
     "hair": "Capelli",
-    "all": "Tutti"
+    "all": "Tutti",
+    "unnamedCustomer": "Cliente senza appuntamento",
+    "overall": "Punteggio complessivo"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -404,7 +422,9 @@
       "DarkCircles": "Occhiaie",
       "Hydration": "Idratazione",
       "Comedone": "Comedoni"
-    }
+    },
+    "unnamedCustomer": "Cliente senza appuntamento",
+    "overall": "Punteggio complessivo"
   },
   "usage": {
     "noDashboardDataAvailable": "Nessun dato disponibile nella dashboard",
@@ -644,7 +664,12 @@
     "topBlush": "Fard più popolari",
     "newUsers": "Nuovi utenti",
     "sinceHistory": "Dal {since} · storico completo del salone · mese corrente proiettato su 30 giorni",
-    "avgPerCustomer": "media {value} per cliente"
+    "avgPerCustomer": "media {value} per cliente",
+    "topEyeliner": "Eyeliner più provati",
+    "topEyeLenses": "Lenti colorate più provate",
+    "rankedByColourMostTriedStyle": "Classifica per colore · mostrato lo stile più provato",
+    "noEyelinerTrialsYet": "Nessuna prova di eyeliner",
+    "noEyeLensTrialsYet": "Nessuna prova di lenti colorate"
   },
   "themeProvider": {
     "toggleTheme": "Cambia tema"
@@ -818,6 +843,12 @@
     "title": "Amministrazione TryMyStyle",
     "description": "Dashboard di amministrazione del salone TryMyStyle"
   },
+  "phoneCountrySection": {
+    "title": "Paese del numero di telefono del cliente",
+    "description": "Prefisso internazionale mostrato per primo ai clienti quando inseriscono il numero di telefono per scaricare un report dal codice QR. Possono comunque sceglierne un altro.",
+    "automatic": "Automatico: {country}",
+    "saveFailed": "Impossibile salvare. Riprova."
+  },
   "colorHarmony": {
     "title": "Armocromia",
     "subtitle": "Risultati dell'analisi armocromatica dello specchio smart",
@@ -866,5 +897,28 @@
       "neutral": "Neutro",
       "olive": "Olivastro"
     }
+  },
+  "analysisImages": {
+    "microscopicImages": "Immagini microscopiche",
+    "noMicroscopicImages": "Non sono state salvate immagini microscopiche per questa analisi.",
+    "regions": {
+      "forehead": "Fronte",
+      "nose": "Naso",
+      "sideCheek": "Guancia laterale",
+      "frontal": "Frontale",
+      "occipital": "Occipitale",
+      "parietal": "Parietale",
+      "temporal": "Temporale"
+    }
+  },
+  "reportDownloads": {
+    "title": "Download dei report",
+    "description": "Clienti che hanno scaricato il report dell'analisi della pelle o dei capelli",
+    "skinAnalysis": "Analisi della pelle",
+    "hairAnalysis": "Analisi dei capelli",
+    "downloaded": "Scaricato",
+    "notDownloaded": "Non scaricato",
+    "totalReports": "Analisi totali",
+    "noAnalyses": "Nessuna analisi in questo periodo"
   }
 }

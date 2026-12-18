@@ -8,6 +8,7 @@
     "hairstyles": "自定义发型",
     "skinAnalysis": "皮肤分析",
     "hairAnalysis": "头发分析",
+    "colorHarmony": "色彩诊断",
     "profile": "个人资料"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "正在加载客户…",
     "customer": "客户",
     "results": "个结果",
-    "started": "开始于"
+    "started": "开始于",
+    "baseImage": "基础照片",
+    "perCustomer": "每位顾客试妆次数",
+    "perCustomerHint": "所有顾客的平均值",
+    "contacts": "已留联系方式",
+    "contactsHint": "在报告中留下姓名或电话",
+    "allServices": "全部",
+    "nTryOns": "{count, plural, one {# 次试妆} other {# 次试妆}}",
+    "showing": "正在显示 {total} 位顾客中的 {shown} 位",
+    "showMore": "显示更多",
+    "before": "之前",
+    "after": "之后",
+    "previous": "上一个",
+    "next": "下一个",
+    "matchedContact": "按时间匹配",
+    "matchedContactHint": "来自本次体验期间填写的皮肤或头发报告。该报告未与本次体验关联，因此可能属于这位顾客，但无法确定。",
+    "noBasePhoto": "本次体验未保存基础照片"
   },
   "services": {
     "title": "服务目录",
@@ -212,7 +229,9 @@
     "image": "图片",
     "view": "查看",
     "hair": "头发",
-    "all": "全部"
+    "all": "全部",
+    "unnamedCustomer": "到店顾客",
+    "overall": "综合评分"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "黑眼圈",
       "Hydration": "水润度",
       "Comedone": "粉刺"
-    }
+    },
+    "unnamedCustomer": "到店顾客",
+    "overall": "综合评分"
   },
   "usage": {
     "noDashboardDataAvailable": "暂无仪表盘数据",
@@ -643,7 +664,12 @@
     "topBlush": "热门腮红",
     "newUsers": "新用户",
     "sinceHistory": "自 {since} 起 · 沙龙完整历史数据 · 当前月份按 30 天周期推算",
-    "avgPerCustomer": "每位顾客平均 {value}"
+    "avgPerCustomer": "每位顾客平均 {value}",
+    "topEyeliner": "热门眼线",
+    "topEyeLenses": "热门美瞳",
+    "rankedByColourMostTriedStyle": "按颜色排名 · 显示试用最多的款式",
+    "noEyelinerTrialsYet": "还没有眼线试妆记录",
+    "noEyeLensTrialsYet": "还没有美瞳试戴记录"
   },
   "themeProvider": {
     "toggleTheme": "切换主题"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "TryMyStyle 管理后台",
     "description": "TryMyStyle 美容沙龙管理面板"
+  },
+  "phoneCountrySection": {
+    "title": "顾客手机号国家/地区",
+    "description": "顾客通过二维码下载报告并输入手机号时，默认显示的国家/地区代码。顾客仍可选择其他代码。",
+    "automatic": "自动：{country}",
+    "saveFailed": "保存失败，请重试。"
+  },
+  "colorHarmony": {
+    "title": "色彩诊断",
+    "subtitle": "智能镜生成的季型色彩分析结果",
+    "notEnabled": "本店尚未启用色彩诊断。请联系 TryMyStyle 开通。",
+    "failedToLoad": "色彩诊断结果加载失败",
+    "loading": "正在加载…",
+    "totalAnalyses": "分析总数",
+    "inSelectedPeriod": "所选时间段内",
+    "topSeason": "最常见季型",
+    "topUndertone": "最常见肤色底调",
+    "nCustomers": "{count, plural, one {# 位顾客} other {# 位顾客}}",
+    "womenMen": "女性 / 男性",
+    "customers": "顾客",
+    "seasonBreakdown": "季型分布",
+    "filters": "筛选",
+    "search": "搜索",
+    "searchPlaceholder": "姓名、邮箱、电话、季型…",
+    "season": "季型",
+    "allSeasons": "所有季型",
+    "fromDate": "开始日期",
+    "toDate": "结束日期",
+    "results": "结果",
+    "resultsDescription": "最新的色彩诊断结果，按时间从新到旧排列",
+    "noResults": "没有符合筛选条件的结果",
+    "anonymous": "匿名顾客",
+    "viewDetails": "查看详情",
+    "details": "色彩诊断详情",
+    "close": "关闭",
+    "undertone": "肤色底调",
+    "contrast": "对比度",
+    "eyeColour": "瞳孔颜色",
+    "hairColour": "自然发色",
+    "gender": "性别",
+    "woman": "女性",
+    "man": "男性",
+    "palette": "推荐色盘",
+    "combinations": "穿搭组合",
+    "hairColourRecs": "推荐发色",
+    "makeupRecs": "妆容推荐",
+    "lip": "唇部",
+    "eye": "眼部",
+    "blush": "腮红",
+    "undertones": {
+      "warm": "暖色调",
+      "cool": "冷色调",
+      "neutral": "中性色调",
+      "olive": "橄榄色调"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "显微图像",
+    "noMicroscopicImages": "此分析未保存显微图像。",
+    "regions": {
+      "forehead": "额头",
+      "nose": "鼻子",
+      "sideCheek": "侧脸颊",
+      "frontal": "前额区",
+      "occipital": "枕部",
+      "parietal": "顶部",
+      "temporal": "颞部"
+    }
+  },
+  "reportDownloads": {
+    "title": "报告下载",
+    "description": "已下载皮肤或头发分析报告的客户",
+    "skinAnalysis": "皮肤分析",
+    "hairAnalysis": "头发分析",
+    "downloaded": "已下载",
+    "notDownloaded": "未下载",
+    "totalReports": "分析总数",
+    "noAnalyses": "此期间没有分析记录"
   }
 }

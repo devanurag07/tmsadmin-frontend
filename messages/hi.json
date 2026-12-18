@@ -8,6 +8,7 @@
     "hairstyles": "कस्टम हेयरस्टाइल",
     "skinAnalysis": "त्वचा विश्लेषण",
     "hairAnalysis": "बाल विश्लेषण",
+    "colorHarmony": "रंग सामंजस्य",
     "profile": "प्रोफ़ाइल"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "ग्राहक लोड हो रहे हैं…",
     "customer": "ग्राहक",
     "results": "परिणाम",
-    "started": "शुरू"
+    "started": "शुरू",
+    "baseImage": "आधार फ़ोटो",
+    "perCustomer": "प्रति ग्राहक ट्राय-ऑन",
+    "perCustomerHint": "सभी ग्राहकों का औसत",
+    "contacts": "प्राप्त संपर्क जानकारी",
+    "contactsHint": "रिपोर्ट में नाम या फ़ोन नंबर दिया",
+    "allServices": "सभी",
+    "nTryOns": "{count, plural, one {# ट्राय-ऑन} other {# ट्राय-ऑन}}",
+    "showing": "{total} में से {shown} ग्राहक दिखाए जा रहे हैं",
+    "showMore": "और दिखाएँ",
+    "before": "पहले",
+    "after": "बाद में",
+    "previous": "पिछला",
+    "next": "अगला",
+    "matchedContact": "समय के आधार पर मिलान",
+    "matchedContactHint": "यह जानकारी इस सेशन के दौरान भरी गई त्वचा या बालों की रिपोर्ट से ली गई है। इसे सेशन से लिंक नहीं किया गया था, इसलिए संभव है कि यह इसी ग्राहक की हो, लेकिन इसकी पुष्टि नहीं है।",
+    "noBasePhoto": "इस सेशन के लिए कोई आधार फ़ोटो सेव नहीं है"
   },
   "services": {
     "title": "सेवा सूची",
@@ -212,7 +229,9 @@
     "image": "छवि",
     "view": "देखें",
     "hair": "बाल",
-    "all": "सभी"
+    "all": "सभी",
+    "unnamedCustomer": "बिना अपॉइंटमेंट आए ग्राहक",
+    "overall": "कुल स्कोर"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "आँखों के नीचे काले घेरे",
       "Hydration": "नमी",
       "Comedone": "कॉमेडोन"
-    }
+    },
+    "unnamedCustomer": "बिना अपॉइंटमेंट आए ग्राहक",
+    "overall": "कुल स्कोर"
   },
   "usage": {
     "noDashboardDataAvailable": "डैशबोर्ड का कोई डेटा उपलब्ध नहीं है",
@@ -643,7 +664,12 @@
     "topBlush": "सबसे लोकप्रिय ब्लश",
     "newUsers": "नए उपयोगकर्ता",
     "sinceHistory": "{since} से · सैलून का पूरा इतिहास · मौजूदा महीने का अनुमान 30 दिनों की गति के आधार पर",
-    "avgPerCustomer": "औसत {value} / ग्राहक"
+    "avgPerCustomer": "औसत {value} / ग्राहक",
+    "topEyeliner": "सबसे लोकप्रिय आईलाइनर",
+    "topEyeLenses": "सबसे लोकप्रिय आई लेंस",
+    "rankedByColourMostTriedStyle": "रंग के अनुसार क्रम · सबसे ज़्यादा आज़माई गई स्टाइल दिखाई गई",
+    "noEyelinerTrialsYet": "अभी तक कोई आईलाइनर ट्राय नहीं किया गया",
+    "noEyeLensTrialsYet": "अभी तक कोई आई लेंस ट्राय नहीं किया गया"
   },
   "themeProvider": {
     "toggleTheme": "थीम बदलें"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "TryMyStyle एडमिन",
     "description": "TryMyStyle सैलून प्रबंधन डैशबोर्ड"
+  },
+  "phoneCountrySection": {
+    "title": "ग्राहक के फ़ोन का देश",
+    "description": "QR कोड से रिपोर्ट डाउनलोड करने के लिए फ़ोन नंबर डालते समय ग्राहकों को सबसे पहले यह देश कोड दिखेगा। वे कोई दूसरा देश भी चुन सकते हैं।",
+    "automatic": "अपने-आप: {country}",
+    "saveFailed": "सेव नहीं हो सका। कृपया फिर से कोशिश करें।"
+  },
+  "colorHarmony": {
+    "title": "रंग सामंजस्य",
+    "subtitle": "स्मार्ट मिरर से Armocromia (मौसमी रंग विश्लेषण) के नतीजे",
+    "notEnabled": "इस सैलून के लिए रंग सामंजस्य सुविधा चालू नहीं है। इसे चालू करने के लिए TryMyStyle से संपर्क करें।",
+    "failedToLoad": "रंग सामंजस्य के नतीजे लोड नहीं हो सके",
+    "loading": "लोड हो रहा है…",
+    "totalAnalyses": "कुल विश्लेषण",
+    "inSelectedPeriod": "चुनी गई अवधि में",
+    "topSeason": "सबसे आम मौसम",
+    "topUndertone": "सबसे आम अंडरटोन",
+    "nCustomers": "{count, plural, one {# ग्राहक} other {# ग्राहक}}",
+    "womenMen": "महिलाएँ / पुरुष",
+    "customers": "ग्राहक",
+    "seasonBreakdown": "मौसम",
+    "filters": "फ़िल्टर",
+    "search": "खोजें",
+    "searchPlaceholder": "नाम, ईमेल, फ़ोन, मौसम…",
+    "season": "मौसम",
+    "allSeasons": "सभी मौसम",
+    "fromDate": "इस तारीख़ से",
+    "toDate": "इस तारीख़ तक",
+    "results": "नतीजे",
+    "resultsDescription": "रंग सामंजस्य के नए विश्लेषण सबसे पहले",
+    "noResults": "आपके फ़िल्टर से कोई नतीजा नहीं मिला",
+    "anonymous": "गुमनाम ग्राहक",
+    "viewDetails": "विवरण देखें",
+    "details": "रंग सामंजस्य का विवरण",
+    "close": "बंद करें",
+    "undertone": "अंडरटोन",
+    "contrast": "कंट्रास्ट",
+    "eyeColour": "आँखों का रंग",
+    "hairColour": "प्राकृतिक बालों का रंग",
+    "gender": "लिंग",
+    "woman": "महिला",
+    "man": "पुरुष",
+    "palette": "सुझाया गया पैलेट",
+    "combinations": "आउटफ़िट के कॉम्बिनेशन",
+    "hairColourRecs": "सुझाए गए बालों के रंग",
+    "makeupRecs": "सुझाया गया मेकअप",
+    "lip": "होंठ",
+    "eye": "आँखें",
+    "blush": "ब्लश",
+    "undertones": {
+      "warm": "गर्म",
+      "cool": "ठंडा",
+      "neutral": "तटस्थ",
+      "olive": "ऑलिव"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "सूक्ष्मदर्शी से ली गई तस्वीरें",
+    "noMicroscopicImages": "इस विश्लेषण के लिए कोई सूक्ष्मदर्शी तस्वीरें सेव नहीं की गईं।",
+    "regions": {
+      "forehead": "माथा",
+      "nose": "नाक",
+      "sideCheek": "गाल का किनारा",
+      "frontal": "सामने का भाग",
+      "occipital": "सिर का पिछला भाग",
+      "parietal": "सिर का ऊपरी पार्श्व भाग",
+      "temporal": "कनपटी"
+    }
+  },
+  "reportDownloads": {
+    "title": "रिपोर्ट डाउनलोड",
+    "description": "वे ग्राहक जिन्होंने अपनी त्वचा या बालों के विश्लेषण की रिपोर्ट डाउनलोड की",
+    "skinAnalysis": "त्वचा का विश्लेषण",
+    "hairAnalysis": "बालों का विश्लेषण",
+    "downloaded": "डाउनलोड किया",
+    "notDownloaded": "डाउनलोड नहीं किया",
+    "totalReports": "कुल विश्लेषण",
+    "noAnalyses": "इस अवधि में कोई विश्लेषण नहीं"
   }
 }

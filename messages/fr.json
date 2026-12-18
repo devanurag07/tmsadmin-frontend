@@ -8,6 +8,7 @@
     "hairstyles": "Coiffures personnalisées",
     "skinAnalysis": "Analyse de peau",
     "hairAnalysis": "Analyse capillaire",
+    "colorHarmony": "Harmonie des couleurs",
     "profile": "Profil"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "Chargement des clients…",
     "customer": "Client",
     "results": "résultats",
-    "started": "Début"
+    "started": "Début",
+    "baseImage": "Photo de base",
+    "perCustomer": "Essais par client",
+    "perCustomerHint": "Moyenne calculée sur l’ensemble des clients",
+    "contacts": "Coordonnées recueillies",
+    "contactsHint": "Ont indiqué un nom ou un numéro de téléphone dans un rapport",
+    "allServices": "Tous",
+    "nTryOns": "{count, plural, one {# essai} other {# essais}}",
+    "showing": "Affichage de {shown} clients sur {total}",
+    "showMore": "Afficher plus",
+    "before": "Avant",
+    "after": "Après",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "matchedContact": "Correspondance basée sur l’heure",
+    "matchedContactHint": "Coordonnées issues d’un rapport sur la peau ou les cheveux rempli pendant cette session. Elles n’ont pas été associées à la session : il s’agit probablement de ce client, sans certitude.",
+    "noBasePhoto": "Aucune photo de base enregistrée pour cette session"
   },
   "services": {
     "title": "Catalogue des services",
@@ -212,7 +229,9 @@
     "image": "Image",
     "view": "Voir",
     "hair": "Cheveux",
-    "all": "Tout"
+    "all": "Tout",
+    "unnamedCustomer": "Client sans rendez-vous",
+    "overall": "Score global"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "Cernes",
       "Hydration": "Hydratation",
       "Comedone": "Comédon"
-    }
+    },
+    "unnamedCustomer": "Client sans rendez-vous",
+    "overall": "Score global"
   },
   "usage": {
     "noDashboardDataAvailable": "Aucune donnée disponible pour le tableau de bord",
@@ -643,7 +664,12 @@
     "topBlush": "Fards à joues les plus populaires",
     "newUsers": "Nouveaux clients",
     "sinceHistory": "Depuis {since} · historique complet du salon · mois en cours projeté sur une période de 30 jours",
-    "avgPerCustomer": "moy. {value} / client"
+    "avgPerCustomer": "moy. {value} / client",
+    "topEyeliner": "Eye-liners les plus essayés",
+    "topEyeLenses": "Lentilles de couleur les plus essayées",
+    "rankedByColourMostTriedStyle": "Classement par couleur · style le plus essayé affiché",
+    "noEyelinerTrialsYet": "Aucun essai d’eye-liner pour le moment",
+    "noEyeLensTrialsYet": "Aucun essai de lentilles pour le moment"
   },
   "themeProvider": {
     "toggleTheme": "Changer de thème"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "Administration TryMyStyle",
     "description": "Tableau de bord d’administration du salon TryMyStyle"
+  },
+  "phoneCountrySection": {
+    "title": "Pays du numéro de téléphone du client",
+    "description": "Indicatif de pays affiché par défaut lorsque les clients saisissent leur numéro de téléphone pour télécharger un rapport via le QR code. Ils peuvent en choisir un autre.",
+    "automatic": "Automatique : {country}",
+    "saveFailed": "Enregistrement impossible. Veuillez réessayer."
+  },
+  "colorHarmony": {
+    "title": "Harmonie des couleurs",
+    "subtitle": "Résultats d’armocromia (analyse des couleurs selon les saisons) du miroir connecté",
+    "notEnabled": "L’harmonie des couleurs n’est pas activée pour ce salon. Contactez TryMyStyle pour l’activer.",
+    "failedToLoad": "Impossible de charger les résultats d’harmonie des couleurs",
+    "loading": "Chargement…",
+    "totalAnalyses": "Nombre total d’analyses",
+    "inSelectedPeriod": "Sur la période sélectionnée",
+    "topSeason": "Saison la plus fréquente",
+    "topUndertone": "Sous-ton le plus fréquent",
+    "nCustomers": "{count, plural, one {# client} other {# clients}}",
+    "womenMen": "Femmes / Hommes",
+    "customers": "Clients",
+    "seasonBreakdown": "Saisons",
+    "filters": "Filtres",
+    "search": "Rechercher",
+    "searchPlaceholder": "Nom, e-mail, téléphone, saison…",
+    "season": "Saison",
+    "allSeasons": "Toutes les saisons",
+    "fromDate": "À partir du",
+    "toDate": "Jusqu’au",
+    "results": "Résultats",
+    "resultsDescription": "Analyses d’harmonie des couleurs récentes, de la plus récente à la plus ancienne",
+    "noResults": "Aucun résultat ne correspond à vos filtres",
+    "anonymous": "Client anonyme",
+    "viewDetails": "Voir les détails",
+    "details": "Détails de l’harmonie des couleurs",
+    "close": "Fermer",
+    "undertone": "Sous-ton",
+    "contrast": "Contraste",
+    "eyeColour": "Couleur des yeux",
+    "hairColour": "Couleur naturelle des cheveux",
+    "gender": "Genre",
+    "woman": "Femme",
+    "man": "Homme",
+    "palette": "Palette recommandée",
+    "combinations": "Associations de tenues",
+    "hairColourRecs": "Couleurs de cheveux recommandées",
+    "makeupRecs": "Maquillage recommandé",
+    "lip": "Lèvres",
+    "eye": "Yeux",
+    "blush": "Fard à joues",
+    "undertones": {
+      "warm": "Chaud",
+      "cool": "Froid",
+      "neutral": "Neutre",
+      "olive": "Olive"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "Images microscopiques",
+    "noMicroscopicImages": "Aucune image microscopique n’a été enregistrée pour cette analyse.",
+    "regions": {
+      "forehead": "Front",
+      "nose": "Nez",
+      "sideCheek": "Joue latérale",
+      "frontal": "Zone frontale",
+      "occipital": "Zone occipitale",
+      "parietal": "Zone pariétale",
+      "temporal": "Zone temporale"
+    }
+  },
+  "reportDownloads": {
+    "title": "Téléchargements des rapports",
+    "description": "Clients ayant téléchargé leur rapport d’analyse de la peau ou des cheveux",
+    "skinAnalysis": "Analyse de la peau",
+    "hairAnalysis": "Analyse des cheveux",
+    "downloaded": "Téléchargé",
+    "notDownloaded": "Non téléchargé",
+    "totalReports": "Nombre total d’analyses",
+    "noAnalyses": "Aucune analyse pour cette période"
   }
 }

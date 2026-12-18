@@ -143,6 +143,8 @@ export interface PeakHours {
 }
 
 export interface SalonDashboard {
+  /** Skin / hair analyses in the filters and how many reports customers downloaded. */
+  report_downloads?: import("@/components/charts/ReportDownloadsChart").ReportDownloads;
   salon: SalonInfo;
   summary: SalonSummary;
   virtual_tryon: VtoAnalytics;

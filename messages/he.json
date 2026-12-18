@@ -8,6 +8,7 @@
     "hairstyles": "תסרוקות בהתאמה אישית",
     "skinAnalysis": "ניתוח עור",
     "hairAnalysis": "ניתוח שיער",
+    "colorHarmony": "התאמת צבעים",
     "profile": "פרופיל"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "הלקוחות נטענים…",
     "customer": "לקוח",
     "results": "תוצאות",
-    "started": "התחיל"
+    "started": "התחיל",
+    "baseImage": "תמונת בסיס",
+    "perCustomer": "ניסיונות וירטואליים ללקוח",
+    "perCustomerHint": "ממוצע בקרב הלקוחות",
+    "contacts": "פרטי קשר שנאספו",
+    "contactsHint": "השאירו שם או מספר טלפון בדוח",
+    "allServices": "הכול",
+    "nTryOns": "{count, plural, one {# ניסיון וירטואלי} other {# ניסיונות וירטואליים}}",
+    "showing": "מוצגים {shown} מתוך {total} לקוחות",
+    "showMore": "הצגת עוד",
+    "before": "לפני",
+    "after": "אחרי",
+    "previous": "הקודם",
+    "next": "הבא",
+    "matchedContact": "התאמה לפי שעה",
+    "matchedContactHint": "הפרטים נלקחו מדוח עור או שיער שמולא במהלך הפעילות הזו. הדוח לא קושר לפעילות, לכן סביר שהוא שייך ללקוח/ה הזה/ו, אך אין ודאות.",
+    "noBasePhoto": "לא נשמרה תמונת בסיס לפעילות הזו"
   },
   "services": {
     "title": "קטלוג השירותים",
@@ -212,7 +229,9 @@
     "image": "תמונה",
     "view": "תצוגה",
     "hair": "שיער",
-    "all": "הכול"
+    "all": "הכול",
+    "unnamedCustomer": "לקוח/ה ללא תור",
+    "overall": "ציון כללי"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "עיגולים כהים",
       "Hydration": "לחות",
       "Comedone": "קומדונים"
-    }
+    },
+    "unnamedCustomer": "לקוח/ה ללא תור",
+    "overall": "ציון כללי"
   },
   "usage": {
     "noDashboardDataAvailable": "אין נתוני לוח מחוונים זמינים",
@@ -643,7 +664,12 @@
     "topBlush": "הסמקים הפופולריים ביותר",
     "newUsers": "משתמשים חדשים",
     "sinceHistory": "מאז {since} · כל ההיסטוריה של הסלון · נתוני החודש הנוכחי מוצגים בקצב של 30 יום",
-    "avgPerCustomer": "ממוצע {value} / לקוחה"
+    "avgPerCustomer": "ממוצע {value} / לקוחה",
+    "topEyeliner": "האייליינרים המובילים",
+    "topEyeLenses": "עדשות העיניים המובילות",
+    "rankedByColourMostTriedStyle": "דירוג לפי צבע · מוצג הסגנון שנוסה הכי הרבה",
+    "noEyelinerTrialsYet": "עדיין לא נוסו אייליינרים",
+    "noEyeLensTrialsYet": "עדיין לא נוסו עדשות עיניים"
   },
   "themeProvider": {
     "toggleTheme": "החלפת ערכת נושא"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "TryMyStyle ניהול",
     "description": "לוח ניהול הסלון של TryMyStyle"
+  },
+  "phoneCountrySection": {
+    "title": "מדינת קידומת הטלפון של הלקוחות",
+    "description": "קידומת המדינה שהלקוחות רואים תחילה כשהם מזינים את מספר הטלפון כדי להוריד דוח מקוד ה-QR. אפשר לבחור גם מדינה אחרת.",
+    "automatic": "אוטומטי: {country}",
+    "saveFailed": "השמירה נכשלה. נסו שוב."
+  },
+  "colorHarmony": {
+    "title": "התאמת צבעים",
+    "subtitle": "תוצאות ארמוקромיה (ניתוח צבעים עונתי) מהמראה החכמה",
+    "notEnabled": "התאמת צבעים אינה מופעלת עבור הסלון הזה. פנו אל TryMyStyle כדי להפעיל אותה.",
+    "failedToLoad": "טעינת תוצאות התאמת הצבעים נכשלה",
+    "loading": "בטעינה…",
+    "totalAnalyses": "סך כל הניתוחים",
+    "inSelectedPeriod": "בתקופה שנבחרה",
+    "topSeason": "העונה הנפוצה ביותר",
+    "topUndertone": "תת-הגוון הנפוץ ביותר",
+    "nCustomers": "{count, plural, one {# לקוח/ה} other {# לקוחות}}",
+    "womenMen": "נשים / גברים",
+    "customers": "לקוחות",
+    "seasonBreakdown": "עונות",
+    "filters": "מסננים",
+    "search": "חיפוש",
+    "searchPlaceholder": "שם, כתובת אימייל, טלפון, עונה…",
+    "season": "עונה",
+    "allSeasons": "כל העונות",
+    "fromDate": "מתאריך",
+    "toDate": "עד תאריך",
+    "results": "תוצאות",
+    "resultsDescription": "ניתוחי התאמת הצבעים האחרונים, מהחדש לישן",
+    "noResults": "לא נמצאו תוצאות התואמות למסננים",
+    "anonymous": "לקוח/ה אנונימי/ת",
+    "viewDetails": "הצגת פרטים",
+    "details": "פרטי התאמת צבעים",
+    "close": "סגירה",
+    "undertone": "תת-גוון",
+    "contrast": "ניגודיות",
+    "eyeColour": "צבע עיניים",
+    "hairColour": "צבע שיער טבעי",
+    "gender": "מגדר",
+    "woman": "אישה",
+    "man": "גבר",
+    "palette": "פלטת צבעים מומלצת",
+    "combinations": "שילובי לבוש",
+    "hairColourRecs": "צבעי שיער מומלצים",
+    "makeupRecs": "איפור מומלץ",
+    "lip": "שפתיים",
+    "eye": "עיניים",
+    "blush": "סומק",
+    "undertones": {
+      "warm": "חם",
+      "cool": "קר",
+      "neutral": "ניטרלי",
+      "olive": "זית"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "תמונות מיקרוסקופיות",
+    "noMicroscopicImages": "לא נשמרו תמונות מיקרוסקופיות עבור ניתוח זה.",
+    "regions": {
+      "forehead": "מצח",
+      "nose": "אף",
+      "sideCheek": "צד הלחי",
+      "frontal": "קדמי",
+      "occipital": "עורפי",
+      "parietal": "קודקודי",
+      "temporal": "רקתי"
+    }
+  },
+  "reportDownloads": {
+    "title": "הורדות דוחות",
+    "description": "לקוחות שהורידו את דוח ניתוח העור או השיער שלהם",
+    "skinAnalysis": "ניתוח עור",
+    "hairAnalysis": "ניתוח שיער",
+    "downloaded": "הורד",
+    "notDownloaded": "לא הורד",
+    "totalReports": "סך הניתוחים",
+    "noAnalyses": "אין ניתוחים בתקופה זו"
   }
 }

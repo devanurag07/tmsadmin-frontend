@@ -910,5 +910,15 @@
       "parietal": "Parietal",
       "temporal": "Temporal"
     }
+  },
+  "reportDownloads": {
+    "title": "Report downloads",
+    "description": "Customers who downloaded their skin or hair analysis report",
+    "skinAnalysis": "Skin analysis",
+    "hairAnalysis": "Hair analysis",
+    "downloaded": "Downloaded",
+    "notDownloaded": "Not downloaded",
+    "totalReports": "Total analyses",
+    "noAnalyses": "No analyses in this period"
   }
 }

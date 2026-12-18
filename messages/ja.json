@@ -8,6 +8,7 @@
     "hairstyles": "カスタムヘアスタイル",
     "skinAnalysis": "肌分析",
     "hairAnalysis": "髪分析",
+    "colorHarmony": "パーソナルカラー診断",
     "profile": "プロフィール"
   },
   "shell": {
@@ -89,7 +90,23 @@
     "loading": "顧客を読み込み中…",
     "customer": "顧客",
     "results": "件の結果",
-    "started": "開始"
+    "started": "開始",
+    "baseImage": "ベース写真",
+    "perCustomer": "お客様1人あたりのバーチャル試着回数",
+    "perCustomerHint": "お客様全体の平均",
+    "contacts": "連絡先の取得数",
+    "contactsHint": "レポートに名前または電話番号を入力した人数",
+    "allServices": "すべて",
+    "nTryOns": "{count, plural, one {#回のバーチャル試着} other {#回のバーチャル試着}}",
+    "showing": "{total}人中{shown}人のお客様を表示中",
+    "showMore": "さらに表示",
+    "before": "施術前",
+    "after": "施術後",
+    "previous": "前へ",
+    "next": "次へ",
+    "matchedContact": "時刻から推定",
+    "matchedContactHint": "このセッション中に入力された肌または髪のレポートから取得しました。セッションには紐づいていないため、このお客様の情報である可能性は高いものの、確実ではありません。",
+    "noBasePhoto": "このセッションのベース写真は保存されていません"
   },
   "services": {
     "title": "サービスカタログ",
@@ -212,7 +229,9 @@
     "image": "画像",
     "view": "表示",
     "hair": "髪",
-    "all": "すべて"
+    "all": "すべて",
+    "unnamedCustomer": "予約なしのお客様",
+    "overall": "総合スコア"
   },
   "salon": {
     "n2024Trymystyle": "© 2024 TryMyStyle",
@@ -403,7 +422,9 @@
       "DarkCircles": "目の下のクマ",
       "Hydration": "水分量",
       "Comedone": "コメド"
-    }
+    },
+    "unnamedCustomer": "予約なしのお客様",
+    "overall": "総合スコア"
   },
   "usage": {
     "noDashboardDataAvailable": "ダッシュボードデータはありません",
@@ -643,7 +664,12 @@
     "topBlush": "人気のチーク",
     "newUsers": "新規ユーザー",
     "sinceHistory": "{since}以降 · サロン全期間 · 今月は30日換算の予測",
-    "avgPerCustomer": "顧客あたり平均 {value}"
+    "avgPerCustomer": "顧客あたり平均 {value}",
+    "topEyeliner": "人気のアイライナー",
+    "topEyeLenses": "人気のカラーコンタクト",
+    "rankedByColourMostTriedStyle": "色別ランキング · 最も試されたスタイルを表示",
+    "noEyelinerTrialsYet": "アイライナーの試着はまだありません",
+    "noEyeLensTrialsYet": "カラーコンタクトの試着はまだありません"
   },
   "themeProvider": {
     "toggleTheme": "テーマを切り替え"
@@ -816,5 +842,83 @@
   "meta": {
     "title": "TryMyStyle 管理画面",
     "description": "TryMyStyle サロン管理ダッシュボード"
+  },
+  "phoneCountrySection": {
+    "title": "お客様の電話番号の国",
+    "description": "QRコードからレポートをダウンロードするために電話番号を入力する際、最初に表示される国番号です。別の国も選択できます。",
+    "automatic": "自動：{country}",
+    "saveFailed": "保存できませんでした。もう一度お試しください。"
+  },
+  "colorHarmony": {
+    "title": "パーソナルカラー診断",
+    "subtitle": "スマートミラーによるアルモクロミア（パーソナルカラー診断）の結果",
+    "notEnabled": "このサロンではパーソナルカラー診断が有効になっていません。有効にするにはTryMyStyleにお問い合わせください。",
+    "failedToLoad": "パーソナルカラー診断の結果を読み込めませんでした",
+    "loading": "読み込み中…",
+    "totalAnalyses": "診断数",
+    "inSelectedPeriod": "選択期間内",
+    "topSeason": "最も多いシーズン",
+    "topUndertone": "最も多いアンダートーン",
+    "nCustomers": "{count, plural, one {#人のお客様} other {#人のお客様}}",
+    "womenMen": "女性 / 男性",
+    "customers": "お客様",
+    "seasonBreakdown": "シーズン別",
+    "filters": "絞り込み",
+    "search": "検索",
+    "searchPlaceholder": "名前、メールアドレス、電話番号、シーズン…",
+    "season": "シーズン",
+    "allSeasons": "すべてのシーズン",
+    "fromDate": "開始日",
+    "toDate": "終了日",
+    "results": "結果",
+    "resultsDescription": "最新のパーソナルカラー診断（新しい順）",
+    "noResults": "条件に一致する結果はありません",
+    "anonymous": "匿名のお客様",
+    "viewDetails": "詳細を見る",
+    "details": "パーソナルカラー診断の詳細",
+    "close": "閉じる",
+    "undertone": "アンダートーン",
+    "contrast": "コントラスト",
+    "eyeColour": "目の色",
+    "hairColour": "地毛の色",
+    "gender": "性別",
+    "woman": "女性",
+    "man": "男性",
+    "palette": "おすすめのパレット",
+    "combinations": "コーディネート例",
+    "hairColourRecs": "おすすめのヘアカラー",
+    "makeupRecs": "おすすめのメイク",
+    "lip": "リップ",
+    "eye": "アイメイク",
+    "blush": "チーク",
+    "undertones": {
+      "warm": "ウォーム",
+      "cool": "クール",
+      "neutral": "ニュートラル",
+      "olive": "オリーブ"
+    }
+  },
+  "analysisImages": {
+    "microscopicImages": "マイクロスコープ画像",
+    "noMicroscopicImages": "この分析のマイクロスコープ画像は保存されていません。",
+    "regions": {
+      "forehead": "額",
+      "nose": "鼻",
+      "sideCheek": "頬側面",
+      "frontal": "前頭部",
+      "occipital": "後頭部",
+      "parietal": "頭頂部",
+      "temporal": "側頭部"
+    }
+  },
+  "reportDownloads": {
+    "title": "レポートのダウンロード",
+    "description": "肌または髪の分析レポートをダウンロードしたお客様",
+    "skinAnalysis": "肌分析",
+    "hairAnalysis": "髪分析",
+    "downloaded": "ダウンロード済み",
+    "notDownloaded": "未ダウンロード",
+    "totalReports": "分析件数",
+    "noAnalyses": "この期間の分析はありません"
   }
 }
