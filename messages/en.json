@@ -927,9 +927,6 @@
     "largest": "Largest group: {group} ({pct}%)",
     "under20": "Under 20",
     "over50": "Over 50",
-    "vto": "Virtual try-on",
-    "skin": "Skin analysis",
-    "hair": "Hair analysis",
     "female": "Female",
     "male": "Male",
     "none": "No customer ages recorded in this period"
