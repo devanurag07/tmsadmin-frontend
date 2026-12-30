@@ -920,5 +920,18 @@
     "notDownloaded": "Nicht heruntergeladen",
     "totalReports": "Analysen insgesamt",
     "noAnalyses": "Keine Analysen in diesem Zeitraum"
+  },
+  "ageInsights": {
+    "title": "Altersgruppen",
+    "description": "Altersangaben der Kunden am Spiegel",
+    "largest": "Größte Gruppe: {group} ({pct} %)",
+    "under20": "Unter 20",
+    "over50": "Über 50",
+    "vto": "Virtuelle Anprobe",
+    "skin": "Hautanalyse",
+    "hair": "Haaranalyse",
+    "female": "Frauen",
+    "male": "Männer",
+    "none": "Keine Altersangaben in diesem Zeitraum"
   }
 }

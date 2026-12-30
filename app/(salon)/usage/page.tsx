@@ -9,6 +9,7 @@ import { ServiceTabsList, ServiceTabsTrigger } from "@/components/ui/service-tab
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { LoadingState, ErrorState } from "@/components/layout/LoadingState";
+import { AgeInsightsCard } from "@/components/charts/AgeInsightsCard";
 import { StatCard } from "@/components/kpi/StatCard";
 import { DashboardFilters } from "@/components/salon/DashboardFilters";
 import { VtoSection } from "@/components/salon/VtoSection";
@@ -90,6 +91,10 @@ export default function UsagePage() {
 
       {data.peak_hours && (
         <PeakHoursChart peakHours={data.peak_hours} periodLabel={dateRangeDescription(filters, t, locale)} />
+      )}
+
+      {data.age_insights && (
+        <AgeInsightsCard data={data.age_insights} periodLabel={dateRangeDescription(filters, t, locale)} />
       )}
 
       {data.report_downloads && (

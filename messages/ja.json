@@ -920,5 +920,18 @@
     "notDownloaded": "未ダウンロード",
     "totalReports": "分析件数",
     "noAnalyses": "この期間の分析はありません"
+  },
+  "ageInsights": {
+    "title": "年齢層",
+    "description": "お客様がミラーで回答した年齢層",
+    "largest": "最も多い年齢層：{group}（{pct}%）",
+    "under20": "20歳未満",
+    "over50": "50歳以上",
+    "vto": "バーチャル試着",
+    "skin": "肌分析",
+    "hair": "髪分析",
+    "female": "女性",
+    "male": "男性",
+    "none": "この期間に記録された年齢はありません"
   }
 }

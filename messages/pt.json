@@ -920,5 +920,18 @@
     "notDownloaded": "Não baixado",
     "totalReports": "Total de análises",
     "noAnalyses": "Nenhuma análise neste período"
+  },
+  "ageInsights": {
+    "title": "Faixas etárias",
+    "description": "Idades que os clientes indicaram no espelho",
+    "largest": "Maior grupo: {group} ({pct}%)",
+    "under20": "Menos de 20",
+    "over50": "Mais de 50",
+    "vto": "Prova virtual",
+    "skin": "Análise de pele",
+    "hair": "Análise capilar",
+    "female": "Mulheres",
+    "male": "Homens",
+    "none": "Nenhuma idade registada neste período"
   }
 }

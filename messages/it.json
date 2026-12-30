@@ -920,5 +920,18 @@
     "notDownloaded": "Non scaricato",
     "totalReports": "Analisi totali",
     "noAnalyses": "Nessuna analisi in questo periodo"
+  },
+  "ageInsights": {
+    "title": "Fasce di età",
+    "description": "Età indicate dai clienti sullo specchio",
+    "largest": "Gruppo più numeroso: {group} ({pct}%)",
+    "under20": "Meno di 20",
+    "over50": "Oltre 50",
+    "vto": "Prova virtuale",
+    "skin": "Analisi della pelle",
+    "hair": "Analisi dei capelli",
+    "female": "Donne",
+    "male": "Uomini",
+    "none": "Nessuna età registrata in questo periodo"
   }
 }

@@ -920,5 +920,18 @@
     "notDownloaded": "Non téléchargé",
     "totalReports": "Nombre total d’analyses",
     "noAnalyses": "Aucune analyse pour cette période"
+  },
+  "ageInsights": {
+    "title": "Tranches d'âge",
+    "description": "Âges indiqués par les clients sur le miroir",
+    "largest": "Groupe principal : {group} ({pct} %)",
+    "under20": "Moins de 20 ans",
+    "over50": "Plus de 50 ans",
+    "vto": "Essai virtuel",
+    "skin": "Analyse de peau",
+    "hair": "Analyse capillaire",
+    "female": "Femmes",
+    "male": "Hommes",
+    "none": "Aucun âge enregistré sur cette période"
   }
 }

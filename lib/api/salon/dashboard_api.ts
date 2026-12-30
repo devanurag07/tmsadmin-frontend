@@ -143,6 +143,8 @@ export interface PeakHours {
 }
 
 export interface SalonDashboard {
+  /** Customers per age group; absent on older backends. */
+  age_insights?: import("@/components/charts/AgeInsightsCard").AgeInsights;
   /** Skin / hair analyses in the filters and how many reports customers downloaded. */
   report_downloads?: import("@/components/charts/ReportDownloadsChart").ReportDownloads;
   salon: SalonInfo;

@@ -920,5 +920,18 @@
     "notDownloaded": "Not downloaded",
     "totalReports": "Total analyses",
     "noAnalyses": "No analyses in this period"
+  },
+  "ageInsights": {
+    "title": "Age groups",
+    "description": "Ages customers gave on the mirror",
+    "largest": "Largest group: {group} ({pct}%)",
+    "under20": "Under 20",
+    "over50": "Over 50",
+    "vto": "Virtual try-on",
+    "skin": "Skin analysis",
+    "hair": "Hair analysis",
+    "female": "Female",
+    "male": "Male",
+    "none": "No customer ages recorded in this period"
   }
 }
